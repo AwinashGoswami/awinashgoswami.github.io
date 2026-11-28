@@ -1,23 +1,325 @@
 {
   "Unit 1": {
-    "title": "Unit 1",
+    "title": "Computer Systems",
     "pdf": "assets/pdfs/federal-board/10th/unit_1.pdf",
-    "topicStatus": "processing"
+    "topicStatus": "processing",
+    "topics": [
+      {
+        "title": "MACHINE LEVEL REPRESENTATION OF DATA",
+        "topicStatus": "processing",
+        "pdf": "assets/pdfs/federal-board/10th/unit_1.pdf",
+        "content": "<h2>MACHINE LEVEL REPRESENTATION OF DATA</h2><ul><li>\"Machine level representation of data\" refers to how information is encoded and stored in a computer's memory, which is understood by the machine's hardware. At this level, data is represented using binary digits (bits), which are either 0s or 1s.</li><li>Binary Representation:</li><li>At the machine level, all data is represented using binary digits. A binary digit, or a bit, can have one of two states: 0 or 1. These bits are the fundamental units of information in a computer. For example:</li><li>The decimal number 5 is represented in binary as 101.</li><li>The ASCII character 'A' is represented as 01000001 in binary.</li><li>A color in an image might be represented as a combination of binary values for red, green, and blue components.</li></ul>",
+        "key": "MACHINE LEVEL REPRESENTATION OF DATA"
+      },
+      {
+        "title": "DATA TYPES",
+        "topicStatus": "processing",
+        "pdf": "assets/pdfs/federal-board/10th/unit_1.pdf",
+        "content": "<h2>DATA TYPES</h2><ul><li>Different types of data are represented in different ways at the machine level. Common data types include integers, floating-point numbers, characters, and Boolean values.</li><li>Integers: Integers are whole number (no fractions or decimals), e.g., -3, 0, 7. Int has size of 4 bytes (32bit).</li><li>Floating-Point Numbers: A floating point number, is a positive or negative whole number with a decimal point. For example, 15.5, 0.45, and -203.345.</li><li>Characters: Characters are represented using character encoding schemes such as ASCII or Unicode, where each character is assigned a unique binary code. For example, the ASCII code for the letter 'A' is 65 (01000001 in binary).</li><li>Boolean Values: Boolean values, representing true or false, can be represented using a single bit, where 0 typically represents false and 1 represents true.</li></ul>",
+        "key": "DATA TYPES"
+      },
+      {
+        "title": "NUMBER SYSTEM",
+        "topicStatus": "processing",
+        "pdf": "assets/pdfs/federal-board/10th/unit_1.pdf",
+        "content": "<h2>NUMBER SYSTEM</h2><ul><li>A number is a way of writing and showing numbers.</li><li>It uses specific group of digits to represent particular number system.</li><li>In this unit scope, we will study below number systems:</li><li>Decimal Number System (base-10)</li><li>Binary Number System (base-2)</li><li>Octal Number System (base-8)</li><li>Hexadecimal Number System (base-16)</li></ul>",
+        "key": "NUMBER SYSTEM"
+      },
+      {
+        "title": "NUMBER SYSTEM: DECIMAL NUMBER SYSTEM",
+        "topicStatus": "processing",
+        "pdf": "assets/pdfs/federal-board/10th/unit_1.pdf",
+        "content": "<h2>NUMBER SYSTEM: DECIMAL NUMBER SYSTEM</h2><ul><li>Also known as denary number system which is composed of 10 symbols: 0,1,2,3,4,5,6,7,8,9</li><li>Also called base-10 because it has 10 digits.</li><li>It is a positional-value system, in which the value of a digit depends on its position in the number</li><li>For example, consider the decimal number 964.</li><li>9 represents 9 hundreds</li><li>6 represents 6 tens</li><li>4 represents 4 units</li><li>The 9 carries the most weight. It is called the Most Significant Digit (MSD). The 4 carries the least weight and is called the Least Significant Digit (LSD).</li></ul>",
+        "key": "NUMBER SYSTEM: DECIMAL NUMBER SYSTEM"
+      },
+      {
+        "title": "NUMBER SYSTEM: BINARY NUMBER SYSTEM",
+        "topicStatus": "processing",
+        "pdf": "assets/pdfs/federal-board/10th/unit_1.pdf",
+        "content": "<h2>NUMBER SYSTEM: BINARY NUMBER SYSTEM</h2><ul><li>In binary number system there are only two symbols or digits, 0 and 1.</li><li>The base of binary number system is 2. The binary system is also a positional-value system like decimal number system, wherein each bit has its own value or weight expressed as power of 2.</li><li>For example:</li><li>1011.101₂ = 1x2³ + 0x2² + 1x2¹ + 1x2⁰ + 1x2⁻¹ + 0x2⁻² + 1x2⁻³</li><li>= 8 + 0 + 2 + 1 + 0.5 + 0 + 0.125</li><li>= 11.625₁₀</li></ul>",
+        "key": "NUMBER SYSTEM: BINARY NUMBER SYSTEM"
+      },
+      {
+        "title": "NUMBER SYSTEM: OCTAL NUMBER SYSTEM",
+        "topicStatus": "processing",
+        "pdf": "assets/pdfs/federal-board/10th/unit_1.pdf",
+        "content": "<h2>NUMBER SYSTEM: OCTAL NUMBER SYSTEM</h2><ul><li>The Octal number system has a base of 8, meaning it has eight possible digits; 0, 1, 2, 3, 4, 5, 6, and 7.</li><li>Thus, each digit of an octal number system can have any value from 0 to 7.</li><li>The digit positions in an octal number system have weight with powers of 8.</li><li>An octal number can be easily converted to its decimal equivalent by multiplying each digit by its positional weight.</li><li>For example,</li><li>(672)₈ = 6x8² + 7x8¹ + 2x8⁰ = 384 + 56 + 2 = (442)₁₀</li></ul>",
+        "key": "NUMBER SYSTEM: OCTAL NUMBER SYSTEM"
+      },
+      {
+        "title": "NUMBER SYSTEM: HEXADECIMAL NUMBER SYSTEM",
+        "topicStatus": "processing",
+        "pdf": "assets/pdfs/federal-board/10th/unit_1.pdf",
+        "content": "<h2>NUMBER SYSTEM: HEXADECIMAL NUMBER SYSTEM</h2><ul><li>The hexadecimal number system uses base 16.</li><li>It uses the digits 0 - 9 and letters A, B, C, D, E and F as the 16-digit symbols.</li><li>The table shows the relationship among hexadecimal and decimal numbers.</li><li>A hexadecimal number can be converted to its decimal equivalent using below way</li><li>3AF₁₆ = 3x16² + 10x16¹ + 15x16⁰ = 768 + 160 + 15</li><li>= 943₁₀</li></ul><p>HEX 0 1 2 3 4 5 6 7 8 9 A B C D E F</p><p>DEC 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15</p>",
+        "key": "NUMBER SYSTEM: HEXADECIMAL NUMBER SYSTEM"
+      },
+      {
+        "title": "CONVERSION FROM BINARY TO DECIMAL",
+        "topicStatus": "processing",
+        "pdf": "assets/pdfs/federal-board/10th/unit_1.pdf",
+        "content": "<h2>CONVERSION FROM BINARY TO DECIMAL</h2><ul><li>The process involves multiplying each bit by its positional weight (powers of 2) and adding the results.</li><li>Example 1: Whole Binary Number = Convert 1101 2to decimal.</li><li>1×23 = 1×8 = 8</li><li>1×22 = 1×4 = 4</li><li>0×21 = 0×2 = 0</li><li>1×20 = 1×1 = 1</li><li>Sum: 8 + 4 + 0 + 1 = 𝟏𝟑𝟏𝟎</li></ul><h2>CONVERSION FROM BINARY TO DECIMAL CONT.</h2><ul><li>Example 2: Binary with a Fraction: Convert 1011.101 2to decimal.</li><li>1×23 = 8</li><li>0×22 = 0</li><li>1×21 = 2</li><li>1×20 = 1</li><li>1×2−1 = 0.5</li><li>0×2−2 = 0</li><li>1×2−3 = 0.125</li><li>Sum: 8 + 0 + 2 + 1 + 0.5 + 0 + 0.125 = 𝟏𝟏. 𝟔𝟐𝟓𝟏𝟎</li></ul><h2>CONVERSION FROM BINARY TO DECIMAL CONT.</h2><ul><li>Practice Problems: Try converting these binary numbers to decimal.</li><li>Set A: Whole Numbers</li><li>101 2</li><li>1110 2</li><li>10001 2</li><li>110110 2</li><li>Set B: Fractional Numbers</li><li>11.1 2</li><li>101.01 2</li><li>1101.11 2</li></ul>",
+        "key": "CONVERSION FROM BINARY TO DECIMAL"
+      },
+      {
+        "title": "CONVERSION FROM DECIMAL TO BINARY",
+        "topicStatus": "processing",
+        "pdf": "assets/pdfs/federal-board/10th/unit_1.pdf",
+        "content": "<h2>CONVERSION FROM DECIMAL TO BINARY.</h2><ul><li>To convert a whole decimal number to binary, divide the number by 2 repeatedly, keeping track of the remainders. The binary number is read from the bottom remainder to the top remainder.</li><li>Example 1: Convert 13 10to binary</li><li>13 ÷ 2 = 6, Remainder 1 (Least Significant Bit / LSD)</li><li>6 ÷ 2 = 3, Remainder 0</li><li>3 ÷ 2 = 1, Remainder 1</li><li>1 ÷ 2 = 0, Remainder 1 (Most Significant Bit / MSB)</li><li>Read from bottom to top: 1101 2</li></ul><h2>CONVERSION FROM DECIMAL TO BINARY.</h2><ul><li>Example 2: Convert 123.54 10to binary</li><li>Step 1: Convert the Whole Number (123)</li></ul><p>Step 2: Convert the Fraction (0.54)</p><ul><li>We use repeated division by 2.</li></ul><p>We use repeated multiplication by 2. We will multiply, pull down the whole</p><ul><li>123 ÷ 2 = 61, Remainder 1</li></ul><p>number (0 or 1), and carry the remaining decimal over to the next step.</p><ul><li>61 ÷ 2 = 30, Remainder 1</li></ul><p>0.54×2 = 𝟏. 𝟎𝟖→Write down 1. (Carry the .08)</p><ul><li>30 ÷ 2 = 15, Remainder 0</li></ul><p>0.08×2 = 𝟎. 𝟏𝟔→Write down 0. (Carry the .16)</p><ul><li>15 ÷ 2 = 7, Remainder 1</li></ul><p>0.16×2 = 𝟎. 𝟑𝟐→Write down 0. (Carry the .32)</p><ul><li>7 ÷ 2 = 3, Remainder 1</li></ul><p>0.32×2 = 𝟎. 𝟔𝟒→Write down 0. (Carry the .64)</p><ul><li>3 ÷ 2 = 1, Remainder 1</li></ul><p>0.64×2 = 𝟏. 𝟐𝟖→Write down 1. (Carry the .28)</p><ul><li>1 ÷ 2 = 0, Remainder 1</li></ul><p>0.28×2 = 𝟎. 𝟓𝟔→Write down 0. (Carry the .56)</p><p>Read from top to bottom:</p><ul><li>Read from bottom to top: 123 10 = 1111011 2</li></ul><p>0.54 10 ≈0.100010. . . 2(We'll stop here for precision).</p><h2>CONVERSION FROM DECIMAL TO BINARY CONT.</h2><ul><li>Practice Problems: Try converting these decimal numbers to binary.</li></ul><p>Whole Numbers Fractional Numbers Mixed Numbers</p><ul><li>6.5 10</li><li>15.25 10</li><li>2.75 10</li><li>Use the repeated multiplication by 2 method. Stop when the fraction becomes 0, or after 4 binary places if it repeats.</li><li>7 10</li><li>15 10</li><li>21 10</li><li>50 10</li><li>64 10</li><li>0.5 10</li><li>0.875 10</li><li>0.2 10</li><li>(Hint: This will repeat. Calculate to 4 binary places).</li></ul>",
+        "key": "CONVERSION FROM DECIMAL TO BINARY"
+      },
+      {
+        "title": "CONVERSION FROM OCTAL TO BINARY",
+        "topicStatus": "processing",
+        "pdf": "assets/pdfs/federal-board/10th/unit_1.pdf",
+        "content": "<h2>CONVERSION FROM OCTAL TO BINARY</h2><ul><li>Converting Octal to Binary is actually the easiest conversion in computer science! Because 8is a power of 2(23 = 8), you don't need to do any complex math.</li><li>You just convert each octal digit into its 3-bit binary equivalent (sometimes called a \"triad\").</li><li>The \"Magic\" Cheat Sheet</li></ul><p>0 1 2 3 4 5 6 7 000 001 010 011 100 101 110 111</p><h2>CONVERSION FROM OCTAL TO BINARY CONT.</h2><p>Example 1: Simple Conversion Example 2: Multi-digit Example 3: With a fraction (Octal</p><p>Point)</p><ul><li>Convert 7 8to binary.</li><li>Look at the chart: 7 is 111.</li><li>Answer: 111 2</li><li>Convert 25 8to binary.</li><li>Convert the 2: 2 = 010</li><li>Convert the 5: 5 = 101</li><li>Put them together: 010101 2(or just drop the leading zero to make it</li><li>Convert 64.3 8to binary.</li><li>Convert the 6: 6 = 110</li><li>Convert the 4: 4 = 100</li><li>Convert the 3: 3 = 011</li><li>Combine with a binary point:</li></ul><p>10101 2).</p><p>110100.011 2</p><h2>CONVERSION FROM OCTAL TO BINARY CONT.</h2><ul><li>Practice Problems: Try converting these octal numbers to binary.</li></ul><p>Whole Numbers Fractional Numbers</p><p>5.2 8 12.4 8</p><p>17 8 5 8 44 8 72 8 305 8</p>",
+        "key": "CONVERSION FROM OCTAL TO BINARY"
+      },
+      {
+        "title": "CONVERSION FROM BINARY TO OCTAL",
+        "topicStatus": "processing",
+        "pdf": "assets/pdfs/federal-board/10th/unit_1.pdf",
+        "content": "<h2>CONVERSION FROM BINARY TO OCTAL</h2><ul><li>Converting Binary to Octal is just the reverse of what we just did. You group the binary digits into sets of three (3), starting from the decimal point and moving outwards, then convert each group into a single octal digit.</li><li>The Rules:</li><li>Group by 3: Starting at the binary point (or the right side if there's no point), group the bits into threes.</li><li>Pad with Zeros: If you don't have enough digits at the far left (for whole numbers) or far right (for fractions), add zeros to make a full group of three.</li><li>Convert: Use the cheat sheet to translate each 3-bit group into its octal value.</li></ul><p>000 001 010 011 100 101 110 111 0 1 2 3 4 5 6 7</p><h2>CONVERSION FROM BINARY TO OCTAL CONT.</h2><p>Example 1: Simple Conversion Example 2: Needs Padding Example 3: With a Fraction</p><ul><li>Convert 𝟏𝟎𝟏𝟏𝟎𝟏𝟐to octal.</li><li>Group by 3 from the right: 101 | 101</li><li>Convert: 101 = 5, 101 = 5</li><li>Answer: 55 8</li><li>Convert 𝟏𝟏𝟎𝟏𝟐to octal.</li><li>Group from right: 1 | 101</li><li>The left group only has one digit. Pad it with zeros: 001 | 101</li><li>Convert: 001 = 1, 101 = 5</li><li>Answer: 15 8</li><li>Convert 𝟏𝟏𝟎𝟏. 𝟏𝟎𝟐to octal</li><li>Whole part (group from left of the point): 001 | 101 (Added two zeros to the left)</li><li>Fraction part (group from right of the point): 10 →pad with zero →100</li><li>Convert: 001 = 1, 101 = 5 . 100 = 4</li><li>Answer: 15.4 8</li></ul><h2>CONVERSION FROM BINARY TO OCTAL CONT.</h2><ul><li>Practice Problems: Try converting these octal numbers to binary. (Hint: Watch out for padding!)</li></ul><p>Whole Numbers Fractional Numbers</p><p>101.01 2 1110.111 2</p><p>111 2 110010 2 10101 2 100000 2 1111000011 2</p>",
+        "key": "CONVERSION FROM BINARY TO OCTAL"
+      },
+      {
+        "title": "CONVERSION FROM HEXADECIMAL TO BINARY",
+        "topicStatus": "processing",
+        "pdf": "assets/pdfs/federal-board/10th/unit_1.pdf",
+        "content": "<h2>CONVERSION FROM HEXADECIMAL TO BINARY</h2><ul><li>Just like Octal, converting Hexadecimal to Binary is incredibly easy because of a shortcut. Since 16is a power of 2(24 = 16), you simply convert each hexadecimal digit into its 4-bit binary equivalent (sometimes called a \"nibble\").</li><li>Cheat Sheet:</li></ul><p>Hex 0 1 2 3 4 5 6 7 8 9 A B C D E F</p><p>Bin 0000 0001 0010 0011 0100 0101 0110 0111 1000 1001 1010 1011 1100 1101 1110 1111</p><h2>CONVERSION FROM HEXADECIMAL TO BINARY</h2><p>Example 1: Whole Number Example 2: Using Letters Example 3: With a Fraction (Hex</p><p>Point)</p><ul><li>Convert 5𝐹16to binary.</li><li>Convert the 5: 5 = 0101</li><li>Convert the F: F (15) = 1111</li><li>Put them together:</li><li>Convert 1𝐶. 8 16to binary.</li><li>Convert the 1: 1 = 0001</li><li>Convert the C: C (12) = 1100</li><li>Convert the 8: 8 = 1000</li><li>Combine with a binary point:</li><li>Convert 𝐴2 16to binary.</li><li>Convert the A: A (10) = 1010</li><li>Convert the 2: 2 = 0010</li><li>Put them together:</li></ul><p>10100010 2</p><p>01011111 2(or drop the leading zero to make it</p><p>1011111 2).</p><p>00011100.1000 2(or 11100.1 2if you drop the outer zeros).</p><h2>CONVERSION FROM HEXADECIMAL TO BINARY</h2><ul><li>Practice Problem: Convert these hexadecimal numbers to binary. (Remember: Always write exactly 4 bits for each hex digit).</li></ul><p>Whole Numbers Fractional Numbers</p><p>𝐷. 4 16 𝐴. 1𝐵16</p><p>3 16 𝐵16 45 16 9𝐴16 1𝐹0 16</p>",
+        "key": "CONVERSION FROM HEXADECIMAL TO BINARY"
+      },
+      {
+        "title": "CONVERSION FROM BINARY TO HEX",
+        "topicStatus": "processing",
+        "pdf": "assets/pdfs/federal-board/10th/unit_1.pdf",
+        "content": "<h2>CONVERSION FROM BINARY TO HEX</h2><ul><li>Converting Binary to Hexadecimal is the exact reverse of what we just did. You group the binary digits into sets of four (4), starting from the binary point and moving outwards, and then translate each group using the cheat sheet.</li><li>The Rules:</li><li>Group by 4: Starting at the binary point, group the bits into sets of four.</li><li>Pad with Zeros: If the outer groups (far left or far right) don't have 4 digits, pad them with zeros.</li><li>Convert: Translate each 4-bit group into its Hex equivalent.</li><li>(Using the horizontal table from earlier for reference!)</li></ul><p>Hex 0 1 2 3 4 5 6 7 8 9 A B C D E F</p><p>Bin 0000 0001 0010 0011 0100 0101 0110 0111 1000 1001 1010 1011 1100 1101 1110 1111</p><h2>CONVERSION FROM BINARY TO HEX</h2><p>Example 1: Whole Number Example 2: Another Whole Number Example 3: With a Fraction</p><ul><li>Convert 11010011 2to Hex.</li><li>Group by 4 from the right: 1101 | 0011</li><li>Convert: 1101 = D, 0011 = 3</li><li>Answer: 𝐷3 16</li><li>Convert 1011010 2to Hex.</li><li>Group by 4 from the right: 101 | 1010</li><li>The left group only has 3 digits. Pad it with a zero: 0101 | 1010</li><li>Convert: 0101 = 5, 1010 = A</li><li>Answer: 5𝐴16</li><li>Convert 11011.01 2to Hex.</li><li>Whole part (group from right to left): 1 | 1011 →pad →0001 | 1011</li><li>Fraction part (group from left to right): 01 →pad →0100</li><li>Convert: 0001 = 1, 1011 = B . 0100 = 4</li><li>Answer: 1𝐵. 4 16</li></ul><h2>CONVERSION FROM BINARY TO HEX</h2><ul><li>Practice Problem: Convert these binary numbers to Hex. (Hint: Group by 4 and watch out for padding!)</li></ul><p>Whole Numbers Fractional Numbers</p><p>101.11 2 1110.1 2</p><p>1111 2 11001 2 10101010 2 11100011 2 100000000 2</p>",
+        "key": "CONVERSION FROM BINARY TO HEX"
+      }
+    ]
   },
   "Unit 2": {
-    "title": "Unit 2",
+    "title": "Computational Thinking And Algorithm",
     "pdf": "assets/pdfs/federal-board/10th/unit_2.pdf",
-    "topicStatus": "completed"
+    "topicStatus": "completed",
+    "topics": [
+      {
+        "title": "Introduction",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/10th/unit_2.pdf",
+        "content": "<h2>INTRODUCTION</h2><ul><li>Computational Thinking (CT) is a way of solving problems using ideas from computer science. It helps break big problems into smaller parts and create step-by-step solutions that a computer or person can follow.</li></ul>",
+        "key": "Introduction"
+      },
+      {
+        "title": "Computing Problems",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/10th/unit_2.pdf",
+        "content": "<h2>COMPUTING PROBLEMS</h2><ul><li>A computing problem in computer science is one that is solved step-by-step through computation. It can include any type of calculation — arithmetical or logical. These problems usually have a well-defined input and an output that must satisfy desired properties.</li><li>Examples:</li><li>Finding the largest number in a list.</li><li>Checking if a number is even or odd.</li><li>Simulating a scientific phenomenon.</li><li>Computing problem types:</li><li>Decision Problem - In decision problems normally yes-or-no response is found in a choice. E.g., given a number n, \"is n even?“</li><li>Search Problem - In search problems, the solution is made up by having a set of values that satisfy a certain criteria. E.g. : we might wish to calculate a route on a map from one site to another (e.g. from Islamabad to Lahore)</li></ul>",
+        "key": "Computing Problems"
+      },
+      {
+        "title": "Algorithm And Characteristics",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/10th/unit_2.pdf",
+        "content": "<h2>ALGORITHMS AND THEIR CHARACTERISTICS</h2><ul><li>Algorithm is a well-defined, step-by-step procedure or set of rules for solving a specific problem or performing a task. Computer science relies heavily on algorithms for processing data, automating reasoning, and doing calculations. They can be expressed through computer languages, flowcharts, pseudocode, or natural language.</li><li>Properties of Algorithms:</li><li>Input – One or more externally supplied values.</li><li>Output – At least one result from the calculations.</li><li>Definiteness – Each step must be clearly and accurately stated.</li><li>Finiteness – Must end after a finite number of steps.</li><li>Effectiveness – Operations must be simple enough to do with paper and pencil.</li><li>Generality – Should solve a group of problems, not just one.</li></ul>",
+        "key": "Algorithm And Characteristics"
+      },
+      {
+        "title": "Algorithm Applications",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/10th/unit_2.pdf",
+        "content": "<h2>ALGORITHM APPLICATIONS</h2><ul><li>Algorithms can be applied to solve various problems, such as:</li><li>Sorting and Searching – Organizing and retrieving data efficiently using algorithms like quick sort, merge sort, and binary search.</li><li>Graph Algorithms – Finding the shortest paths in navigation apps using the Dijkstra algorithm.</li><li>Cryptography – Encrypting and decrypting data for privacy and security in online transactions.</li><li>Machine Learning – Learning from data and making predictions using algorithms like decision trees and neural networks.</li><li>Image Processing – Enhancing, compressing, or analyzing images, with critical roles in medical imaging, computer vision, and multimedia applications.</li></ul>",
+        "key": "Algorithm Applications"
+      },
+      {
+        "title": "Boolean Logic",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/10th/unit_2.pdf",
+        "content": "<h2>BOOLEAN LOGIC</h2><ul><li>In Boolean, two statements or expressions are evaluated in a way that can only have one of two potential values as a result —either true or false. Boolean logic uses logical operator like AND, OR, NOT, etc.</li><li>Following are few of the most widely used operators with truth table.</li></ul><p>A B A AND B A OR B NOT A</p><p>False False False False True</p><p>False True False True True</p><p>True False False True False</p><p>True True True True False</p>",
+        "key": "Boolean Logic"
+      },
+      {
+        "title": "Standard Algorithms",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/10th/unit_2.pdf",
+        "content": "<h2>STANDARD ALGORITHMS</h2><ul><li>Standard Algorithms are fundamental methods used to solve common problems in computational thinking.</li><li>Sorting Algorithms arrange data in a specific order (ascending or descending):</li><li>Bubble Sort – Repeatedly compares adjacent elements and swaps them if they are in the wrong order.</li><li>Selection Sort – Divides the list into sorted and unsorted parts, repeatedly selecting the smallest/largest element from the unsorted part.</li><li>Merge Sort – Divides the list into halves, recursively sorts each half, then merges them.</li><li>Insertion Sort – Builds the sorted array one element at a time, shifting larger elements to the right.</li></ul><h2>STANDARD ALGORITHMS</h2><ul><li>Searching Algorithms are used to find a target element in a list or array:</li><li>Linear Search – Sequentially checks each element in a list until the target is found or the list ends. Works on any list (sorted or unsorted).</li><li>Binary Search – Works on sorted arrays by repeatedly dividing the search interval in half to efficiently find the target's position.</li></ul><h2>STEPS IN ALGORITHM TO SOLVE COMPUTATIONAL PROBLEMS</h2><ul><li>Core Concepts of Computational Thinking:</li><li>Decomposition – Breaking complex problems into smaller sub-problems and solving them one at a time. Makes problems simple and understandable.</li><li>Example Instead of thinking about the whole wedding at once, break it into smaller tasks (Book a hall, Order food, Send invitations, Arrange decorations, Hire a photographer)</li><li>Pattern Recognition – Identifying similarities and differences in problems or data to create a general solution. Example - Weather in Sindh - Every year, summer is hot and dry, and monsoon brings rain, by recognizing this yearly pattern, farmers decide when to plant crops.</li></ul><h2>STEPS IN ALGORITHM TO SOLVE COMPUTATIONAL PROBLEMS</h2><ul><li>Abstraction – Focusing on important information and ignoring irrelevant details. Reduces complexity and makes solutions easier to develop.</li><li>Example Using Google Maps - When you use Google Maps to go from Karachi to Hyderabad, you only see roads and landmarks, you don't see trees, shops, or small houses — those details are hidden because they are not important for navigation.</li><li>Example 2: Using a Mobile Phone - You tap on the WhatsApp icon to open the app. You don't need to know the complex code behind it, the icon is an abstraction of all that code.</li><li>Algorithms – Step-by-step solutions to a problem. Each step defines a rule to follow. Essential for automation and efficiency.</li><li>Example Withdrawing Money from ATM - Insert card. Enter PIN. Select \"Withdraw.“ Enter amount. Collect cash. Take card back.</li></ul>",
+        "key": "Standard Algorithms"
+      },
+      {
+        "title": "Abstraction",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/10th/unit_2.pdf",
+        "content": "<h2>ABSTRACTION</h2><ul><li>Abstraction in Computing:</li><li>Programming Variables – Represent data generically instead of using constants.</li><li>Functions – Built-in functions are called by name without knowing internal procedures; programmers can also create their own.</li><li>Object-Oriented Programming (OOP) – Real entities are represented as objects, hiding complex implementation details.</li></ul>",
+        "key": "Abstraction"
+      },
+      {
+        "title": "Creating Generalized Solutions",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/10th/unit_2.pdf",
+        "content": "<h2>CREATING GENERALIZED SOLUTIONS</h2><ul><li>Problems can be specific, but the best solutions should be generic. A specific solution handles only one situation, while a generic solution can handle similar problems anytime — improving efficiency, scalability, and reusability.</li><li>Steps to Create Generalized Solutions:</li><li>Identify the Core Problem – Study specific cases and find common essential components.</li><li>Extract Common Patterns – Find repeated elements and decide if they apply broadly.</li><li>Develop a Generic Solution – Address core and common elements; use variables instead of constants.</li><li>Test with Different Scenarios – Try various inputs and modify if needed.</li><li>Example 1 – Area of Shapes:</li><li>Specific: Rectangle area = length × width.</li><li>Generalized: A function that calculates area for different shapes (rectangle, circle, triangle) using their own formulas.</li></ul>",
+        "key": "Creating Generalized Solutions"
+      },
+      {
+        "title": "Modular Design",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/10th/unit_2.pdf",
+        "content": "<h2>MODULAR DESIGN</h2><ul><li>Modular Design is a fundamental concept in software engineering and computational thinking. It focuses on breaking down a system into smaller, manageable, interchangeable parts called modules.</li><li>Examples:</li><li>Programming: Functions or methods are modules that perform specific tasks (e.g., a Python function to calculate the area of a rectangle).</li><li>OOP: Uses classes and objects to implement modular design.</li><li>Steps to Implement Modular Design:</li><li>Define Modules – Divide complex problems into sub-problems, and define a module for each core problem.</li><li>Implement Modules – Build each module according to its algorithmic steps.</li><li>Integrate Modules – Combine modules into a complete system, ensuring they interact correctly.</li><li>Test Modules – Test each module separately and the complete system together.</li></ul>",
+        "key": "Modular Design"
+      },
+      {
+        "title": "Algorithm Dry Run",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/10th/unit_2.pdf",
+        "content": "<h2>ALGORITHM DRY RUN CONT.…</h2><ul><li>Example – Finding the Largest Number: Algorithm:</li><li>Set max = first element of the list.</li><li>Loop through remaining elements.</li><li>Compare each element with max.</li><li>If greater, update max.</li><li>Return max.</li><li>Input List: [3, 1, 4, 1, 5, 9, 2, 6] Dry Run:</li><li>max = 3 → compare 1 (no change) → compare 4 (max = 4) → compare 1 (no) → compare 5 (max = 5) → compare 9 (max = 9) → compare 2 (no) → compare 6 (no)</li><li>Output: 9</li></ul><h2>ALGORITHM DRY RUN CONT.…</h2><ul><li>Example – Finding the Largest Number: Algorithm:</li><li>Set max = first element of the list.</li><li>Loop through remaining elements.</li><li>Compare each element with max.</li><li>If greater, update max.</li><li>Return max.</li><li>Input List: [3, 1, 4, 1, 5, 9, 2, 6] Dry Run:</li><li>max = 3 → compare 1 (no change) → compare 4 (max = 4) → compare 1 (no) → compare 5 (max = 5) → compare 9 (max = 9) → compare 2 (no) → compare 6 (no)</li><li>Output: 9</li></ul><h2>ALGORITHM DRY RUN</h2><ul><li>Dry Run Example – Finding the Largest Number:</li><li>Input List: [3, 1, 4, 1, 5, 9, 2, 6]</li><li>Initialization: max = 3</li><li>Iteration:</li><li>Compare 1 with 3 → no change</li><li>Compare 4 with 3 → max = 4</li><li>Compare 1 with 4 → no change</li><li>Compare 5 with 4 → max = 5</li><li>Compare 9 with 5 → max = 9</li><li>Compare 2 with 9 → no change</li><li>Compare 6 with 9 → no change</li><li>Result: max = 9 This matches the visually largest number, proving the algorithm works correctly. Dry runs help validate algorithm logic before coding.</li></ul>",
+        "key": "Algorithm Dry Run"
+      },
+      {
+        "title": "Errors",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/10th/unit_2.pdf",
+        "content": "<h2>ERRORS</h2><ul><li>Errors – Understanding errors helps develop accurate problem-solving strategies.</li><li>Syntax Errors – Mistakes in the structure of an expression or statement, like grammatical errors in writing.</li><li>Logical Errors – Mistakes in reasoning or planning that lead to incorrect conclusions, like flawed problem-solving approaches.</li><li>Example – Search Engine Query:</li><li>Query: \"Best smartphones for college students under 500\" Logical error: User meant to exclude used phones but gets them included.</li><li>Refined: \"Best new smartphones for college students under 500.\" Syntax error: Currency not specified.</li><li>Final refined: \"Best new smartphones for college students under PKR 500.\"</li></ul>",
+        "key": "Errors"
+      }
+    ]
   },
   "Unit 3": {
-    "title": "Unit 3",
+    "title": "Programming Fundamentals",
     "pdf": "assets/pdfs/federal-board/10th/unit_3.pdf",
-    "topicStatus": "completed"
+    "topicStatus": "completed",
+    "topics": [
+      {
+        "title": "Front-end",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/10th/unit_3.pdf",
+        "content": "<h2>BASIC TERMINOLOGIES CONT.…</h2><ul><li>Front-End Development: It is the part of web development that deals with everything the user sees and interacts with directly in their browser. It focuses on the look, feel, and behavior of a website or web application.</li><li>Key Technologies:</li><li>HTML – Structure (headings, paragraphs, images)</li><li>CSS – Styling (colors, fonts, layout)</li><li>JavaScript – Interactivity (buttons, animations, forms)</li><li>Examples of what front-end developers do:</li><li>Design menus, buttons, and forms</li><li>Make a website look good on mobile and desktop</li><li>Create smooth animations and pop-ups</li><li>Ensure fast loading and easy navigation</li></ul><h2>BASIC TERMINOLOGIES CONT.…</h2><ul><li>Back-End Development: It is the part of web development that deals with everything behind the scenes – the server, database, and application logic that users do not see. It makes sure the website works properly, stores data, and processes user requests.</li><li>Key Technologies:</li><li>Languages: Python, PHP, Java, Ruby, C#, JavaScript (Node.js)</li><li>Databases: MySQL, PostgreSQL, MongoDB (to store user data)</li><li>Servers: Apache, Nginx (to host and run the website)</li><li>Examples of what back-end developers do:</li><li>Store user login details in a database</li><li>Process online payments securely</li><li>Send emails or notifications</li><li>Fetch and send data to the front-end when a user clicks a button</li></ul>",
+        "key": "Front-end"
+      },
+      {
+        "title": "Back-end",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/10th/unit_3.pdf",
+        "content": "<p>No text was extracted for this subtopic. Refer to the original PDF.</p>",
+        "key": "Back-end"
+      },
+      {
+        "title": "Forms in HTML",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/10th/unit_3.pdf",
+        "content": "<h2>FORMS IN HTML CONT.…</h2><p>Input Type Description Example</p><p>text Standard single-line text input &lt;input type=\"text\"&gt;</p><p>password Masks the characters for security &lt;input type=\"password\"&gt;</p><p>email Requires the input to look like an email</p><p>address &lt;input type=\"email\"&gt;</p><p>radio Allows selecting only one option from a group &lt;input type=\"radio\"</p><p>name=\"gender\"&gt;</p><p>checkbox Allows selecting multiple independent options &lt;input type=\"checkbox\"&gt;</p><p>file Allows the user to upload files &lt;input type=\"file\"&gt;</p><p>submit A button that sends the form data to the</p><p>server &lt;input type=\"submit\"&gt;</p><p>Textarea Allow text in multiple lines &lt;textarea&gt;</p><h2>FORMS IN HTML CONT.…</h2><p>Input Type Description Example</p><p>text Standard single-line text input &lt;input type=\"text\"&gt;</p><p>password Masks the characters for security &lt;input type=\"password\"&gt;</p><p>email Requires the input to look like an email</p><p>address &lt;input type=\"email\"&gt;</p><p>radio Allows selecting only one option from a group &lt;input type=\"radio\"</p><p>name=\"gender\"&gt;</p><p>checkbox Allows selecting multiple independent options &lt;input type=\"checkbox\"&gt;</p><p>file Allows the user to upload files &lt;input type=\"file\"&gt;</p><p>submit A button that sends the form data to the</p><p>server &lt;input type=\"submit\"&gt;</p><p>Textarea Allow text in multiple lines &lt;textarea&gt;</p>",
+        "key": "Forms in HTML"
+      },
+      {
+        "title": "Tables in HTML",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/10th/unit_3.pdf",
+        "content": "<h2>TABLES IN HTML</h2><ul><li>In HTML, tables are used to arrange data into a two-dimensional grid of rows and columns. You build them using a specific set of nested tags, starting with the &lt;table&gt; container</li><li>&lt;thead&gt;: Wraps the header rows (&lt;th&gt;) to separate them from the main content.</li><li>&lt;tbody&gt;: Wraps the core body of data rows (&lt;td&gt;).</li><li>&lt;tfoot&gt;: Wraps summary information or totals at the very bottom.</li><li>&lt;caption&gt;: Adds an accessible title or description right above the table.</li><li>colspan: Spans a cell horizontally across multiple columns.</li><li>rowspan: Spans a cell vertically down multiple rows</li></ul><h2>TABLES IN HTML CONT.…</h2><p>Essential CSS Styling</p><p>table {</p><p>width: 100%;</p><p>border-collapse: collapse; /* Prevents double borders between cells */</p><p>}</p><p>th, td {</p><p>border: 1px solid #ddd; /* Adds a light gray border */</p><p>padding: 8px; /* Gives text breathing room inside the cell */</p><p>text-align: left; /* Aligns text to the left */</p><p>}</p><p>th {</p><p>background-color: #f2f2f2; /* Gives headers a distinct light gray background */</p><p>}</p>",
+        "key": "Tables in HTML"
+      },
+      {
+        "title": "Animation in CSS",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/10th/unit_3.pdf",
+        "content": "<h2>ANIMATION IN CSS</h2><h2>JAVASCRIPT</h2><h2>JAVASCRIPT CONT.…</h2><ul><li>Code: document.getElementById(\"numberDisplay\").textContent = \"numbers\"</li><li>Explanation:</li><li>document – Refers to the whole web page.</li><li>.getElementById(\"numberDisplay\") – Finds the HTML element with id=\"numberDisplay\".</li><li>.textContent – Refers to the text inside that element.</li><li>= \"numbers\" – Sets that text to the word \"numbers\".</li><li>Result:</li><li>The element's displayed text changes to \"numbers\".</li></ul><h2>HTML CONT.…</h2><ul><li>Bullet points:</li><li>To create bullet points in HTML, use the &lt;ul&gt; (unordered list) and &lt;ol&gt; (ordered list) tag as a container, and wrap each item inside an &lt;li&gt;</li><li>Unit test:</li><li>Unit test is process to check a single module for its proper functionality. E.g. a single module of authentication, fetching data, API testing etc.</li><li>Debugging:</li><li>Debugging is a process of finding and fixing errors or bugs in computer software.</li></ul>",
+        "key": "Animation in CSS"
+      },
+      {
+        "title": "Bullet Points",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/10th/unit_3.pdf",
+        "content": "<p>No text was extracted for this subtopic. Refer to the original PDF.</p>",
+        "key": "Bullet Points"
+      },
+      {
+        "title": "Unit test",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/10th/unit_3.pdf",
+        "content": "<p>No text was extracted for this subtopic. Refer to the original PDF.</p>",
+        "key": "Unit test"
+      },
+      {
+        "title": "Debugging",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/10th/unit_3.pdf",
+        "content": "<p>No text was extracted for this subtopic. Refer to the original PDF.</p>",
+        "key": "Debugging"
+      }
+    ]
   },
   "Unit 4": {
-    "title": "Unit 4",
+    "title": "Data And Analysis",
     "pdf": "assets/pdfs/federal-board/10th/unit_4.pdf",
-    "topicStatus": "completed"
+    "topicStatus": "completed",
+    "topics": [
+      {
+        "title": "Introduction",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/10th/unit_4.pdf",
+        "content": "<p>No text was extracted for this subtopic. Refer to the original PDF.</p>",
+        "key": "Unit 4: Introduction"
+      },
+      {
+        "title": "Data Science (DS)",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/10th/unit_4.pdf",
+        "content": "<h2>DATA SCIENCE</h2><ul><li>Data Science is the field of collecting, cleaning, and analyzing data to find useful patterns and make better decisions.</li><li>It combines math, statistics, programming, and domain knowledge.</li><li>The available data can be structured as well as unstructured.</li><li>Various programming languages like Python, R studio and MATLAB can be used for data visualization.</li><li>Real-life examples:</li><li>Netflix recommends movies based on your watch history</li><li>Amazon suggests products you might buy</li><li>Doctors predict diseases from patient data</li><li>Banks detect fraud transactions</li></ul><h2>DATA SCIENCE AND ITS SCOPE</h2><p>Healthcare: To</p><p>predict the possibilities of some</p><p>disease, based on X- Rays, Ultrasounds or</p><p>other analytics of</p><p>patient.</p><p>Sports: If we want to</p><p>predict who is going</p><p>to win a cricket match, based on the</p><p>previous performance of teams, data science</p><p>will help us.</p><p>Finance: In the banking and finance sector, data science is</p><p>helpful in fraud detection. It is also helpful in developing</p><p>trading and</p><p>investment</p><p>strategies.</p><h2>DATA SCIENCE AND ITS SCOPE</h2><p>Goods transportation: It</p><p>helps in route optimization and minimize delivery times.</p><p>Data driven approach helps to reduce cost. It</p><p>also helps in real time</p><p>tracking of transportation of goods.</p><p>Airline: It helps in efficient route planning</p><p>to reduce fuel consumption. It helps to</p><p>improve services based on customer experience</p><p>and feedback.</p><p>Energy and utilities: It helps to optimize energy</p><p>production and distribution. Realtime monitoring is useful for</p><p>load distribution and facilitates immediate response for demand</p><p>fluctuations.</p><h2>DATA SCIENCE AND ITS SCOPE</h2><p>Education: It is useful to</p><p>enhance personalized learning based on the</p><p>performance of learners. It also helps to</p><p>predict students' performance based on</p><p>previous data.</p><p>Communication Media:</p><p>It is used for content</p><p>creation and distribution. Various</p><p>approaches like sentiment analysis, social media monitoring</p><p>and recommender</p><p>systems are a few examples of scope of data science in media</p><p>and communication</p><p>sector.</p><p>Entertainment: Data science plays important</p><p>role when you get suggestions about your</p><p>favorite songs while playing online computer</p><p>games.</p><p>Business: Data science</p><p>helps in intelligent decision making about</p><p>the business to get</p><p>optimal profits. Customer insight and</p><p>sentiments are also analyzed to improve the</p><p>business.</p>",
+        "key": "Data Science (DS)"
+      },
+      {
+        "title": "Artificial Intelligence (AI) and its scope",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/10th/unit_4.pdf",
+        "content": "<h2>ARTIFICIAL INTELLIGENCE (AI) AND ITS SCOPE</h2><ul><li>The term Artificial Intelligence is not new. In 1950, British mathematician Alan Turing proposed the Turing Test, which measures a machine's ability to exhibit intelligent behavior. Modern robots are considered smarter if they can pass the Turing Test.</li><li>Artificial Intelligence refers to a machine's ability to exhibit human-like behavior, such as problem solving, understanding natural language, and interacting with the environment intelligently.</li></ul><h2>ARTIFICIAL INTELLIGENCE (AI) AND ITS SCOPE</h2><p>AI Agents: Artificial intelligence provides</p><p>Computer vision: A specialized branch of</p><p>bases to develop modern AI agents like Siri, Alexa, Google assistant, ChatGPT and</p><p>AI that teaches computers to extract meaningful results from digital images,</p><p>Healthcare: Plays a major role by providing personalized treatment recommendations based on medical</p><p>Cortana.</p><p>videos, and visuals.</p><p>imaging.</p><p>Natural Language Processing (NLP): Enables machines to understand and respond to human languages. Examples</p><p>include ChatGPT, chatbots, and voice</p><p>Robotics: Powers robots that can talk, cook like humans, or clean your house.</p><p>commands (like turning on an AC</p><p>without a remote).</p>",
+        "key": "Artificial Intelligence (AI) and its scope"
+      },
+      {
+        "title": "ML Models",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/10th/unit_4.pdf",
+        "content": "<h2>ML MODELS: SUPERVISED LEARNING MODEL</h2><p>Reinforcement Learning trains machines using positive or negative feedback. Key terms:</p><p>Agent – The machine/computer.</p><p>Environment – Where the agent takes actions.</p><p>Actions – Moves made by the agent.</p><p>Rewards – Points for helpful actions.</p><p>Unsupervised Learning is a learning model where unlabeled data is provided to the machine. The algorithm identifies patterns in the data and divides it into groups based on similarities and differences. After training, the computer can identify new data and put it in the relevant category.</p><p>Supervised Learning is a learning model where a set of labeled data (questions with correct answers) is provided to the machine. After learning from many examples, the machine is trained. Then, when new questions without answers are given, it predicts the possible correct answers.</p><p>Penalties – Points deducted for unhelpful actions.</p><p>The agent takes actions in an environment. Helpful actions earn rewards; unhelpful actions earn penalties. Based on this feedback, the agent improves its actions to get optimal results.</p><p>Example: If we provide the features (labels) of fruits — shape, color, and texture — along with their names (answers), the machine gets trained. Later, when we give the features of a new fruit, the supervised learning model will predict its name.</p><p>Example: If we provide various types of news to a computer, it will divide them into groups based on keywords — like national politics, international politics, entertainment, medical, and technology. When given a new piece of information like \"Scientists successfully saved cancer patients at the last stage,\" it will categorize it as medical news.</p><p>Examples: Self-driving cars, AI competitions, robots, trading algorithms.</p>",
+        "key": "ML Models"
+      },
+      {
+        "title": "Machine Learning Process Steps",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/10th/unit_4.pdf",
+        "content": "<h2>MACHINE LEARNING PROCESS STEPS</h2><p>Step 1: The preprocessed, cleaned data is split into Training data and</p><p>Testing data.</p><p>Step 2: A suitable algorithm is selected to train the machine based</p><p>on problem and data.</p><p>Step 3: The model is trained on the training set; it learns the pattern</p><p>from data and develop a decision-making ability.</p><p>Step 4: After the model is trained, test data is provided to the model and results are compared with actual values. If needed, model is improved by</p><p>changing the algorithm or by adjusting other necessary parameters.</p>",
+        "key": "Machine Learning Process Steps"
+      },
+      {
+        "title": "Churn Prediction and Behavioral Segmentations",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/10th/unit_4.pdf",
+        "content": "<h2>CHURN PREDICTION AND BEHAVIORAL SEGMENTATION</h2><ul><li>Churn Prediction is the technique of finding out the possibility of a customer stopping the use of a company's services or products. It is used in business and marketing. For example, a telecom company receiving frequent complaints can predict that those customers might switch to another company. Keeping existing customers is often more beneficial than getting new ones.</li><li>Example: A clothing store collects data on purchase frequency, brand loyalty, and feedback. After analysis, if some customers are visiting less often, the store can send personalized offers to retain them.</li><li>Behavioral Segmentation is the process of dividing customers into groups based on their behavior. It helps businesses design precise marketing strategies and meet the specific needs of each segment. Key aspects: purchase frequency, brand loyalty, usage occasions, and response to market stimuli.</li></ul><h2>maps . It transforms raw data into meaningful,</h2><p>DATA VISUALIZATION</p><ul><li>Data Visualization is the process of creating graphical</li></ul><p>representations of data using charts, graphs, and insightful information , making complex data simple to understand and helping in decision-making across science, arts, and daily life.</p>",
+        "key": "Churn Prediction and Behavioral Segmentations"
+      },
+      {
+        "title": "Data Visualization",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/10th/unit_4.pdf",
+        "content": "<h2>METHODS OF DATA VISUALIZATION</h2><ul><li>Bar Chart: This method of data visualization is used to show comparison among discrete values. For example, we can use Bar Chart to visualize marks of students in various subjects or sales data of various products in a company.</li><li>Line Chart: It is used to display trends of data over short or long period of time. For example, gold prices over the last five or ten years can be displayed by using a Line Chart. Similarly, stock prices, or change in temperature over a year can be presented by using a Line Chart.</li></ul><h2>METHODS OF DATA VISUALIZATION</h2><ul><li>Pie chart: it is used to represent proportions of various categories of data in a whole. For example, market share of various companies.</li><li>Scatter Plot: it is used to display the relationship between numerical variables. For example: correlation between height and weight of a group people.</li></ul><h2>METHODS OF DATA VISUALIZATION</h2><ul><li>Histogram: it is used to show the distribution of a single numerical value. For example, distribution of score in a class.</li><li>Box-plot (Box-and-Whisker Plot): it is used to summarize the distribution of data with the help of minimum, first quartile, median, third quartile and maximum data. For example, analysis of salaries of various employees in company.</li></ul><h2>METHODS OF DATA VISUALIZATION</h2><ul><li>Heatmap: it is used to represent data in matrix form. Data values are shown by using color intensity. For example, images received from the space to analyze weather forecast. Another example is of climate change, or measurement of different of flowers.</li><li>Bubble Chart: it is similar to scatter plot, but is has a third variable which is represented by size of bubble. For example, points in a 2D space where area of each point is proportional to the third variable.</li></ul><h2>TYPES OF DATA VISUALIZATION</h2><ul><li>There are different ways to represent data graphically to make it easier to understand. Some common types of data visualization are as follows:</li><li>Quantitative Visualization – Represents numerical/measurable data. Example: Bar chart showing monthly sales figures.</li><li>Categorical Visualization – Represents data in distinct categories, showing proportions or parts of a whole. Ideal for nominal or ordinal data. Example: Pie chart showing market share of companies.</li><li>Temporal Visualization – Displays data that changes over time (time-series data). Usually shown with line graphs. Example: Line graph of temperature over a year.</li><li>Spatial Visualization – Represents data related to physical locations or spaces (geographic data). Example: Heatmap showing population density across regions.</li></ul><h2>TYPES OF DATA VISUALIZATION</h2><ul><li>Multivariate Visualization – Represents data with more than two variables. Tools: Scatter plots, heatmaps. Example: Scatter plot showing income, age, and spending habits.</li><li>Interactive Visualization – Allows users to interact with data through dashboards and filters. Tools: Power BI, Tableau, Excel. Example: A dashboard where you filter sales by region and year.</li><li>Statistical Visualization – Shows statistical properties like distribution or correlation. Tools: Histograms, box plots, scatter plots. Example: A histogram showing the distribution of exam scores.</li><li>Information Visualization – Presents complex or abstract data in an easier way. Tools: Network diagrams, tree maps, word clouds. Example: A network diagram showing friendships in a social network.</li></ul>",
+        "key": "Data Visualization"
+      },
+      {
+        "title": "Database and ML",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/10th/unit_4.pdf",
+        "content": "<p>No text was extracted for this subtopic. Refer to the original PDF.</p>",
+        "key": "Database and ML"
+      },
+      {
+        "title": "Stages of DS Life Cycle",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/10th/unit_4.pdf",
+        "content": "<h2>STAGES OF THE DATA SCIENCE LIFE CYCLE</h2><ul><li>Data science life cycle is an iterative process. It has various stages; each has certain steps to be taken to move forward. It requires a structured approach to solve data driven problems. The stages of data science life cycles are as follows:</li></ul><p>1. Problem Definition: Define the business problem with clear objectives to achieve using KPIs (measurable targets) to track success. For example, increasing sales by 15% in two months can be set as a KPI of some business problem. Another example of KPI is improve the speed of website loading by 20% in 30 days.</p><p>2. Data Collection: Data Collection – Gather data from reliable sources using observations, surveys, experiments, or APIs. Data must be relevant and accurate.</p><p>3. Data Cleaning (Preprocessing):– Fix errors, remove duplicates, fill missing values with estimated values, and organize data into a workable format. New features may be created from existing data. For example, if we have dates, we might create a new column for the day of the week. Clean and well-organized data is essential for making good predictions later on.</p><p>4. Data Analysis: After cleaning the data, we use statistics or machine learning to find patterns and trends. Visualization tools (graphs, charts) help understand the data. For example, we might want to know if a certain factor is causing an outcome, like is the weather affecting sales of certain products? At this stage, visualization tools like graphs or charts can be used to understand what's happening in the data.</p><h2>STAGES OF THE DATA SCIENCE LIFE CYCLE</h2><p>5. Data Modeling: Data Modeling – Organize data into a structured model showing relationships between entities. Test it with historical data.</p><p>6. Model Evaluation: Model Evaluation – Measure the model's accuracy and reliability against the goals. Ensure security and privacy. If it fails, go back and improve.</p><p>7. Model Deployment – Set up the model in a website, app, or database for real use. May be done in small steps or all at once.</p><p>8. Maintenance and Monitoring – Continuously monitor accuracy, speed, and reliability. Use user feedback to improve the model as conditions change.</p>",
+        "key": "Stages of DS Life Cycle"
+      },
+      {
+        "title": "Case Study",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/10th/unit_4.pdf",
+        "content": "<p>No text was extracted for this subtopic. Refer to the original PDF.</p>",
+        "key": "Case Study"
+      }
+    ]
   },
   "Unit 5": {
     "title": "Unit 5",
@@ -38,5 +340,17 @@
     "title": "Unit 8",
     "pdf": "assets/pdfs/federal-board/10th/unit_8.pdf",
     "topicStatus": "to-upload"
+  },
+  "Unit test": {
+    "title": "Unit test",
+    "topicStatus": "completed",
+    "pdf": "assets/pdfs/federal-board/10th/unit_3.pdf",
+    "content": "<p>No text was extracted for this subtopic. Refer to the original PDF.</p>"
+  },
+  "Unit 4: Introduction": {
+    "title": "Introduction",
+    "topicStatus": "completed",
+    "pdf": "assets/pdfs/federal-board/10th/unit_4.pdf",
+    "content": "<p>No text was extracted for this subtopic. Refer to the original PDF.</p>"
   }
 }

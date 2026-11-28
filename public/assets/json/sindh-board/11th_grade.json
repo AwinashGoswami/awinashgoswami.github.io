@@ -4,27 +4,92 @@
     "pdf": "assets/pdfs/sindh-board/11th/unit_1.pdf",
     "topicStatus": "to-upload"
   },
-   "Unit 2": {
+  "Unit 2": {
     "title": "Unit 2",
     "pdf": "assets/pdfs/sindh-board/11th/unit_2.pdf",
-    "topicStatus": "completed"
+    "topicStatus": "completed",
+    "topics": [
+      {
+        "title": "Computational Thinking",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/sindh-board/11th/unit_2.pdf",
+        "content": "<h2>Computational Thinking</h2><ul><li>Computational Thinking is a systematic approach to solving a problem using computer. The systematic approach include the properties algorithm, decomposition, pattern recognition, abstraction.</li></ul><h2>Computational Thinking Properties Cont.…</h2><ul><li>Decomposition – Breaking large problems into smaller, manageable sub-problems and solving them one by one.</li><li>Example: Instead of thinking about the whole wedding at once, break it into smaller tasks (Book a hall, Order food, Send invitations, Arrange decorations, Hire a photographer).</li><li>Pattern Recognition – Identifying similarities and differences in problems or data to create a general solution.</li><li>Example: Weather in Sindh - Every year, summer is hot and dry, and monsoon brings rain, by recognizing this yearly pattern, farmers decide when to plant crops.</li></ul><h2>Computational Thinking Properties Cont.…</h2><ul><li>Abstraction – Focusing on important information and ignoring irrelevant details. Reduces complexity and makes solutions easier to develop.</li><li>Example: Using Google Maps - When you use Google Maps to go from Karachi to Hyderabad, you only see roads and landmarks, you don't see trees, shops, or small houses — those details are hidden because they are not important for navigation.</li><li>Example 2: Using a Mobile Phone - You tap on the WhatsApp icon to open the app. You don't need to know the complex code behind it, the icon is an abstraction of all that code.</li></ul><h2>Computational Thinking Properties Cont.…</h2><ul><li>Decomposition – Breaking large problems into smaller, manageable sub-problems and solving them one by one.</li><li>Example: Instead of thinking about the whole wedding at once, break it into smaller tasks (Book a hall, Order food, Send invitations, Arrange decorations, Hire a photographer).</li><li>Pattern Recognition – Identifying similarities and differences in problems or data to create a general solution.</li><li>Example: Weather in Sindh - Every year, summer is hot and dry, and monsoon brings rain, by recognizing this yearly pattern, farmers decide when to plant crops.</li></ul>",
+        "key": "Computational Thinking"
+      },
+      {
+        "title": "Algorithm",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/sindh-board/11th/unit_2.pdf",
+        "content": "<h2>Computational Thinking</h2><ul><li>Computational Thinking is a systematic approach to solving a problem using computer. The systematic approach include the properties algorithm, decomposition, pattern recognition, abstraction.</li></ul>",
+        "key": "Algorithm"
+      },
+      {
+        "title": "Decomposition",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/sindh-board/11th/unit_2.pdf",
+        "content": "<h2>Computational Thinking</h2><ul><li>Computational Thinking is a systematic approach to solving a problem using computer. The systematic approach include the properties algorithm, decomposition, pattern recognition, abstraction.</li></ul>",
+        "key": "Decomposition"
+      },
+      {
+        "title": "Pattern Recognition",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/sindh-board/11th/unit_2.pdf",
+        "content": "<h2>Computational Thinking</h2><ul><li>Computational Thinking is a systematic approach to solving a problem using computer. The systematic approach include the properties algorithm, decomposition, pattern recognition, abstraction.</li></ul>",
+        "key": "Pattern Recognition"
+      },
+      {
+        "title": "Abstraction",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/sindh-board/11th/unit_2.pdf",
+        "content": "<h2>Computational Thinking</h2><ul><li>Computational Thinking is a systematic approach to solving a problem using computer. The systematic approach include the properties algorithm, decomposition, pattern recognition, abstraction.</li></ul>",
+        "key": "Abstraction"
+      },
+      {
+        "title": "Sorting Algorithm",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/sindh-board/11th/unit_2.pdf",
+        "content": "<h2>Sorting Algorithm</h2><ul><li>Sorting is the process of arranging items in a collection of data.</li><li>It may be ascending – lowest to highest (0-9, A-Z) or descending highest to lowest (9-0, Z-A).</li><li>Sorting organizes data which makes data more accessible for searching, retravel and analysis.</li><li>In this unit scope we will study sorting algorithms:</li><li>Bubble Sort</li><li>Selection Sort</li></ul><h2>Bubble Sort</h2><ul><li>Bubble sort is a simple sorting algorithm that repeatedly steps through a list, compares adjacent items, and swaps them if they're in the wrong order.</li><li>The advantage of bubble sort is that it is the easiest sorting algorithm to understand and explain; it doesn’t create a list or use extra RAM to perform sorting.</li><li>The disadvantages for bubble sort are;</li><li>It uses nested loop; the time it takes to sort grows exponentially.</li><li>Every swap requires the computer to perform three distinct operations.</li><li>It is okay for smaller size of array like 10 to 20 items but real-world Big Data it is useless.</li></ul><h2>Selection Sort</h2><ul><li>Selection sort is a simple sorting algorithm that repeatedly finds the smallest item in the unsorted part of the list and moves it to the front.</li><li>The advantages of selection sort are that it is very easy to understand. In every pass, it performs at most one swap which makes sorting quite efficient. It does not need extra memory.</li><li>The disadvantages of Selection Sorts are it has also nested loops. As the list grows, the time it takes to finish grows very fast. It is same like bubble sort, it performs well on smaller size of data but for larger size of data it is inefficient.</li></ul>",
+        "key": "Sorting Algorithm"
+      },
+      {
+        "title": "Searching Algorithm",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/sindh-board/11th/unit_2.pdf",
+        "content": "<h2>Searching Algorithm</h2><ul><li>Searching is the process of finding an item in a collection of data.</li><li>These algorithm help to find the position, existence, or value of the target element.</li><li>In this unit scope we will study searching algorithms:</li><li>Linear Search</li><li>Binary Search</li></ul><h2>Linear Search</h2><ul><li>Linear search (also called sequential search) is the simplest way to find an item in a list: you check each item one by one, from start to finish, until you find what you're looking for or reach the end.</li><li>Advantages: Linear Search works on any list, whether the data is sorted or not. The code is just a simple loop and an if statement, so it's very easy to write. For small lists (like 10 or 20 items), it's actually faster than other algorithms because there is no setup time. It also needs no extra memory to work.</li><li>Disadvantages: It gets very slow on big lists. If a list has 1 million items and your target is at the end, it has to check all 1 million items, and the time grows linearly as the list gets bigger. Also, if you have to search the same list over and over, it's much smarter to sort it once and use a faster search like Binary Search.</li></ul><h2>Binary Search</h2><ul><li>Binary Search works by repeatedly dividing the search interval in half and comparing the middle element to the target element. If the target is smaller, it searches the left half; if larger, it searches the right half. It repeats this halving process until the item is found or the list is empty. Its only limitation is that the list must be sorted.</li><li>Advantages: Binary search is incredibly fast because it halves the search area at every step, finding an item in a million-item list in just 20 steps. This makes it perfect for handling large amounts of data. It is especially great for static lists, like phone books, that you need to search many times, saving a massive amount of time.</li><li>Disadvantages: The biggest catch is that binary search only works on lists that are already sorted; it fails completely on scrambled data. If a list isn't sorted, spending time to sort it first might be slower than just doing a simple linear search. Also, it only works well with arrays (where you can jump to the middle) and is more prone to coding errors, like infinite loops, than linear search.</li></ul>",
+        "key": "Searching Algorithm"
+      },
+      {
+        "title": "Evaluation Criteria of Algorithm",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/sindh-board/11th/unit_2.pdf",
+        "content": "<h2>Evaluation Criteria of Algorithm</h2><p>Correctness</p><p>Efficiency</p><p>Clarity</p><p>An algorithm is correct if it</p><p>We measure any algorithm</p><p>Algorithm must be easy to read,</p><p>understandable and easy to modify by other users. For clarity the algorithm should follow the following principles. • Steps are clearly written. • Variable names are meaningful. • The logic structure is coupled with indentation and comments. • The flow of control (IF, LOOP, etc.) are easy to follow.</p><p>produces the expected output. To be correct, it must: • Solve the exact problem as defined. • Handle all inputs gracefully, including edge cases like negative numbers, empty strings, or null values. • Always finish, reaching a logical end without getting stuck in an infinite loop. • (Example: Reading a number and checking if the remainder of dividing by 2 is 0 to print \"Even\" or \"Odd\".)</p><p>efficiency through time and space as resources. In simple words we find how fast it runs as input size grows and how much memory it uses. For this we check. • Does the algorithm scale well with larger input sizes? • Is there a way to make it faster or use less memory? • Is the algorithm optimized for real-world use? • Example: A linear search is less efficient than binary search when dealing with large sorted data sets.</p>",
+        "key": "Evaluation Criteria of Algorithm"
+      },
+      {
+        "title": "How to Decide Which Algorithm to Use",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/sindh-board/11th/unit_2.pdf",
+        "content": "<h2>How to Decide Which Algorithm to Use</h2><ul><li>It can be difficult to decide which algorithm to use. Before deciding which algorithm is best for our problem, we must consider the following questions:</li><li>What is the type of problem?</li><li>What is input size?</li><li>Is the data sorted?</li><li>Do we need Speed and Memory efficiency?</li></ul><h2>How to Decide Which Algorithm to Use</h2><ul><li>Simple Decision Guide: Now we have some question and also have some problem to decide what the best algorithm for specific problem is.</li><li>If searching on unsorted data then use Linear Search algorithm.</li><li>If searching on sorted data then use Binary Search algorithm.</li><li>If data needs ordering, then use Sorting algorithm.</li><li>If problem repeats many times, then use Dynamic Programming algorithm.</li></ul><p>Example:</p><ul><li>Find a number in a sorted list</li><li>Is the data sorted?</li><li>Is a fast result needed?</li><li>Choose: Binary Search</li></ul>",
+        "key": "How to Decide Which Algorithm to Use"
+      }
+    ]
   },
-   "Unit 3": {
+  "Unit 3": {
     "title": "Unit 3",
     "pdf": "assets/pdfs/sindh-board/11th/unit_3.pdf",
     "topicStatus": "to-upload"
   },
-   "Unit 4": {
+  "Unit 4": {
     "title": "Unit 4",
     "pdf": "assets/pdfs/sindh-board/11th/unit_4.pdf",
     "topicStatus": "to-upload"
   },
-   "Unit 5": {
+  "Unit 5": {
     "title": "Unit 5",
     "pdf": "assets/pdfs/sindh-board/11th/unit_5.pdf",
     "topicStatus": "to-upload"
   },
-   "Unit 6": {
+  "Unit 6": {
     "title": "Unit 6",
     "pdf": "assets/pdfs/sindh-board/11th/unit_6.pdf",
     "topicStatus": "to-upload"

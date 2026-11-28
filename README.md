@@ -9,7 +9,7 @@ Deploys to: [https://awinashgoswami.github.io/](https://awinashgoswami.github.io
 ## Features
 
 - **Classrooms:** Curated curriculum notes and topic navigation for Sindh Board (9th–12th), Federal Board (9th–12th), Cambridge (O/A Level), and University.
-- **Study Notes:** Topic-by-topic notes viewer with live PDF availability detection and mobile-friendly document preview.
+- **Study Notes:** PDF-backed units expand into selectable subtopics, each with a simple HTML content string and a linked PDF for reference.
 - **Practice Quizzes:** 30-second per-question timed quizzes with instant feedback, audio cues, progress saving/resuming, and downloadable report cards.
 - **CS Books:** Curated collection of open/free computer science books with direct PDF downloads and category filtering.
 - **Searchable Glossary:** Instant search across CS terms and definitions, with supplementary Wikipedia search fallback.

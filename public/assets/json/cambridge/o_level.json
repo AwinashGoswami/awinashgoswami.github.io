@@ -2,5 +2,10 @@
   "Data Representation": {
     "title": "Data Representation",
     "pdf": "assets/pdfs/cambridge/o-level/data-representation.pdf"
+  },
+  "Programming Fundamentals (HTML sample)": {
+    "title": "Programming Fundamentals",
+    "topicStatus": "completed",
+    "content": "<p>Programs are sets of instructions that tell a computer how to perform a task. A clear solution starts by understanding the problem, identifying the required input and output, then writing the steps in a logical order.</p><h2>Variables store information</h2><p>A variable is a named place to store a value while a program runs. Choose a descriptive name so the purpose of the value is easy to understand.</p><pre><code>student_name = \"Amina\"\nscore = 8\npassed = score >= 5</code></pre><h2>Make decisions with conditions</h2><p>A condition lets a program choose which instructions to run. The example below displays a different message depending on the score.</p><pre><code>if score >= 5:\n    print(\"You passed\")\nelse:\n    print(\"Try again\")</code></pre><div class=\"study-note-callout\"><strong>Remember:</strong> Use clear variable names, keep each step focused, and test both outcomes of a decision.</div><h2>Check your understanding</h2><ol><li>What information does the variable <code>score</code> store?</li><li>What message is displayed when <code>score</code> is less than 5?</li></ol>"
   }
 }

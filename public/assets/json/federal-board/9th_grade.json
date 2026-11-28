@@ -5,19 +5,256 @@
     "topicStatus": "to-upload"
   },
   "Unit 2": {
-    "title": "Unit 2",
+    "title": "Computational Thinking & Algorithms",
     "pdf": "assets/pdfs/federal-board/9th/unit_2.pdf",
-    "topicStatus": "completed"
+    "topicStatus": "completed",
+    "topics": [
+      {
+        "title": "INTRODUCTION",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_2.pdf",
+        "content": "<h2>INTRODUCTION</h2><ul><li>A computer is a machine that solves problems by accepting inputs, performing operations, and presenting outputs.</li><li>Computers can't think — they only perform operations written by us as algorithms and fed in as programs.</li><li>You can't program a computer to solve something you don't know how to solve yourself. So, you must first understand the problem, create a solution, and instruct the computer accordingly.</li><li>Computers vary in size and capacity, but computation is mainly based on the processor and main memory.</li></ul>",
+        "key": "INTRODUCTION"
+      },
+      {
+        "title": "PROBLEMS",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_2.pdf",
+        "content": "<h2>PROBLEMS</h2><p>A problem is a challenge or situation that needs to be overcome using some action. The problems are present in all fields such as economic, healthcare, education, transportation, internet, biology and many more.</p><p>Education</p><p>Transportation</p><p>Healthcare</p><p>Biology</p><p>Internet</p><p>How to increase</p><p>Economic</p><p>literacy rate in</p><p>How to expand</p><p>How do 5G cell</p><p>What to produce?</p><p>Pakistan?</p><p>Why is the number of vehicles growing</p><p>How to secure mobile banking</p><p>up?</p><p>access to medicines?</p><p>phone signals harm humans?</p><p>transactions?</p><p>What subject</p><p>How to manage limited budgets?</p><p>How to stop</p><p>How do trees give</p><p>Why do websites</p><p>infectious</p><p>earth all its</p><p>areas of education should</p><p>be focused on</p><p>Why the accidents on motorways are</p><p>diseases?</p><p>oxygen?</p><p>show unwanted advertisements?</p><p>more?</p><p>increasing?</p>",
+        "key": "PROBLEMS"
+      },
+      {
+        "title": "IDENTIFYING A COMPUTING PROBLEM",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_2.pdf",
+        "content": "<h2>IDENTIFYING A COMPUTING PROBLEM</h2><p>In computer science, a problem is a challenge or situation that needs to be overcome using some action. A computing problem is solved step-by-step using computation (arithmetic or logical). These problems usually have a well-defined input and desired output properties. Below are the types of computing problems:</p><ul><li>Decision Problems</li><li>Search Problems</li><li>Counting Problems</li></ul><p>Decision Problems – A problem where the input requires a binary response: Yes or No (or True/False). Complex cases may involve multiple decision factors.</p><p>Examples:</p><ul><li>Is a given number odd or even?</li><li>Is Ahmed present today?</li><li>Does the sequence contain \"aa\"?</li></ul><h2>IDENTIFYING A COMPUTING PROBLEM</h2><p>Search Problems – In science and engineering, many problems are solved using search. We have a set of objects and search for the solution among them. These are often represented using graphs (nodes + links).</p><p>Three things needed to solve:</p><ul><li>Initial State – The node where the search starts.</li><li>Operations – The moves that transition from one node to another.</li><li>Goal – The target or end condition.</li></ul><p>Examples:</p><ul><li>Route Finding Problem – Find a route from city S to city T on a map (nodes = cities, links = routes).</li><li>Eight Puzzle Problem – A 3×3 board with 8 numbered tiles and 1 empty space. Slide tiles (left, right, up, down) to match the final configuration.</li></ul><h2>IDENTIFYING A COMPUTING PROBLEM</h2><p>Counting Problems work on the principle that if one event has A choices and another has B choices, the total unique combinations = A × B.</p><ul><li>Example 1:</li><li>Shirts = 5, Pants = 3</li><li>Total outfits = 5 × 3 = 15</li><li>Example 2:</li><li>Buying a computer system:</li><li>Monitors = 4</li><li>Keyboards = 2</li><li>Computers = 4</li><li>Printers = 3</li></ul><p>Total possible systems = 4 × 2 × 4 × 3 = 96</p>",
+        "key": "IDENTIFYING A COMPUTING PROBLEM"
+      },
+      {
+        "title": "PROBLEM SOLVING",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_2.pdf",
+        "content": "<h2>PROBLEM SOLVING</h2><p>Problem Solving is the process of analyzing a situation and responding to generate a solution.</p><p>4 Steps for Simple Problems:</p><ul><li>Define and analyze – What is the problem and why is it happening?</li><li>Design a plan – What will we do? (Algorithm)</li><li>Implement the plan – Code it using a programming language.</li><li>Evaluate – Did our plan work?</li></ul><p>6 Steps for Complex Problems:</p><ul><li>Define and analyze the problem.</li><li>Decompose – Break it into manageable sub-problems.</li><li>Identify potential plans for each sub-problem (Plan A, B, C).</li><li>Select and design the best plan.</li><li>Implement that plan.</li><li>Evaluate.</li></ul><p>Before acting, a problem must be thoroughly investigated. Defining a problem requires clarity and specified objectives.</p>",
+        "key": "PROBLEM SOLVING"
+      },
+      {
+        "title": "INPUT-PROCESSING-OUTPUT (I-P-O) MODEL",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_2.pdf",
+        "content": "<h2>INPUT-PROCESSING-OUTPUT (I-P-O) MODEL</h2><p>Computer systems work on the Input-Process-Output (IPO) model. Analyzing a problem means breaking it into three components:</p><ul><li>Input – The requirements/data given to the system from the environment.</li><li>Processing – The operations/computations the system performs based on the input.</li><li>Output – The result presented back to the environment.</li></ul><p>Correct identification of all three is required to solve a problem properly.</p>",
+        "key": "INPUT-PROCESSING-OUTPUT (I-P-O) MODEL"
+      },
+      {
+        "title": "COMPUTATIONAL THINKING",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_2.pdf",
+        "content": "<h2>COMPUTATIONAL THINKING</h2><p>Computational Thinking is the ability to think in a certain way to solve problems using computation. Tip: Before learning programming, understand computational thinking.</p><p>Importance:</p><p>Helps reflect clearly on a problem and define a repeatable solution .</p><p>Goal is not just to solve one instance, but to build an automated system that solves all similar problems.</p><p>It is an extension of logical thinking .</p><p>Properties:</p><p>Decomposition – Breaking large problems into smaller, manageable sub-problems and solving them one by one.</p><p>Abstraction – Removing unnecessary details to focus on essential information.</p><p>Pattern Recognition – Looking for patterns or similarities with previously solved problems.</p><p>Algorithm Design – Creating a step-by-step plan to solve the problem.</p>",
+        "key": "COMPUTATIONAL THINKING"
+      },
+      {
+        "title": "PRINCIPLES OF COMPUTATIONAL THINKING",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_2.pdf",
+        "content": "<h2>PRINCIPLES OF COMPUTATIONAL THINKING</h2><p>Logical Thinking means analyzing a situation using reason to reach sensible decisions. It requires gathering relevant facts and choosing the best path based on evidence.</p><p>Example: You enter your home and see water on the floor. What happened? You use facts and reasoning to figure out the cause.</p><p>Key Point: Logical thinking is fundamental to computational thinking. Computers use logic in computation, but they cannot think logically on their own — they must be programmed to do so.</p>",
+        "key": "PRINCIPLES OF COMPUTATIONAL THINKING"
+      },
+      {
+        "title": "ALGORITHMIC THINKING",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_2.pdf",
+        "content": "<h2>ALGORITHMIC THINKING</h2><p>Algorithmic Thinking is about problem-solving with step by step. Computers do nothing by magic — algorithmic thinking is a way of getting to a solution by identifying the steps needed and implementing them in a logical and efficient manner. It involves breaking complex problems into smaller parts and solving them one at a time.</p><p>Example Algorithm – Find the Largest of Three Numbers:</p><p>Step 1: Let A = 10, B = 20, C = 30.</p><p>Step 2: Check if A is the largest (A &gt; B and A &gt; C).</p><p>Step 3: If A is largest, stop. Otherwise, continue.</p><p>Step 4: Check if B is the largest (B &gt; A and B &gt; C).</p><p>Step 5: If B is largest, stop. Otherwise, continue.</p><p>Step 6: C is the largest.</p>",
+        "key": "ALGORITHMIC THINKING"
+      },
+      {
+        "title": "METHODS TO DESIGN A SOLUTION",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_2.pdf",
+        "content": "<h2>METHODS TO DESIGN A SOLUTION</h2><p>Once the problem is fully understood, the next step is to design a solution. This means defining how the software will meet the requirements and objectives of the problem.</p><p>Two methods used to design a solution:</p><p>Flowcharts</p><p>Concept Maps</p><p>Flowcharts A flowchart is a diagrammatic representation of an algorithm. It describes what operations are required to solve a given problem.</p><p>Importance of Flowcharts:</p><ul><li>Illustrates the sequence of operations as a diagram.</li><li>Programmers draw flowcharts before writing programs.</li></ul>",
+        "key": "METHODS TO DESIGN A SOLUTION"
+      },
+      {
+        "title": "METHODS TO DESIGN A SOLUTION: FLOWCHART",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_2.pdf",
+        "content": "<h2>METHODS TO DESIGN A SOLUTION: FLOWCHART</h2>",
+        "key": "METHODS TO DESIGN A SOLUTION: FLOWCHART"
+      },
+      {
+        "title": "FLOWCHART PROBLEM: EXAMPLES",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_2.pdf",
+        "content": "<h2>FLOWCHART PROBLEM: EXAMPLES</h2>",
+        "key": "FLOWCHART PROBLEM: EXAMPLES"
+      }
+    ]
   },
   "Unit 3": {
-    "title": "Unit 3",
+    "title": "Programming Fundamentals",
     "pdf": "assets/pdfs/federal-board/9th/unit_3.pdf",
-    "topicStatus": "completed"
+    "topicStatus": "completed",
+    "topics": [
+      {
+        "title": "Basic Terminologies",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_3.pdf",
+        "content": "<h2>BASIC TERMINOLOGIES CONT.…</h2><p>URL: It is the web address you type in a browser to visit a specific webpage e.g. https://www.google.com</p><p>Breakdown of a simple URL: https://www.example.com/home</p><p>– https:// – Protocol (rules for transferring data)</p><p>– www.example.com – Domain name (website's address)</p><p>– /home – Path (specific page or file)</p><h2>BASIC TERMINOLOGIES CONT.…</h2><p>Search Engine: It is a tool/website that helps you find information on the internet.</p><p>You type keywords or questions, and it shows you a list of relevant webpages.</p><p>Examples: Google, Bing, Yahoo, DuckDuckGo.</p><h2>BASIC TERMINOLOGIES CONT.…</h2><p>Web Hosting Service: It is a service to stores your website's files (text, images, videos) on a server (a powerful computer) so that people can access it on the internet.</p><p>Without web hosting, your website cannot be viewed online.</p><p>Common web hosting providers: Hostinger, Bluehost, GoDaddy.</p><h2>BASIC TERMINOLOGIES CONT.…</h2><p>Web Application: It is an interactive program that runs in browser and allows to do things (not just read information), like:</p><ul><li>Send emails (Gmail)</li><li>Edit documents (Google Docs)</li><li>Shop online (Amazon)</li><li>Book tickets (MakeMyTrip)</li></ul><p>Key difference from a normal webpage:</p><p>– Webpage = mostly read-only information (like a news article).</p><p>– Web application = lets you interact, enter data, and get</p><p>results based on your actions.</p><h2>BASIC TERMINOLOGIES CONT.…</h2><p>Static Website: A website where content stays the same for every user unless the developer manually changes the code.</p><p>It is made using only HTML, CSS, and sometimes JavaScript (no databases or server-side processing).</p><p>Examples:</p><p>A personal portfolio page</p><p>A small business brochure site</p><p>A landing page with fixed information</p><h2>BASIC TERMINOLOGIES CONT.…</h2><p>Dynamic Website: A website where content changes based on the user, time, or actions.</p><p>It uses server-side languages (like PHP, Python, or JavaScript) and databases to generate pages on the fly.</p><p>Content is not fixed – it is created in real-time when someone visits.</p><p>Examples:</p><ul><li>Facebook (feed changes for each user)</li><li>YouTube (recommendations based on your history)</li><li>Amazon (product suggestions and personalized prices)</li><li>Gmail (your inbox updates with new emails)</li></ul><h2>BASIC TERMINOLOGIES CONT.…</h2><p>Front-End Development: It is the part of web development that deals with everything the user sees and interacts with directly in their browser. It focuses on the look, feel, and behavior of a website or web application.</p><p>Key Technologies:</p><ul><li>HTML – Structure (headings, paragraphs, images)</li><li>CSS – Styling (colors, fonts, layout)</li><li>JavaScript – Interactivity (buttons, animations, forms)</li></ul><p>Examples of what front-end developers do:</p><ul><li>Design menus, buttons, and forms</li><li>Make a website look good on mobile and desktop</li><li>Create smooth animations and pop-ups</li><li>Ensure fast loading and easy navigation</li></ul><h2>BASIC TERMINOLOGIES CONT.…</h2><p>Back-End Development: It is the part of web development that deals with everything behind the scenes – the server, database, and application logic that users do not see. It makes sure the website works properly, stores data, and processes user requests.</p><p>Key Technologies:</p><ul><li>Languages: Python, PHP, Java, Ruby, C#, JavaScript (Node.js)</li><li>Databases: MySQL, PostgreSQL, MongoDB (to store user data)</li><li>Servers: Apache, Nginx (to host and run the website)</li></ul><p>Examples of what back-end developers do:</p><ul><li>Store user login details in a database</li><li>Process online payments securely</li><li>Send emails or notifications</li><li>Fetch and send data to the front-end when a user clicks a button</li></ul><h2>BASIC TERMINOLOGIES CONT.…</h2><p>Back-End Development: It is the part of web development that deals with everything behind the scenes – the server, database, and application logic that users do not see. It makes sure the website works properly, stores data, and processes user requests.</p><p>Key Technologies:</p><p>Languages: Python, PHP, Java, Ruby, C#, JavaScript (Node.js)</p><p>Databases: MySQL, PostgreSQL, MongoDB (to store user data)</p><p>Servers: Apache, Nginx (to host and run the website)</p><p>Examples of what back-end developers do:</p><p>Store user login details in a database</p><p>Process online payments securely</p><p>Send emails or notifications</p><p>Fetch and send data to the front-end when a user clicks a button</p>",
+        "key": "Basic Terminologies"
+      },
+      {
+        "title": "HTML",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_3.pdf",
+        "content": "<h2>HTML</h2><ul><li>Hypertext Markup Language (HTML) is used to define contents with help of tags for webpage.</li><li>Tags are written with angle brackets '&lt;'and '&gt;’. For instance; &lt;p&gt; &lt;/p&gt; tag used for paragraph and &lt;h1&gt; &lt;/h1&gt;to define largest heading.</li><li>The content is written between opening and closing tag such as &lt;p&gt; and &lt;/p&gt; respectively.</li><li>There are also some tag which don’t need ending tags like &lt;br/&gt; &lt;hr&gt; for break line and horizontal line respectively.</li><li>Actual Code example of tag and its content: &lt;p&gt; This is my first website &lt;/p&gt; this line will display the in browser.</li><li>You can write your html code in a notepad and run it in a browser.</li><li>Other better software for the coding that help in minimizing your coding efforts are Visual Studio, NetBeans, etc.</li></ul>",
+        "key": "HTML"
+      },
+      {
+        "title": "Tags in HTML",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_3.pdf",
+        "content": "<h2>TAGS IN HTML</h2><ul><li>html: This is first tag of the HTML document, everything we see on browser lies inside the tag.</li><li>head: This tag comes after &lt;html&gt; tag which is used to define metadata which is not for browser content but information about website like title and links like style.css and script.js etc.</li><li>title: &lt;title&gt; tag is used define name of the website which we see on tab in a browser.</li><li>body: &lt;body&gt; tag is one where we write our actual content like headings, paragraphs, links, buttons etc.</li><li>Tags for Headings: There are six headings in html document from h1 to h6 as largest to smallest &lt;h1&gt; &lt;/h1&gt;</li><li>Tag for Line Break: To split a sentence into multiple lines a tag is used.</li><li>span: &lt;span&gt; tag is used to write content but it takes space of only content.</li><li>div: &lt;div&gt; tag is used to write content but it takes space of entire width.</li></ul>",
+        "key": "Tags in HTML"
+      },
+      {
+        "title": "Tags used in text",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_3.pdf",
+        "content": "<h2>TAGS USED IN TEXT</h2><p>Tag-Pair Task</p><p>p Paragraph, sentence</p><p>b To make characters bold</p><p>i Text is shown in italics</p><p>em When you need to emphasize a word but with italics.</p><p>strong When emphasize a word but with bold</p><p>sup Superscript, helpful in formula and footnotes</p><p>sub Subscript, helpful in formula and footnotes</p><p>u Underline a text</p><p>small Smaller text size, like footnote</p><h2>TAGS IN HTML CONT.…</h2><ul><li>img: &lt;img src=“tsf_logo.jpg”&gt; is used to insert image, src short for source is the path where the file is located.</li><li>Bullets: &lt;ul&gt; stands for unordered list is used to define bullets. Bullets can be of type circle, square or disc.</li><li>Numbering: &lt;ol&gt; stands for ordered list is used to define numbering.</li><li>Links: &lt;a&gt; tag also called anchor tag or hyperlink used to generate link. A link can be text and image. In the link tag we have an attribute – target which define whether the link would open in same or new tab.</li><li>Table : &lt;table&gt; tag is used to generate table. There are other multiple tags used inside table tag which will discuss in practical task referring the textbook.</li><li>Video: &lt;video&gt; tag is used to add video.</li></ul>",
+        "key": "Tags used in text"
+      },
+      {
+        "title": "Cascading Style Sheets (CSS)",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_3.pdf",
+        "content": "<h2>CASCADING STYLE SHEETS (CSS)</h2><ul><li>The CSS is used to add designing in the HTML content. For instances; colors, layout, font style etc.</li><li>In HTML, there are three ways to incorporate CSS; inline, internal, external.</li><li>Inline CSS: in this type, we applying styling on tag in the opening tag.</li><li>Internal CSS: in this type, we apply styling using style tag inside in the head.</li><li>External CSS: in this type, we apply styling by integrating external CSS file link.</li></ul>",
+        "key": "Cascading Style Sheets (CSS)"
+      },
+      {
+        "title": "JavaScript (JS)",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_3.pdf",
+        "content": "<h2>JAVASCRIPT (JS) CONT.…</h2><ul><li>Variable:</li><li>A variable is an entity that stores some value for later use.</li><li>var, let keywords are used to declare variables in JS.</li><li>Variable hold the data of numbers, string, Boolean value.</li><li>JS is case sensitive; meaning 'reward' and 'Reward' are two different variables.</li><li>Before using any variable, it must be declared otherwise JS will throw error.</li><li>Operators:</li><li>JS supports arithmetic operators (+, -, x, /).</li><li>Modulus (%) operator is an additional operator used to find remainder.</li></ul><h2>JAVASCRIPT (JS) CONT.…</h2><ul><li>Conditional Statement:</li><li>Conditional statement is a core feature of programming which help decide a choice based on some criteria.</li><li>The keywords ‘if’, ‘else if’, ‘else’ are used to apply conditional statement.</li></ul><p>Operator Name Example</p><p>== Is equal x == y</p><p>!= Is not equal x != y</p><p>&gt; Greater than x &gt; y</p><p>&lt; Less than x &lt; y</p><p>&gt;= Greater than or equal to x &gt;= y</p><p>&lt;= Less than or equal to x &lt;= y</p><h2>JAVASCRIPT (JS) CONT.…</h2><ul><li>Iterative Statement:</li><li>These are statements which require task to be done in multiple times. For this loops come into action such as for loop.</li><li>Nested loops:</li><li>A loop inside a loop is called nested loop.</li></ul><h2>JAVASCRIPT (JS) CONT.…</h2><ul><li>Arrays:</li><li>An array is a data type that holds a homogeneous set of elements, so you don't need separate variables like num1, num2, ... num25. Instead, declare one array of 25 values and access any value directly by its index. Note that array indexing starts at 0. e.g. let fruits = [\"Apple\", \"Banana\", \"Orange\"];</li></ul><h2>JAVASCRIPT (JS) CONT.…</h2><ul><li>Functions:</li><li>A function is a reuseable block of code designed to perform a specific task.</li><li>Languages provide built-in functions like `prompt()` and `input()`.</li><li>A function has a name, can have parameters and calling.</li></ul><h2>JAVASCRIPT (JS) CONT.…</h2><ul><li>Debug the Code:</li><li>Debugging is a process of finding and fixing errors , or “bugs” in computer program.</li></ul><h2>JAVASCRIPT (JS) CONT.…</h2><ul><li>Debug the Code:</li></ul><ul><li>Debugging is a process of finding and fixing errors , or “bugs” in computer program.</li></ul>",
+        "key": "JavaScript (JS)"
+      }
+    ]
   },
   "Unit 4": {
-    "title": "Unit 4",
+    "title": "Data And Analysis",
     "pdf": "assets/pdfs/federal-board/9th/unit_4.pdf",
-    "topicStatus": "completed"
+    "topicStatus": "completed",
+    "topics": [
+      {
+        "title": "Introduction",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_4.pdf",
+        "content": "<p>No text was extracted for this subtopic. Refer to the original PDF.</p>",
+        "key": "Introduction"
+      },
+      {
+        "title": "Data",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_4.pdf",
+        "content": "<h2>DATA</h2><ul><li>Data is an information or facts that we gather about something. It can be represented by numbers, measurements, descriptions, sounds or pictures.</li><li>Here are two examples of data. In a science experiment when you record the temperatures at different times, that temperature values are data. If you conduct a survey of your classmates and get to know how many of them like Mathematics, it will be called data.</li></ul>",
+        "key": "Data"
+      },
+      {
+        "title": "Data Analytics",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_4.pdf",
+        "content": "<h2>DATA ANALYTICS</h2><ul><li>Data Analytics refers to the process of carefully studying data to identify patterns and draw conclusions.</li><li>To analyze data, we use mathematical calculations, statistical techniques, charts, or other tools to understand data.</li><li>For example, after recording hourly temperature data, you can create a graph to see how it changed over time. From the graph, you conclude that it got warmer as the day went on — that is the result of your data analysis.</li><li>So, data is the information we collect, and data analytics is how we observe it to get meaningful information. Data analytics can be quantitative (numeric – height, temperature, marks) or qualitative (descriptive - color, gender, taste)</li></ul>",
+        "key": "Data Analytics"
+      },
+      {
+        "title": "Data Science",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_4.pdf",
+        "content": "<h2>DATA SCIENCE</h2><ul><li>Data Science refers to an interdisciplinary field of mathematics, statistics, data analysis, and machine learning to analyze data and to extract knowledge and insights from it.</li><li>The insight result drawn can be used for making informed decisions to solve real world problems e.g., medical, education, scientific research, and business etc.</li></ul>",
+        "key": "Data Science"
+      },
+      {
+        "title": "Concepts of Data Science",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_4.pdf",
+        "content": "<h2>CONCEPTS OF DATA SCIENCE</h2><p>Data A data is an information collected from different sources. It could be structured in the form of tables or unstructured in the form of audio, video, tweets, pdf files etc.</p><p>Dataset A collection of related data organized in a structured way which is ready for the project of data science.</p><p>Statistics is the analysis of the frequency of past events and probability is to predict the likelihood of future events. Data scientists use statistics and probability to find patterns and trends in the data.</p><p>Statistics and Probability</p><h2>CONCEPTS OF DATA SCIENCE</h2><p>Mathematics Mathematics is a fundamental part of data science which helps to solve problems, optimize the model performances, and interpret huge complex data into simple and clear results, for decision making.</p><p>Machine Learning is a branch of Artificial Intelligence (AI) that allows computers to learn from data without being explicitly programmed.</p><p>Machine Learning</p><p>Deep Learning</p><p>Deep learning is the subset of Machine learning, with emphasis on the simulation or imitation of human brain's behavior by using artificial neural networks.</p><h2>CONCEPTS OF DATA SCIENCE</h2><p>Data Mining Data mining is the process of discovering patterns and relationships in existing datasets. The usage of techniques and tools is limited in data mining as compared to data science.</p><p>Data visualization is the graphical representation of data using common charts, plots, infographics, and animations.</p><p>Data Visualization</p><p>Big Data Big data refers to handling large volumes of data. The huge size of data provides more opportunities for machine learning and provides better results.</p><h2>CONCEPTS OF DATA SCIENCE</h2><p>Predictive Analysis</p><p>Predictive analysis is the use of data to predict future trends and events based on historical data.</p><p>Natural Language Processing</p><p>It is the study of interaction between human language and computers. The common uses of NLP are chatbots, language translators and sentiment analysis.</p><p>(NLP)</p>",
+        "key": "Concepts of Data Science"
+      },
+      {
+        "title": "Scope and application of Data Science",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_4.pdf",
+        "content": "<h2>SCOPE AND APPLICATION OF DATA SCIENCE</h2><ul><li>Data science is used for a wide range of applications which includes predictive analytics, data visualization, recommendation systems, sentiment analysis, fraud detection, and decision-making in various industries like healthcare, finance, marketing, and technology.</li><li>Apart of them, various business problems can be solved through data science, some of them are as follows:</li><li>To decide the best routes for shipping of goods or passenger airplanes</li><li>To choose the best product among many, which one to buy A or B</li><li>To foresee delays for flight/ship/train etc. (through predictive analysis)</li><li>To create promotional offers (which products are more popular than others)</li><li>To find the best suitable time to deliver goods to reduce cost</li><li>To forecast next year's revenue for a company</li><li>To analyze health benefit of physical training programs</li><li>To predict some fore coming event like who will win elections</li></ul><h2>BUSINESS PROBLEMS AND DATA SCIENCE</h2><p>Industry: Data science helps make data-driven decisions by analyzing historical data, predicting future trends, improving marketing, and enhancing quality control.</p><p>Consumer Goods: It helps optimize inventory according to demand forecasting for particular social groups, communities, and demographics.</p><p>Logistics Companies: These companies use it for route optimization, demand forecasting, real-time tracking, load balancing, carrier selection, cost reduction, and global trade optimization.</p><p>Stock Markets: Data science helps with algorithmic trading, market sentiment analysis, volatility predictions, quantitative analysis, machine-learning based trading, market surveillance, and risk management.</p><p>E-commerce: It supports recommendation systems, customer segmentation, shopping cart analysis, fraud detection, supply chain optimization, and customer sentiment analysis.</p>",
+        "key": "Scope and application of Data Science"
+      },
+      {
+        "title": "Data types in Data Science",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_4.pdf",
+        "content": "<h2>DATA TYPES IN DATA SCIENCE</h2><p>Data Type</p><p>Qualitative</p><p>Quantitative</p><p>(descriptive)</p><p>(objective)</p><p>Ordinal</p><p>Nominal</p><p>Discrete</p><p>Continuous</p><p>(ordered)</p><p>(unordered)</p><p>(countable)</p><p>(measurable)</p><h2>DATA TYPES IN DATA SCIENCE</h2><ul><li>Qualitative or Categorical data describes a group of objects that can be labeled according to some category. For example, data including colors, places, etc. It is further subdivided into two types:</li><li>Ordinal Data: Ordinal data sees a specific ranking or order. Such as in (1st, 2nd, 3rd) economic status (Low, Mid, High), or military rank (Major, Major General etc.)</li><li>Nominal Data: Nominal data does not have any order and can be labelled into mutually exclusive categories. For example, if we consider the categories of transportation as vehicle (car, bus, van) , gender (male, female), city (Karachi, Islamabad), color (brown, green), employment status (employed, unemployed) etc.</li><li>Quantitative or Numerical data deals with numeric values. Examples of numeric data are height, weight, number of students in a school, fruits in a basket etc. Quantitative data can be further divided into two types:</li><li>Discrete Data: It includes countable data form which can only take certain values and cannot be further subdivided into smaller units. For example, the number of product reviews (5), ticket sold (250), computers in lab (20).</li><li>Continuous Data: It refers to the unspecified uncountable number of possible measurements in points. For example, daily wind speed (12mph), weight of newborn babies (1.5kg), freezer's temperature (23.43 degree) etc.</li></ul>",
+        "key": "Data types in Data Science"
+      },
+      {
+        "title": "Sources of data",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_4.pdf",
+        "content": "<h2>SOURCES OF DATA</h2><ul><li>Data Collection is the first step in analyzing data for predictive analysis and decision making, done through reliable sources.</li><li>Primary Data is collected directly by questionnaires, surveys, interviews, experiments, and recording observations.</li><li>Secondary Data is collected from data that was previously recorded from primary sources.</li></ul><p>Sources of Data:</p><p>– Website: Collecting tweets regarding a topic or thread.</p><p>– Surveys: Collecting firsthand data about an event, movie, or anything else.</p><p>– Sensors: Collecting seismic data about changes under the earth that cause earthquakes.</p>",
+        "key": "Sources of data"
+      },
+      {
+        "title": "Dataset and Database",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_4.pdf",
+        "content": "<h2>DATASET AND DATABASE</h2><ul><li>A dataset is a structured or organized collection of data in form of table which is ready for data science project. Example (Excel Workbook, SQL Table)</li><li>A database is a storage where data is stored and can be accessed electronically for further operations – CURD (Create, Retrieve, Update, Delete). Example (DB of Telcom Company, School Record).</li><li>To perform CURD in a database, we need a Database Management System (DBMS). There are different DBMS types depending on the database:</li><li>Relational databases store data in tables — managed by MySQL, Oracle, MS-Access, IBM Db2. These are most used in Data Science for tabular data.</li><li>Non-relational databases store data as key-value pairs, column families, or graphs — managed by MongoDB and Cassandra. These are also called NoSQL DBMS.</li></ul>",
+        "key": "Dataset and Database"
+      },
+      {
+        "title": "Data Collection in Data Science",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_4.pdf",
+        "content": "<h2>DATA COLLECTION IN DATA SCIENCE</h2><p>Data Collection is the process of collecting information from relevant sources to find a solution to the given statistical inquiry. Collection of Data is the first and foremost step in a statistical investigation. Two Data collection methods are:</p><p>Primary data collection</p><p>Secondary data collection</p><p>methods</p><p>methods</p><p>It involves data collection using existing data collected by</p><p>It involves the collection of original data directly from the data source or via direct interaction with the respondent. A</p><p>someone else for some purpose. Such data is usually available in the form of published material like research papers, books, websites etc. Some common secondary data</p><p>respondent is a person from whom the statistical information required for the inquiry is collected. Some common primary data collection methods are as follows:</p><p>collection methods are as follows:</p><p>i. Surveys and Questionnaires</p><p>i. Published sources</p><p>ii. Interviews iii. Observations</p><p>ii. Online databases iii. Government and institutional records iv. Surveys and Questionnaires conducted in the past</p><p>iv. Experiments v. Focus groups</p><p>v. Social media data/posts</p><p>vi. Publicly available data</p><p>vii. Past research studies</p><p>vi. Sensors vii. IoT devices viii. Biometric devices</p>",
+        "key": "Data Collection in Data Science"
+      },
+      {
+        "title": "Data Storage",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_4.pdf",
+        "content": "<h2>DATA STORAGE</h2><ul><li>After data collection, effective storage is essential for managing and analyzing large volumes of data. There are various storage methods depending on the nature of the data.</li></ul><p>Common data storage methods:</p><ul><li>Relational Databases – Store data in tables (rows and columns) with fixed relationships. Use SQL. Example: MySQL, Oracle</li><li>NoSQL Databases – Store data in flexible formats like key-value pairs, documents, or graphs. Good for unstructured data. Example: MongoDB, Cassandra.</li><li>Data Warehouse – A central storage system that collects data from multiple sources for analysis and reporting. Example: Amazon Redshift.</li><li>Distributed File Systems – Store data across multiple machines so it can be accessed and processed in parallel. Example: HDFS (Hadoop).</li><li>Cloud-Based Data Storage – Stores data on remote servers accessed via the internet. Example: Google Drive, AWS S3.</li><li>Blockchain – A decentralized, secure ledger where data is stored in linked blocks that cannot be altered. Example: Bitcoin.</li></ul><h2>DATA TERMS</h2><p>Data Visualization</p><p>Data visualization is graphical representation of data to get meaningful insight, trends, and patterns from data. The visual elements which help in data visualization are charts, graphs, maps, figures, and dashboard etc.</p><p>Summary Statistics</p><p>Summary Statistics is information about the data in a sample that helps understand the values better. It may include the total number of values, minimum, maximum, mean, and standard deviation of a data collection. It helps identify trends, outliers, and distribution of values in a dataset.</p>",
+        "key": "Data Storage"
+      },
+      {
+        "title": "Data Visualization",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_4.pdf",
+        "content": "<h2>CONCEPTS OF DATA SCIENCE</h2><p>Data Mining Data mining is the process of discovering patterns and relationships in existing datasets. The usage of techniques and tools is limited in data mining as compared to data science.</p><p>Data visualization is the graphical representation of data using common charts, plots, infographics, and animations.</p><p>Data Visualization</p><p>Big Data Big data refers to handling large volumes of data. The huge size of data provides more opportunities for machine learning and provides better results.</p>",
+        "key": "Data Visualization"
+      },
+      {
+        "title": "Big Data",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_4.pdf",
+        "content": "<h2>BIG DATA</h2><p>Big Data contains greater variety, arriving in increasing volumes and with more velocity — known as the three Vs. It refers to larger, more complex datasets from new sources that traditional software cannot manage. These massive volumes can solve business problems that were previously difficult to handle.</p><p>The Three Vs of Big Data:</p><ul><li>Volume – The amount of data. Deals with huge volumes of low-density, unstructured data — ranging from terabytes to petabytes.</li><li>Velocity – The speed of data. Data arrives at a fast rate, often streaming directly into memory for real- time evaluation and action.</li><li>Variety – The different formats and types of data. Includes unstructured (text, images, videos) and semi-structured (JSON, XML) data that require preprocessing for insights.</li></ul><h2>THE HISTORY OF BIG DATA</h2><p>The term big data emerged in the early 2000s as a term to describe exponential growth of data. Around 2005, people began to realize just how much data users generated through Facebook, YouTube, and other online services. In 2005 a tool called Hadoop (an open-source framework created specifically to store and analyze big datasets) was developed, which helped store and manage huge data.</p><p>With the advent of the Internet of Things (IoT), more and more objects and devices are connected to the internet, gathering data on customer usage patterns and product performance. The emergence of machine learning has produced still more data. The analysis of this huge data provides business insight for optimized decision making.</p>",
+        "key": "Big Data"
+      },
+      {
+        "title": "Advantages and benefits of big data",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_4.pdf",
+        "content": "<h2>ADVANTAGES AND BENEFITS OF BIG DATA</h2><p>Big Data helps individuals, organizations, and businesses optimize and create cost- effective solutions. Some key advantages:</p><ul><li>Product Development – Companies use big data to understand customer needs and wants, anticipate demand, and build predictive models for new products.</li><li>Predictive Maintenance – Uses data analysis to predict when equipment or machinery may fail, catching potential issues before they happen.</li><li>Customer Experience/Satisfaction – Gathers data from social media, web visits, and call logs to improve customer satisfaction.</li><li>Fraud and Compliance – Detects unusual patterns and anomalies, making it an effective tool to catch fraud and enhance cybersecurity.</li></ul>",
+        "key": "Advantages and benefits of big data"
+      },
+      {
+        "title": "Big data challenges",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_4.pdf",
+        "content": "<h2>BIG DATA CHALLENGES</h2><p>Since there are many advantages of big data, businesses encounter many challenges of big data. Some of them are as follows:</p><ul><li>Data Quality: Poor quality of data may lead to errors, inefficiency, and misleading insight after data analysis.</li><li>Data Security and privacy: It is difficult to manage the protection and privacy of massive datasets to prevent unauthorized access.</li><li>Rapid growth of data: Making systems that can handle more and more data as it keeps on growing without slowing down is challenging.</li><li>Big data tool selection: Ensuring compatibility and seamless interaction between different big data tools and platforms.</li><li>Data Integration: To create harmony among diverse data formats and structures is a difficult task.</li></ul>",
+        "key": "Big data challenges"
+      },
+      {
+        "title": "Application of big data in business",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/federal-board/9th/unit_4.pdf",
+        "content": "<h2>APPLICATION OF BIG DATA IN BUSINESS</h2><p>Big data helps companies make better business decisions by analyzing large volumes of data and discovering hidden patterns. Key domains include:</p><p>Healthcare – Wearable devices and sensors collect patient data in real-time</p><p>into electronic health records. Big data</p><p>Internet of Things (IoT): Big data enhances IoT devices, which generate continuous data. Analytics on this data</p><p>Media and Entertainment – Media houses use big data to target audiences by predicting what they want to see and</p><p>helps predict epidemic outbreaks, provide real-time alerts, prevent serious</p><p>conditions, determine best treatments,</p><p>track drug side effects, and forecast</p><p>how to target ads for content monetization. Analyzing viewer patterns increases their revenues.</p><p>provides personalized customer experiences. Big data is essential for unlocking IoT's full potential by giving meaningful insights from massive data.</p><p>health risks.</p><p>Government and Big Data: Big data analytics helps governments understand</p><p>Manufacturing: Big data helps manufacturers make better products and smarter decisions. It predicts when machines need maintenance (predictive</p><p>citizens' needs, combat fraud, minimize system errors, and improve operations.</p><p>It reduces costs and improves services.</p><p>maintenance), improves how products are made (cheaper and better), and acts</p><p>like a smart assistant for the whole</p><p>By adopting big data systems, governments achieve efficiency in cost,</p><p>process.</p><p>output, and innovation.</p>",
+        "key": "Application of big data in business"
+      }
+    ]
   },
   "Unit 5": {
     "title": "Unit 5",

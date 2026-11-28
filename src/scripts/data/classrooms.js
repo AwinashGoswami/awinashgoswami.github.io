@@ -9,10 +9,7 @@ globalThis.CLASSROOM_NOTES = {
           "Unit 1",
           "Unit 2",
           "Unit 3",
-          "Unit 4",
-          "Unit 5",
-          "Unit 6",
-          "Unit 7",
+          "Unit 4"
         ],
       },
     ],
@@ -129,6 +126,7 @@ globalThis.CLASSROOM_NOTES = {
     json: "assets/json/cambridge/o_level.json",
     sections: [
       {
+        title: "Computer systems",
         topics: [
           "Data Representation",
           "Data Transmission",
@@ -136,7 +134,13 @@ globalThis.CLASSROOM_NOTES = {
           "Software",
           "The Internet and It's Use",
           "Automated and Emerging Technologies",
+        ],
+      },
+      {
+        title: "Problem solving",
+        topics: [
           "Algorithms Design and Problem Solving",
+          "Programming Fundamentals (HTML sample)",
           "Programming",
           "Databases",
           "Boolean Logic",
