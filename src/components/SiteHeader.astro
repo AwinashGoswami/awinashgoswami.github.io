@@ -43,7 +43,7 @@ const isPortalHome = activeNav === "home";
           <li class="nav-item">
             <a
               class={`nav-link ${activeNav === "home" ? "active" : ""}`}
-              href="/portal"
+              href={isPortalHome ? "#home" : "/portal"}
               data-navpage="home"
             >
               <i class="bi bi-house me-1"></i>Home
@@ -110,9 +110,50 @@ const isPortalHome = activeNav === "home";
 </header>
 
 <script is:inline>
+  var portalNavLinks = document.querySelectorAll(
+    '#navbarNav a[data-navpage][href^="#"]',
+  );
+  var isPortalNavigation = document.querySelector(
+    '#navbarNav a[data-navpage="books"][href="#books"]',
+  );
+
+  function setActivePortalNav(navPage) {
+    portalNavLinks.forEach(function (link) {
+      var isActive = link.getAttribute("data-navpage") === navPage;
+      link.classList.toggle("active", isActive);
+      if (isActive) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  if (isPortalNavigation) {
+    function syncPortalNavToHash() {
+      var currentLink = Array.prototype.find.call(
+        portalNavLinks,
+        function (link) {
+          return link.getAttribute("href") === window.location.hash;
+        },
+      );
+      setActivePortalNav(
+        currentLink ? currentLink.getAttribute("data-navpage") : "home",
+      );
+    }
+
+    window.addEventListener("hashchange", syncPortalNavToHash);
+    syncPortalNavToHash();
+  }
+
   document.addEventListener("click", function (event) {
     var target = event.target;
     if (!(target instanceof Element)) return;
+
+    var navLink = target.closest("#navbarNav a[data-navpage]");
+    if (isPortalNavigation && navLink) {
+      setActivePortalNav(navLink.getAttribute("data-navpage"));
+    }
 
     var anchor = target.closest('#navbarNav a[href^="#"]');
     var navbar = document.getElementById("navbarNav");

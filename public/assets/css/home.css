@@ -2284,6 +2284,7 @@ html[data-bs-theme="dark"],
   position: relative;
   overflow: hidden;
   padding: clamp(3.5rem, 7vw, 6.5rem) 0 clamp(4rem, 7vw, 6rem);
+  scroll-margin-top: 6.5rem;
   background:
     radial-gradient(ellipse at 82% 18%, rgba(147, 197, 253, 0.42), transparent 35%),
     linear-gradient(125deg, #f8fbff 0%, #e8f1ff 54%, #dbeafe 100%);
