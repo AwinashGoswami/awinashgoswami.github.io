@@ -2,312 +2,181 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title="CS Moodle by Awi" pageId="home" activeNav="home">
-  <section class="hero">
-    <div class="container">
-      <h1>Master Computer Science<br /><span>Without the Burnout</span></h1>
-      <p>
-        A free, carefully curated resource built by a passionate CS teacher.
-        Notes, quizzes, tutorials, books, and blog - everything you need to
-        succeed.
-      </p>
-    </div>
-  </section>
-  <section class="feature-grid">
-    <div class="container">
-      <div class="mb-4 mt-4 text-center">
-        <div
-          class="d-inline-block px-1 py-3 rounded-pill shadow-sm border"
-          style="background:linear-gradient(135deg, #eef4ff, #eafaf5); border-color:#d7e8ff; min-width:240px;"
-        >
-          <h2
-            class="fw-bold text-dark mb-0"
-            style="font-size:1.8rem; letter-spacing:.04em; text-transform:uppercase;"
-          >
-            Academia
-          </h2>
-        </div>
-      </div>
-
-      <div class="mb-4 mt-2">
-        <h3 class="fw-bold mb-3">Sindh Board</h3>
-        <div class="row g-4">
-          <div class="col-sm-6 col-md-12 col-lg-3">
-            <a
-              class="feature-card feature-card-available"
-              href="/classroom?level=9th-sindh-board"
-              aria-label="Open 9th Grade"
-            >
-              <div class="feature-icon"><i class="bi bi-book-half"></i></div>
-              <div class="feature-card-content"><h5>9th Grade</h5></div>
+<BaseLayout
+  title="CS Moodle by Awi | Learn Computer Science"
+  pageId="home"
+  activeNav="home"
+  description="Free computer science notes, quizzes, tutorials, and learning paths for Sindh Board, Federal Board, Cambridge, and university students."
+>
+  <div class="portal-home">
+    <section class="portal-hero" aria-labelledby="portal-hero-title">
+      <div class="container portal-hero-grid">
+        <div class="portal-hero-copy">
+          <span class="portal-eyebrow"><i class="bi bi-stars" aria-hidden="true"></i> Free computer science learning</span>
+          <h1 id="portal-hero-title">Make computer science <span>make sense.</span></h1>
+          <p>
+            Clear notes, useful practice, and practical learning paths for your
+            curriculum — brought together by a computer science teacher.
+          </p>
+          <div class="portal-hero-actions">
+            <a class="portal-button portal-button-primary" href="#academia">
+              Find your curriculum <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a class="portal-button portal-button-secondary" href="#skills">
+              Explore skills
             </a>
           </div>
-
-          <div class="col-sm-6 col-md-12 col-lg-3">
-            <a
-              class="feature-card feature-card-available"
-              href="/classroom?level=10th-sindh-board"
-              aria-label="Open 10th Grade"
-            >
-              <div class="feature-icon"><i class="bi bi-book-half"></i></div>
-              <div class="feature-card-content"><h5>10th Grade</h5></div>
-            </a>
-          </div>
-
-          <div class="col-sm-6 col-md-12 col-lg-3">
-            <a
-              class="feature-card feature-card-available"
-              href="/classroom?level=11th-sindh-board"
-              aria-label="Open 11th Grade"
-            >
-              <div class="feature-icon"><i class="bi bi-book-half"></i></div>
-              <div class="feature-card-content"><h5>11th Grade</h5></div>
-            </a>
-          </div>
-
-          <div class="col-sm-6 col-md-12 col-lg-3">
-            <a
-              class="feature-card feature-card-available"
-              href="/classroom?level=12th-sindh-board"
-              aria-label="Open 12th Grade"
-            >
-              <div class="feature-icon"><i class="bi bi-book-half"></i></div>
-              <div class="feature-card-content"><h5>12th Grade</h5></div>
-            </a>
+          <div class="portal-hero-highlights" aria-label="Learning resources">
+            <span><i class="bi bi-journal-check" aria-hidden="true"></i> Topic-based notes</span>
+            <span><i class="bi bi-patch-question" aria-hidden="true"></i> Practice quizzes</span>
+            <span><i class="bi bi-code-slash" aria-hidden="true"></i> Practical skills</span>
           </div>
         </div>
+
+        <figure class="portal-hero-artwork">
+          <div class="portal-artwork-glow" aria-hidden="true"></div>
+          <img
+            src="/assets/images/cs.gif"
+            alt="Animated illustration of a student studying at a computer desk"
+            width="800"
+            height="600"
+            fetchpriority="high"
+          />
+          <figcaption>
+            <span class="portal-artwork-icon"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i></span>
+            <span><strong>Learn. Practice. Create.</strong><small>Computer science, at your pace</small></span>
+          </figcaption>
+          <span class="portal-artwork-note"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i> Keep curious</span>
+        </figure>
       </div>
+    </section>
 
-      <div class="mb-4">
-        <h3 class="fw-bold mb-3">Federal Board</h3>
-        <div class="row g-4">
-          <div class="col-sm-6 col-md-12 col-lg-3">
-            <a
-              class="feature-card feature-card-available"
-              href="/classroom?level=9th-federal-board"
-              aria-label="Open 9th Grade"
-            >
-              <div class="feature-icon"><i class="bi bi-journal-text"></i></div>
-              <div class="feature-card-content"><h5>9th Grade</h5></div>
-            </a>
-          </div>
+    <nav class="portal-resource-strip container" aria-label="Quick learning resources">
+      <a href="/quiz?level=9th-sindh-board">
+        <span class="portal-resource-icon"><i class="bi bi-patch-question" aria-hidden="true"></i></span>
+        <span><strong>Practice quizzes</strong><small>Check what you know</small></span>
+        <i class="bi bi-arrow-up-right portal-resource-arrow" aria-hidden="true"></i>
+      </a>
+      <a href="/tutorials">
+        <span class="portal-resource-icon"><i class="bi bi-play-btn" aria-hidden="true"></i></span>
+        <span><strong>Video lessons</strong><small>Learn from curated tutorials</small></span>
+        <i class="bi bi-arrow-up-right portal-resource-arrow" aria-hidden="true"></i>
+      </a>
+      <a href="/books">
+        <span class="portal-resource-icon"><i class="bi bi-book" aria-hidden="true"></i></span>
+        <span><strong>Free CS books</strong><small>Go deeper into a subject</small></span>
+        <i class="bi bi-arrow-up-right portal-resource-arrow" aria-hidden="true"></i>
+      </a>
+      <a href="/glossary">
+        <span class="portal-resource-icon"><i class="bi bi-journals" aria-hidden="true"></i></span>
+        <span><strong>CS glossary</strong><small>Look up key concepts</small></span>
+        <i class="bi bi-arrow-up-right portal-resource-arrow" aria-hidden="true"></i>
+      </a>
+    </nav>
 
-          <div class="col-sm-6 col-md-12 col-lg-3">
-            <a
-              class="feature-card feature-card-available"
-              href="/classroom?level=10th-federal-board"
-              aria-label="Open 10th Grade"
-            >
-              <div class="feature-icon"><i class="bi bi-journal-text"></i></div>
-              <div class="feature-card-content"><h5>10th Grade</h5></div>
-            </a>
-          </div>
+    <section class="portal-academia" id="academia" aria-labelledby="academia-title">
+      <div class="container">
+        <header class="portal-section-heading">
+          <span class="portal-eyebrow">Start with your studies</span>
+          <h2 id="academia-title">Choose your curriculum</h2>
+          <p>Find study notes and learning resources organized around the course you follow.</p>
+        </header>
 
-          <div class="col-sm-6 col-md-12 col-lg-3">
-            <a
-              class="feature-card feature-card-available"
-              href="/classroom?level=11th-federal-board"
-              aria-label="Open 11th Grade"
-            >
-              <div class="feature-icon"><i class="bi bi-journal-text"></i></div>
-              <div class="feature-card-content"><h5>11th Grade</h5></div>
-            </a>
-          </div>
+        <div class="portal-board-grid">
+          <article class="portal-board-card portal-board-sindh">
+            <div class="portal-board-topline">
+              <span class="portal-board-icon"><i class="bi bi-book-half" aria-hidden="true"></i></span>
+              <span class="portal-board-label">Board curriculum</span>
+            </div>
+            <h3>Sindh Board</h3>
+            <p>Build your computer science foundations with grade-wise notes and revision resources for classes 9 through 12.</p>
+            <nav class="portal-grade-links" aria-label="Sindh Board grades">
+              <a href="/classroom?level=9th-sindh-board">9th grade <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+              <a href="/classroom?level=10th-sindh-board">10th grade <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+              <a href="/classroom?level=11th-sindh-board">11th grade <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+              <a href="/classroom?level=12th-sindh-board">12th grade <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            </nav>
+          </article>
 
-          <div class="col-sm-6 col-md-12 col-lg-3">
-            <a
-              class="feature-card feature-card-available"
-              href="/classroom?level=12th-federal-board"
-              aria-label="Open 12th Grade"
-            >
-              <div class="feature-icon"><i class="bi bi-journal-text"></i></div>
-              <div class="feature-card-content"><h5>12th Grade</h5></div>
-            </a>
-          </div>
+          <article class="portal-board-card portal-board-federal">
+            <div class="portal-board-topline">
+              <span class="portal-board-icon"><i class="bi bi-journal-text" aria-hidden="true"></i></span>
+              <span class="portal-board-label">Board curriculum</span>
+            </div>
+            <h3>Federal Board</h3>
+            <p>Explore computer science topics by grade, with clear explanations to support learning and exam preparation.</p>
+            <nav class="portal-grade-links" aria-label="Federal Board grades">
+              <a href="/classroom?level=9th-federal-board">9th grade <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+              <a href="/classroom?level=10th-federal-board">10th grade <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+              <a href="/classroom?level=11th-federal-board">11th grade <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+              <a href="/classroom?level=12th-federal-board">12th grade <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            </nav>
+          </article>
         </div>
-      </div>
 
-      <div class="mb-4">
-        <h3 class="fw-bold mb-3">Cambridge</h3>
-        <div class="row g-4">
-          <div class="col-sm-6 col-md-12 col-lg-3">
-            <div class="feature-card">
-              <div class="feature-icon"><i class="bi bi-mortarboard"></i></div>
-              <div class="feature-card-content"><h5>O Level</h5></div>
-            </div>
-          </div>
-
-          <div class="col-sm-6 col-md-12 col-lg-3">
-            <div class="feature-card">
-              <div class="feature-icon"><i class="bi bi-cpu"></i></div>
-              <div class="feature-card-content"><h5>A Level</h5></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="mb-4">
-        <h3 class="fw-bold mb-3">University</h3>
-        <div class="row g-4">
-          <div class="col-sm-6 col-md-12 col-lg-3">
-            <div class="feature-card">
-              <div class="feature-icon"><i class="bi bi-building"></i></div>
-              <div class="feature-card-content"><h5>C++</h5></div>
-            </div>
-          </div>
-          <div class="col-sm-6 col-md-12 col-lg-3">
-            <div class="feature-card">
-              <div class="feature-icon"><i class="bi bi-building"></i></div>
-              <div class="feature-card-content"><h5>Python</h5></div>
-            </div>
-          </div>
-          <div class="col-sm-6 col-md-12 col-lg-3">
-            <div class="feature-card">
-              <div class="feature-icon"><i class="bi bi-building"></i></div>
-              <div class="feature-card-content"><h5>OOP</h5></div>
-            </div>
-          </div>
-          <div class="col-sm-6 col-md-12 col-lg-3">
-            <div class="feature-card">
-              <div class="feature-icon"><i class="bi bi-building"></i></div>
-              <div class="feature-card-content"><h5>DSA</h5></div>
-            </div>
-          </div>
-          <div class="col-sm-6 col-md-12 col-lg-3">
-            <div class="feature-card">
-              <div class="feature-icon"><i class="bi bi-building"></i></div>
-              <div class="feature-card-content"><h5>Operating System</h5></div>
-            </div>
-          </div>
-          <div class="col-sm-6 col-md-12 col-lg-3">
-            <div class="feature-card">
-              <div class="feature-icon"><i class="bi bi-building"></i></div>
-              <div class="feature-card-content"><h5>Computer Network</h5></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="mb-4 mt-5 text-dark text-center">
-        <div
-          class="d-inline-block px-1 py-3 rounded-pill shadow-sm border"
-          style="background:linear-gradient(135deg, #f5f1ff, #fff5eb); border-color:#e7dcff; min-width:240px;"
-        >
-          <h2
-            class="fw-bold mb-0"
-            style="font-size:1.8rem; letter-spacing:.04em; text-transform:uppercase;"
-          >
-            Skills
-          </h2>
-        </div>
-      </div>
-
-      <div class="mb-4 mt-4">
-        <h3 class="fw-bold mb-3">Programming</h3>
-        <div class="row g-4">
-          <div class="col-sm-6 col-md-12 col-lg-3">
-            <div class="feature-card">
-              <div class="feature-icon"><i class="bi bi-code-slash"></i></div>
-              <div class="feature-card-content"><h5>C++</h5></div>
-            </div>
-          </div>
-
-          <div class="col-sm-6 col-md-12 col-lg-3">
-            <div class="feature-card">
-              <div class="feature-icon">
-                <i class="bi bi-file-earmark-code"></i>
+        <div class="portal-other-paths">
+          <article class="portal-path-card">
+            <span class="portal-path-icon portal-path-cambridge"><i class="bi bi-mortarboard" aria-hidden="true"></i></span>
+            <div>
+              <span class="portal-board-label">International curriculum</span>
+              <h3>Cambridge</h3>
+              <p>Explore O Level and A Level computer science topics, from programming basics to advanced concepts.</p>
+              <div class="portal-inline-links">
+                <a href="/classroom?level=o-level">Explore O Level <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                <a href="/classroom?level=a-level">Explore A Level <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
               </div>
-              <div class="feature-card-content"><h5>Python</h5></div>
             </div>
-          </div>
+          </article>
+
+          <article class="portal-path-card">
+            <span class="portal-path-icon portal-path-university"><i class="bi bi-building" aria-hidden="true"></i></span>
+            <div>
+              <span class="portal-board-label">Higher education</span>
+              <h3>University practice</h3>
+              <p>Test your understanding of core computer science areas including programming, algorithms, and systems.</p>
+              <div class="portal-inline-links">
+                <a href="/quiz?level=university">Try a university quiz <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
+    </section>
 
-      <div class="mb-4 mt-4">
-        <h3 class="fw-bold mb-3">Web-Technologies</h3>
-        <div class="row g-4">
-          <div class="col-sm-6 col-md-12 col-lg-3">
-            <div class="feature-card">
-              <div class="feature-icon">
-                <i class="bi bi-filetype-html"></i>
-              </div>
-              <div class="feature-card-content"><h5>HTML</h5></div>
+    <section class="portal-skills" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="portal-section-heading portal-skills-heading">
+          <span class="portal-eyebrow">Go beyond the syllabus</span>
+          <h2 id="skills-title">Build skills for what comes next</h2>
+          <p>Explore the technologies and tools that turn computer science ideas into real projects.</p>
+        </header>
+        <div class="portal-skill-grid">
+          <article class="portal-skill-card">
+            <span class="portal-skill-icon"><i class="bi bi-terminal" aria-hidden="true"></i></span>
+            <div>
+              <h3>Programming</h3>
+              <p>Practice problem-solving and learn to express your ideas in code.</p>
+              <ul class="portal-skill-tags" aria-label="Programming topics">
+                <li>C++</li><li>Python</li>
+              </ul>
             </div>
-          </div>
-
-          <div class="col-sm-6 col-md-12 col-lg-3">
-            <div class="feature-card">
-              <div class="feature-icon"><i class="bi bi-filetype-css"></i></div>
-              <div class="feature-card-content"><h5>CSS</h5></div>
+          </article>
+          <article class="portal-skill-card">
+            <span class="portal-skill-icon portal-skill-icon-web"><i class="bi bi-window-stack" aria-hidden="true"></i></span>
+            <div>
+              <h3>Web technologies</h3>
+              <p>Discover how websites are structured, styled, and made interactive.</p>
+              <ul class="portal-skill-tags" aria-label="Web technology topics">
+                <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Databases</li>
+              </ul>
             </div>
-          </div>
-
-          <div class="col-sm-6 col-md-12 col-lg-3">
-            <div class="feature-card">
-              <div class="feature-icon"><i class="bi bi-filetype-css"></i></div>
-              <div class="feature-card-content"><h5>Bootstrap</h5></div>
-            </div>
-          </div>
-
-          <div class="col-sm-6 col-md-12 col-lg-3">
-            <div class="feature-card">
-              <div class="feature-icon"><i class="bi bi-filetype-js"></i></div>
-              <div class="feature-card-content"><h5>JS</h5></div>
-            </div>
-          </div>
-
-          <div class="col-sm-6 col-md-12 col-lg-3">
-            <div class="feature-card">
-              <div class="feature-icon">
-                <i class="bi bi-database-check"></i>
-              </div>
-              <div class="feature-card-content"><h5>Django</h5></div>
-            </div>
-          </div>
-
-          <div class="col-sm-6 col-md-12 col-lg-3">
-            <div class="feature-card">
-              <div class="feature-icon"><i class="bi bi-hdd-rack"></i></div>
-              <div class="feature-card-content"><h5>DRF</h5></div>
-            </div>
-          </div>
-
-          <div class="col-sm-6 col-md-12 col-lg-3">
-            <div class="feature-card">
-              <div class="feature-icon"><i class="bi bi-node-plus"></i></div>
-              <div class="feature-card-content"><h5>Node.js</h5></div>
-            </div>
-          </div>
-
-          <div class="col-sm-6 col-md-12 col-lg-3">
-            <div class="feature-card">
-              <div class="feature-icon"><i class="bi bi-filetype-php"></i></div>
-              <div class="feature-card-content"><h5>PHP</h5></div>
-            </div>
-          </div>
-
-          <div class="col-sm-6 col-md-12 col-lg-3">
-            <div class="feature-card">
-              <div class="feature-icon"><i class="bi bi-table"></i></div>
-              <div class="feature-card-content"><h5>MySQL</h5></div>
-            </div>
-          </div>
-
-          <div class="col-sm-6 col-md-12 col-lg-3">
-            <div class="feature-card">
-              <div class="feature-icon"><i class="bi bi-server"></i></div>
-              <div class="feature-card-content"><h5>MongoDB</h5></div>
-            </div>
-          </div>
-
-          <div class="col-sm-6 col-md-12 col-lg-3">
-            <div class="feature-card">
-              <div class="feature-icon"><i class="bi bi-git"></i></div>
-              <div class="feature-card-content"><h5>Git</h5></div>
-            </div>
-          </div>
+          </article>
+        </div>
+        <div class="portal-skills-cta">
+          <span>Ready to keep learning?</span>
+          <a href="/tutorials">Watch curated video lessons <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </BaseLayout>

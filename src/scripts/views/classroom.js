@@ -19,7 +19,7 @@ globalThis.ClassroomView = {
 
   breadcrumb(level, title) {
     return `<div class="breadcrumb-custom">
-      <a href="/">Home</a><span>/</span>
+      <a href="/portal">Home</a><span>/</span>
       <a href="/classroom?level=${encodeURIComponent(level)}">${CSHtml.escape(this.label(level))}</a><span>/</span>
       <strong>${CSHtml.escape(title)}</strong>
     </div>`;
@@ -31,7 +31,7 @@ globalThis.ClassroomView = {
       <div class="section-wrap">
         <div class="container">
           <div class="breadcrumb-custom">
-            <a href="/">Home</a><span>/</span><strong>${CSHtml.escape(this.label(level))}</strong>
+            <a href="/portal">Home</a><span>/</span><strong>${CSHtml.escape(this.label(level))}</strong>
           </div>
           <div class="level-header ${CSHtml.escape(meta.colorClass)}">
             <div class="level-icon"><i class="bi ${CSHtml.escape(meta.icon)}" style="font-size:2.5rem;"></i></div>

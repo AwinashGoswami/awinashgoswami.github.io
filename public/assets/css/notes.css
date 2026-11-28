@@ -938,7 +938,7 @@ body[data-page="notes"] #site-header .navbar {
 
 .notes-app .sidebar-top {
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   margin-bottom: 0.4rem;
 }
 

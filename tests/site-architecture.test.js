@@ -181,6 +181,22 @@ test("classroom configuration has 10 defined classroom notes", () => {
   assert.equal(Object.keys(classroomData.CLASSROOM_NOTES).length, 10);
 });
 
+test("classroom and quiz breadcrumbs link Home to the portal", () => {
+  const context = loadDataModules([
+    "src/scripts/data/site-data.js",
+    "src/scripts/views/classroom.js",
+  ]);
+  context.CSHtml = { escape: (value) => String(value) };
+
+  const quizBreadcrumb = context.ClassroomView.breadcrumb("university", "Quiz");
+  const classroomPage = context.ClassroomView.render("9th-sindh-board");
+
+  assert.match(quizBreadcrumb, /<a href="\/portal">Home<\/a>/);
+  assert.match(classroomPage, /<a href="\/portal">Home<\/a>/);
+  assert.doesNotMatch(quizBreadcrumb, /<a href="\/">Home<\/a>/);
+  assert.doesNotMatch(classroomPage, /<a href="\/">Home<\/a>/);
+});
+
 test("PDF-backed classroom units expose their subtopics as note entries", () => {
   const jsonRoot = path.join(root, "public", "assets", "json");
   let convertedUnits = 0;
@@ -256,6 +272,15 @@ test("Astro learning features have direct static pages with route-specific data 
 
   const homePage = fs.readFileSync(path.join(dist, "portal/index.html"), "utf8");
   assert.match(homePage, /href="\/classroom\?level=9th-federal-board"/);
+  assert.match(homePage, /id="portal-hero-title"/);
+  assert.match(homePage, /Choose your curriculum/);
+  assert.match(homePage, /href="\/classroom\?level=9th-sindh-board"/);
+  assert.match(homePage, /href="\/classroom\?level=o-level"/);
+  assert.match(homePage, /href="\/quiz\?level=university"/);
+  assert.match(homePage, /id="skills"/);
+  assert.match(homePage, /src="\/assets\/images\/cs\.gif"/);
+  assert.match(homePage, /alt="Animated illustration of a student studying at a computer desk"/);
+  assert.match(homePage, /width="800" height="600"/);
 
   const bookPage = fs.readFileSync(path.join(dist, "books/index.html"), "utf8");
   assert.match(bookPage, /Computer Science Books/);

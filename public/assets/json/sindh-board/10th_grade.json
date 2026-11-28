@@ -1,6 +1,6 @@
 {
   "Unit 1": {
-    "title": "Problem Solving And Algorithm Designing",
+    "title": "Unit 1: Problem Solving And Algorithm Designing",
     "pdf": "assets/pdfs/sindh-board/10th/unit_1.pdf",
     "topicStatus": "completed",
     "topics": [
@@ -35,7 +35,7 @@
     ]
   },
   "Unit 2": {
-    "title": "Basics Of Programming Of C++",
+    "title": "Unit 2: Basics Of Programming Of C++",
     "pdf": "assets/pdfs/sindh-board/10th/unit_2.pdf",
     "topicStatus": "completed",
     "topics": [
@@ -77,7 +77,7 @@
     ]
   },
   "Unit 3": {
-    "title": "Input/Output Handling In C++",
+    "title": "Unit 3: Input/Output Handling In C++",
     "pdf": "assets/pdfs/sindh-board/10th/unit_3.pdf",
     "topicStatus": "completed",
     "topics": [
@@ -133,7 +133,7 @@
     ]
   },
   "Unit 4": {
-    "title": "Control Structure",
+    "title": "Unit 4: Control Structure",
     "pdf": "assets/pdfs/sindh-board/10th/unit_4.pdf",
     "topicStatus": "completed",
     "topics": [
@@ -168,18 +168,66 @@
     ]
   },
   "Unit 5": {
-    "title": "Unit 5",
-    "pdf": "assets/pdfs/sindh-board/10th/unit_5.pdf",
-    "topicStatus": "to-upload"
+    "title": "Unit 5: Functions",
+    "pdf": "assets/pdfs/sindh-board/10th/unit_4.pdf",
+    "topicStatus": "completed",
+    "topics": [
+      {
+        "title": "Control Statement",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/sindh-board/10th/unit_4.pdf",
+        "content": "<h2>CONTROL STATEMENTS</h2><ul><li>A computer program is the set of instructions in sequential form. These instructions execute from top to bottom. We can control the flow of program with the help of Control Statements. Control Statements are used to control the direction of program by repeating any block of code, making a choice or simply transfer the control to any specific block of program. These statements help programmers to decide which part of code is executed at certain time.</li><li>C++ has three types of control statements:</li><li>Selection/Decision Making Structure</li><li>Iteration / Loops</li><li>Jump</li></ul>",
+        "key": "Control Statement"
+      },
+      {
+        "title": "Selection/Decision Making Structure",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/sindh-board/10th/unit_4.pdf",
+        "content": "<h2>SELECTION/DECISION MAKING STRUCTURE</h2><ul><li>They are used to decide whether a certain part of code is executed or not.</li><li>C++ has three decision making structures:</li><li>'if' statement</li><li>'if-else' statement</li><li>'switch' statement</li></ul><h2>\"if\" statement</h2><ul><li>It is the basic decision statement. The structure contains \"if\" keyword followed by a conditional expression in parenthesis and then its body of statements(s) also called if block. If there are more than one statement in \"if\" block or body we enclose all of them in braces.</li><li>If statement checks a condition, if the condition is true the statements in \"if\" block are executed and if condition is false it leaves the statements in \"if\" block and starts executing statements after \"if\" block.</li></ul><p>Syntax</p><p>if (test condition)</p><p>{</p><p>Statement(s);</p><p>}</p><h2>Nested \"if\" Statement</h2><ul><li>An \"if\" statement which is part of block of another 'if' statement is called nested 'if'. The inner 'if' statement will only be tested if the outer 'if' is true.</li><li>In following program, marks and age of a person are taken as input. First condition checks marks, if they are greater than or equal to 60 then next condition checks age. If age is also greater than 18 then it prints message \"you got the job\". \"good luck\" is always printed.</li></ul><h2>\"if-else\" statement</h2><ul><li>The structure of if- else contains 'if' keyword followed by a conditional expression in parenthesis and then its body of statements(s) then 'else' keyword and its body of statements. It checks the condition, if the condition is true the statements in if block are executed and in case of false condition, it executes statements in 'else' block. It means either 'if block statements or 'else' block statements must execute.</li></ul><p>Syntax</p><p>if (test condition)</p><p>{</p><p>Statement(s);</p><p>}</p><p>else</p><p>{</p><p>Statement(s);</p><p>}</p><h2>else-if statement</h2><ul><li>In \"if\" statement if we use nesting deeply i.e. one if is nested to other and other is nested in another and so on then in indentation, we see a ladder like structure which is difficult to understand like below. Here is an example. This program takes marks as input and then determines the grade by applying if condition multiple times.</li></ul><h2>\"switch\" statement</h2><p>Syntax</p><p>switch(expression)</p><p>{</p><p>case constant 1:</p><p>statement(s)</p><p>break;</p><p>case constant 2:</p><p>statement(s)</p><p>break;</p><p>default:</p><p>statement(s)</p><p>}</p><h2>Difference between If, If-Else and switch</h2><p>\"if\" statement checks a condition using relational and other operators, if the condition is true the</p><p>\"if\"</p><p>statements in if block execute. If condition is false, it leaves the statements in \"if\" block and</p><p>starts executing statements after \"if\" block.</p><p>\"if-else\" statement checks a condition using relational and other operators, if the condition is</p><p>true the statements in \"if\" block are executed and in case of false condition it executes</p><p>\"if-else\"</p><p>statements in 'else' block. It means either \"if\" block statements will execute or \"else\" block</p><p>statements.</p><p>\"switch\" statement checks 'switch' variable value equal to constant that follows case statement.</p><p>If it matches to any of them then control is transferred to that case and all statement after colon</p><p>are executed and switch is broken with \"break\" statement. Otherwise, control is transferred to</p><p>\"switch\"</p><p>\"default\" statement. It has some limitations. It only matches character and integer data type</p><p>variables, it checks switch variable value only with case constants not with any variable and it</p><p>also cannot use relational operators like less than (&lt;) or greater than (&gt;) and exactly matches</p><p>value with case constants.</p>",
+        "key": "Selection/Decision Making Structure"
+      },
+      {
+        "title": "Iteration/Loop",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/sindh-board/10th/unit_4.pdf",
+        "content": "<h2>ITERATION/LOOP</h2><ul><li>Normally statements are executed sequentially, one after the other. In some situations, we need to execute a block of statements several number of times. Loops allow us to execute a statement or a group of statements several number of times. A group or block is made by enclosing statements in braces. There are three types of loops in C++.</li><li>for</li><li>while</li><li>do- while</li></ul><h2>\"for\" loop</h2><ul><li>For loop is usually used in situations where at the start of loop we know that how many times loop block will execute. It is a pre-test loop as condition is tested at the start of loop.</li><li>First part is initialization which initializes loop variable; second part is test expression which tests loops variable and third part in increment or decrement in loop variable. Then comes the body of the loop which may have one or more statements. If there are more than one statements then they are enclosed in braces.</li></ul><p>Syntax</p><p>for (initialization; condition testing; increment/decrement)</p><p>{</p><p>statement(s);</p><p>}</p><h2>\"while\" loop</h2><ul><li>It is a pre-test loop. It tests the condition at the start of loop before executing the body of loop. It is usually used in situations where we do not know at the start of loop, how many times loop block will execute. So, it is also called indefinite repetition loop. It starts with keyword \"while\" followed by a conditional expression like if statement in parenthesis. Then comes the body of the loop which may have one or more statements in braces.</li></ul><p>Syntax</p><p>while(condition)</p><p>{</p><p>statement(s);</p><p>}</p><h2>\"do while\" loop</h2><ul><li>It is similar to while loop, except that it tests the condition at the end of the loop body and so it is also called post-test loop. Its statements block is executed at least once. For second time condition is tested. It starts with keyword \"do\" follow by a body of loop which may have one or more statements in braces. Then \"while\" keyword and conditional expression in parenthesis. It must be terminated with semi colon.</li></ul><p>Syntax</p><p>do</p><p>{</p><p>Statement 1;</p><p>Statement 2;</p><p>Statement 3;</p><p>}</p><p>while( condition );</p><h2>Nested loops</h2><ul><li>You can use one or more loop inside any another 'for', 'while' or 'do while' loop. If a loop exists in the body of another loop, then it is called nested loop. The inner nested loop is completely executed every time for each repetition of outer loop.</li><li>The following program is of nested for loop. It prints numbers from 1 to 10 in five rows. The outer loop shows row number, then inner loop prints numbers from 1 to 10 in one row then outer loop changes the row using '\\n'. The outer loop runs five times, so inner loop which prints 1 to 10 numbers will run five times and prints numbers in five rows.</li></ul><h2>Difference between for, while and do-while loop structures</h2><p>\"for\" Loop \"while\" Loop \"do while\" Loop</p><p>It is usually used in situations where we do not know</p><p>\"for\" loop is usually used in situations where we know</p><p>It is usually used in situations where we do not know</p><p>at the start of loop that how many times loop block</p><p>at the start of loop that how many times loop block</p><p>at the start of loop that how many times loop block</p><p>will execute. It is also called indefinite repetition</p><p>will execute. It is also called definite repetition loop.</p><p>will execute. It is also called indefinite repetition loop.</p><p>loop.</p><p>It is called counter controlled loop as loop is</p><p>controlled by a counter value, at each iteration</p><p>It does not need a counter value for its execution. It does not need a counter value for its execution.</p><p>counter value will increase or decrease</p><p>It has only one part which is condition testing. If</p><p>It has only one part which is condition testing. If</p><p>It has three parts first initialization, second condition</p><p>needed initialization is done before loop and</p><p>needed initialization is done before loop and</p><p>testing and third increment or decrement.</p><p>increment or decrement is done in loop body.</p><p>increment or decrement is done in loop body.</p><p>It is pre-test loop as condition is tested at start of</p><p>It is pre-test loop as condition is tested at start of</p><p>It is post-test loop as condition is tested at the end of</p><p>loop.</p><p>loop.</p><p>loop. So this loop executes at least once</p>",
+        "key": "Iteration/Loop"
+      },
+      {
+        "title": "Jump Statement",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/sindh-board/10th/unit_4.pdf",
+        "content": "<h2>JUMP STATEMENTS</h2><ul><li>Jump statements change execution of program from its normal sequence.</li><li>Following are the jump statements used in C++</li><li>break</li><li>continue</li><li>goto</li><li>return</li><li>exit ( )</li></ul><h2>\"break\" Statement</h2><ul><li>It terminates the loop or switch statement and transfers control to the statement immediately following the loop or switch statement.</li></ul><h2>\"continue\" Statement</h2><ul><li>It causes the loop to skip the remaining statements of its body and immediately transfers control to the top of the loop i.e. first statement.</li></ul><h2>\"goto\" Statement</h2><ul><li>A \"goto\" statement jumps or transfers control unconditionally from the \"goto\" to a labeled statement in the same function. A labeled statement is any identifier followed by a colon (:). It is not advised to use \"goto\" statements in programs.</li></ul><h2>\"return\" statement</h2><ul><li>It terminates the execution of a function and transfers program control to the statement just after the function call statement in the calling function (or to the operating system if you transfer control from the main function). It can also return a value from the current function, if return type is not \"void\".</li><li>Syntax: return [expression/value];</li><li>The value of the expression clause is returned to the calling function.</li></ul><h2>\"exit ( )\" function</h2><ul><li>The exit() is used to terminate a C++ program and closes program whenever executed. It is defined under \"stdlib.h\" header file.</li></ul>",
+        "key": "Jump Statement"
+      }
+    ]
   },
   "Unit 6": {
-    "title": "Unit 6",
-    "pdf": "assets/pdfs/sindh-board/10th/unit_6.pdf",
-    "topicStatus": "to-upload"
+    "title": "Unit 6: Digital Logic and Design",
+    "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
+    "topicStatus": "completed",
+    "topics": [
+      {
+        "title": "Basics of Data Communication",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
+        "content": "<h2>Basics of Data Communication</h2><ul><li>Communication is the process of sharing a message. A conversation between two people is an example of communication.</li><li>Data communications refers to the sharing of a virtual message between two devices. Electronic communications, like emails and instant messages and phone calls are examples of data communications.</li></ul>",
+        "key": "Basics of Data Communication"
+      }
+    ]
   },
   "Unit 7": {
-    "title": "Unit 7",
-    "pdf": "assets/pdfs/sindh-board/10th/unit_7.pdf",
-    "topicStatus": "to-upload"
+    "title": "Unit 7: Introduction to Scratch",
+    "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
+    "topicStatus": "completed",
+    "topics": [
+      {
+        "title": "Basics of Data Communication",
+        "topicStatus": "completed",
+        "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
+        "content": "<h2>Basics of Data Communication</h2><ul><li>Communication is the process of sharing a message. A conversation between two people is an example of communication.</li><li>Data communications refers to the sharing of a virtual message between two devices. Electronic communications, like emails and instant messages and phone calls are examples of data communications.</li></ul>",
+        "key": "Basics of Data Communication"
+      }
+    ]
   }
 }
