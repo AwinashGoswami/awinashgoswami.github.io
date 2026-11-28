@@ -4,6 +4,7 @@ interface Props {
 }
 
 const { activeNav = "" } = Astro.props;
+const isPortalHome = activeNav === "home";
 ---
 
 <header id="site-header">
@@ -51,7 +52,7 @@ const { activeNav = "" } = Astro.props;
           <li class="nav-item">
             <a
               class={`nav-link ${activeNav === "books" ? "active" : ""}`}
-              href="/books"
+              href={isPortalHome ? "#books" : "/books"}
               data-navpage="books"
             >
               <i class="bi bi-book me-1"></i>Books
@@ -60,7 +61,7 @@ const { activeNav = "" } = Astro.props;
           <li class="nav-item">
             <a
               class={`nav-link ${activeNav === "blog" ? "active" : ""}`}
-              href="/blog"
+              href={isPortalHome ? "#blog" : "/blog"}
               data-navpage="blog"
             >
               <i class="bi bi-journal-text me-1"></i>Blog
@@ -69,7 +70,7 @@ const { activeNav = "" } = Astro.props;
           <li class="nav-item">
             <a
               class={`nav-link ${activeNav === "glossary" ? "active" : ""}`}
-              href="/glossary"
+              href={isPortalHome ? "#glossary" : "/glossary"}
               data-navpage="glossary"
             >
               <i class="bi bi-bookmarks me-1"></i>Glossary
@@ -78,9 +79,9 @@ const { activeNav = "" } = Astro.props;
           <li class="nav-item">
             <a
               class={`nav-link ${activeNav === "instructor" ? "active" : ""}`}
-              href="/"
+              href={isPortalHome ? "#instructor" : "/"}
               data-navpage="instructor"
-              target="_blank"
+              target={isPortalHome ? undefined : "_blank"}
             >
               <i class="bi bi-person me-1"></i>Instructor
             </a>
@@ -107,3 +108,54 @@ const { activeNav = "" } = Astro.props;
     </div>
   </nav>
 </header>
+
+<script is:inline>
+  document.addEventListener("click", function (event) {
+    var target = event.target;
+    if (!(target instanceof Element)) return;
+
+    var anchor = target.closest('#navbarNav a[href^="#"]');
+    var navbar = document.getElementById("navbarNav");
+    var toggler = document.querySelector(".navbar-toggler");
+    var isOpening = navbar && navbar.classList.contains("collapsing") &&
+      toggler && toggler.getAttribute("aria-expanded") === "true";
+    if (
+      anchor &&
+      navbar &&
+      (navbar.classList.contains("show") || isOpening) &&
+      window.matchMedia("(max-width: 767.98px)").matches &&
+      window.bootstrap
+    ) {
+      var targetId = anchor.getAttribute("href");
+      var section = document.querySelector(targetId);
+      if (!section) return;
+
+      event.preventDefault();
+      var scrollToSection = function () {
+        if (window.location.hash !== targetId) {
+          window.history.pushState(null, "", targetId);
+        }
+        section.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "auto"
+            : "smooth",
+          block: "start",
+        });
+      };
+      var collapseAndScroll = function () {
+        navbar.addEventListener("hidden.bs.collapse", scrollToSection, {
+          once: true,
+        });
+        window.bootstrap.Collapse.getOrCreateInstance(navbar).hide();
+      };
+
+      if (isOpening) {
+        navbar.addEventListener("shown.bs.collapse", collapseAndScroll, {
+          once: true,
+        });
+      } else {
+        collapseAndScroll();
+      }
+    }
+  });
+</script>

@@ -2867,6 +2867,159 @@ html[data-bs-theme="dark"],
   font-size: 0.9rem;
 }
 
+.portal-nav-intro {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(4rem, 7vw, 6rem) 0;
+  scroll-margin-top: 6.5rem;
+}
+
+.portal-nav-intro-books {
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(59, 130, 246, 0.3), transparent 34%),
+    linear-gradient(120deg, #0f172a 0%, #172554 58%, #1e3a8a 100%);
+}
+
+.portal-nav-intro-blog {
+  background:
+    radial-gradient(ellipse at 14% 52%, rgba(139, 92, 246, 0.14), transparent 36%),
+    color-mix(in srgb, #8b5cf6 5%, var(--primary-lighter));
+}
+
+.portal-nav-intro-glossary {
+  background:
+    radial-gradient(ellipse at 84% 18%, rgba(45, 212, 191, 0.2), transparent 34%),
+    linear-gradient(120deg, #042f2e 0%, #115e59 58%, #0f766e 100%);
+}
+
+.portal-nav-intro-instructor {
+  background:
+    radial-gradient(ellipse at 18% 55%, rgba(245, 158, 11, 0.12), transparent 35%),
+    var(--white);
+}
+
+.portal-nav-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.portal-nav-intro-copy {
+  max-width: 590px;
+}
+
+.portal-nav-intro .portal-eyebrow {
+  margin-bottom: 0.65rem;
+}
+
+.portal-nav-intro-books .portal-eyebrow {
+  color: #bfdbfe;
+}
+
+.portal-nav-intro-glossary .portal-eyebrow {
+  color: #99f6e4;
+}
+
+.portal-nav-intro h2 {
+  max-width: 15ch;
+  margin: 0.35rem 0 0.85rem;
+  color: var(--text-dark);
+  font-size: clamp(2.35rem, 4vw, 3.45rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.04;
+}
+
+.portal-nav-intro p {
+  max-width: 540px;
+  margin: 0 0 1.5rem;
+  color: var(--text-muted);
+  font-size: 1.08rem;
+  line-height: 1.75;
+}
+
+.portal-nav-intro-books h2,
+.portal-nav-intro-glossary h2 {
+  color: #fff;
+}
+
+.portal-nav-intro-books p,
+.portal-nav-intro-glossary p {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.portal-button-light {
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(2, 6, 23, 0.16);
+  color: #0f172a;
+}
+
+.portal-button-light:hover {
+  background: #eff6ff;
+  color: #0f172a;
+}
+
+.portal-nav-artwork {
+  position: relative;
+  display: grid;
+  width: min(100%, 560px);
+  aspect-ratio: 600 / 460;
+  place-items: center;
+  justify-self: center;
+  margin: 0;
+  isolation: isolate;
+}
+
+.portal-nav-artwork::before {
+  position: absolute;
+  z-index: -1;
+  inset: 7% 8%;
+  border-radius: 43% 57% 51% 49% / 56% 44% 56% 44%;
+  background: radial-gradient(ellipse, rgba(96, 165, 250, 0.28), transparent 70%);
+  content: "";
+}
+
+.portal-nav-artwork img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 22px 24px rgba(15, 23, 42, 0.16));
+}
+
+.portal-nav-artwork-blog::before {
+  background: radial-gradient(ellipse, rgba(167, 139, 250, 0.26), transparent 70%);
+}
+
+.portal-nav-artwork-glossary::before {
+  background: radial-gradient(ellipse, rgba(45, 212, 191, 0.23), transparent 70%);
+}
+
+.portal-nav-artwork-instructor {
+  width: min(100%, 470px);
+  aspect-ratio: 1;
+}
+
+.portal-nav-artwork-instructor::before {
+  inset: 4%;
+  border-radius: 46% 54% 60% 40% / 48% 42% 58% 52%;
+  background: linear-gradient(145deg, #fde68a 0%, #fed7aa 50%, #fbcfe8 100%);
+  transform: rotate(-8deg);
+}
+
+.portal-nav-artwork-instructor img {
+  width: 76%;
+  height: 88%;
+  border: 8px solid rgba(255, 255, 255, 0.94);
+  border-radius: 48% 48% 24px 24px;
+  background: #fff;
+  box-shadow: 0 20px 46px rgba(15, 23, 42, 0.2);
+  object-fit: cover;
+  object-position: center 22%;
+}
+
 @media (max-width: 991.98px) {
   .portal-hero-grid {
     grid-template-columns: minmax(0, 1fr) minmax(240px, 0.72fr);
@@ -2879,6 +3032,14 @@ html[data-bs-theme="dark"],
 
   .portal-resource-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .portal-nav-intro-grid {
+    gap: 2rem;
+  }
+
+  .portal-nav-intro h2 {
+    font-size: clamp(2.15rem, 4.5vw, 3rem);
   }
 }
 
@@ -2914,6 +3075,46 @@ html[data-bs-theme="dark"],
   .portal-skill-grid {
     grid-template-columns: 1fr;
   }
+
+  .portal-nav-intro {
+    padding: 3.75rem 0;
+  }
+
+  .portal-nav-intro-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8rem;
+    text-align: center;
+  }
+
+  .portal-nav-intro-copy {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0 auto;
+  }
+
+  .portal-nav-intro .portal-eyebrow {
+    justify-content: center;
+  }
+
+  .portal-nav-intro h2 {
+    margin-inline: auto;
+    font-size: clamp(2.25rem, 8vw, 3rem);
+  }
+
+  .portal-nav-intro p {
+    margin-inline: auto;
+  }
+
+  .portal-nav-intro-grid .portal-nav-artwork {
+    grid-column: 1;
+    grid-row: 2;
+    width: min(88%, 430px);
+  }
+
+  .portal-nav-intro-grid .portal-nav-artwork-instructor {
+    width: min(82%, 390px);
+  }
+
 }
 
 @media (max-width: 480px) {
