@@ -16,7 +16,7 @@
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 26px;
-  background: var(--white);
+  background: var(--bg);
   box-shadow: 0 24px 70px rgba(15, 23, 42, 0.12) !important;
 }
 
@@ -202,6 +202,7 @@
 }
 
 .resume-body {
+  background: var(--bg);
   padding: clamp(1rem, 4vw, 3rem) !important;
 }
 
@@ -334,12 +335,20 @@
 .cv-page .badge {
   margin: 0 0.2rem 0.3rem 0;
   padding: 0.42rem 0.68rem;
-  border: 1px solid color-mix(in srgb, var(--primary) 20%, var(--border));
+  border: 1px solid color-mix(in srgb, var(--primary) 32%, var(--border));
   border-radius: 999px;
-  background: color-mix(in srgb, var(--primary) 10%, var(--white)) !important;
+  background: color-mix(in srgb, var(--primary) 14%, var(--white)) !important;
   color: var(--primary-dark) !important;
   font-size: 0.75rem;
   font-weight: 700;
+}
+
+[data-theme="dark"] .cv-page .badge,
+[data-bs-theme="dark"] .cv-page .badge,
+.dark .cv-page .badge {
+  border-color: color-mix(in srgb, #60a5fa 48%, var(--border));
+  background: color-mix(in srgb, var(--primary) 22%, var(--white)) !important;
+  color: #bfdbfe !important;
 }
 
 .skill-card {
@@ -347,7 +356,7 @@
   border: 1px solid var(--border) !important;
   border-left: 4px solid var(--primary) !important;
   border-radius: 16px;
-  background: color-mix(in srgb, var(--primary) 3%, var(--white)) !important;
+  background: color-mix(in srgb, var(--primary) 6%, var(--white)) !important;
 }
 
 .skill-card h5 {
@@ -355,8 +364,18 @@
   font-weight: 750 !important;
 }
 
-.skill-card > .d-flex > i {
+.skill-card > .d-flex > i,
+.skill-card > .d-flex > svg {
   color: var(--primary) !important;
+}
+
+[data-theme="dark"] .skill-card > .d-flex > i,
+[data-theme="dark"] .skill-card > .d-flex > svg,
+[data-bs-theme="dark"] .skill-card > .d-flex > i,
+[data-bs-theme="dark"] .skill-card > .d-flex > svg,
+.dark .skill-card > .d-flex > i,
+.dark .skill-card > .d-flex > svg {
+  color: #93c5fd !important;
 }
 
 .resume-degree {
