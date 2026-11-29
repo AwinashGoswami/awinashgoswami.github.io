@@ -10,7 +10,7 @@ const isPortalHome = activeNav === "home";
 <header id="site-header">
   <nav class="navbar navbar-expand-md">
     <div class="container-fluid">
-      <a class="navbar-brand" href="/portal">
+      <a class="navbar-brand" href={isPortalHome ? "#home" : "/"}>
         <svg
           width="20"
           height="20"
@@ -43,7 +43,7 @@ const isPortalHome = activeNav === "home";
           <li class="nav-item">
             <a
               class={`nav-link ${activeNav === "home" ? "active" : ""}`}
-              href={isPortalHome ? "#home" : "/portal"}
+              href={isPortalHome ? "#home" : "/"}
               data-navpage="home"
             >
               <i class="bi bi-house me-1"></i>Home
@@ -79,9 +79,9 @@ const isPortalHome = activeNav === "home";
           <li class="nav-item">
             <a
               class={`nav-link ${activeNav === "instructor" ? "active" : ""}`}
-              href={isPortalHome ? "#instructor" : "/"}
+              href={isPortalHome ? "#instructor" : "/instructor"}
               data-navpage="instructor"
-              target={isPortalHome ? undefined : "_blank"}
+              target={isPortalHome || activeNav === "instructor" ? undefined : "_blank"}
             >
               <i class="bi bi-person me-1"></i>Instructor
             </a>

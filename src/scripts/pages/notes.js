@@ -17,7 +17,7 @@ import '../features/notes.js';
       target,
       'Choose a classroom from the home page to continue.',
       'warning',
-      { href: '/portal', label: 'Go to Home' },
+      { href: '/', label: 'Go to Home' },
     );
   } else {
     window.NotesFeature.render(currentLevel);

@@ -15,7 +15,7 @@ Deploys to: [https://awinashgoswami.github.io/](https://awinashgoswami.github.io
 - **Searchable Glossary:** Instant search across CS terms and definitions, with supplementary Wikipedia search fallback.
 - **Video Tutorials:** Curated YouTube video lessons and curriculum playlists.
 - **Blog:** Study strategies, concept breakdowns, and CS teaching insights.
-- **Resume / Portfolio:** Personal CV of CS instructor Awinash Goswami available at `/resume`.
+- **Resume / Portfolio:** Personal CV of CS instructor Awinash Goswami available at `/instructor`.
 
 ---
 

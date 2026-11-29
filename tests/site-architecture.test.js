@@ -181,7 +181,7 @@ test("classroom configuration has 10 defined classroom notes", () => {
   assert.equal(Object.keys(classroomData.CLASSROOM_NOTES).length, 10);
 });
 
-test("classroom and quiz breadcrumbs link Home to the portal", () => {
+test("classroom and quiz breadcrumbs link Home to the site root", () => {
   const context = loadDataModules([
     "src/scripts/data/site-data.js",
     "src/scripts/views/classroom.js",
@@ -191,10 +191,10 @@ test("classroom and quiz breadcrumbs link Home to the portal", () => {
   const quizBreadcrumb = context.ClassroomView.breadcrumb("university", "Quiz");
   const classroomPage = context.ClassroomView.render("9th-sindh-board");
 
-  assert.match(quizBreadcrumb, /<a href="\/portal">Home<\/a>/);
-  assert.match(classroomPage, /<a href="\/portal">Home<\/a>/);
-  assert.doesNotMatch(quizBreadcrumb, /<a href="\/">Home<\/a>/);
-  assert.doesNotMatch(classroomPage, /<a href="\/">Home<\/a>/);
+  assert.match(quizBreadcrumb, /<a href="\/">Home<\/a>/);
+  assert.match(classroomPage, /<a href="\/">Home<\/a>/);
+  assert.doesNotMatch(quizBreadcrumb, /<a href="\/portal">Home<\/a>/);
+  assert.doesNotMatch(classroomPage, /<a href="\/portal">Home<\/a>/);
 });
 
 test("PDF-backed classroom units expose their subtopics as note entries", () => {
@@ -248,7 +248,9 @@ test("PDF-backed classroom units expose their subtopics as note entries", () => 
 
 test("Astro learning features have direct static pages with route-specific data in dist", () => {
   const pageRoutes = {
+    "index.html": "home",
     "portal/index.html": "home",
+    "instructor/index.html": "resume",
     "classroom/index.html": "cat-hub",
     "notes/index.html": "notes",
     "quiz/index.html": "cat-quiz",
@@ -270,7 +272,7 @@ test("Astro learning features have direct static pages with route-specific data 
   const notesPage = fs.readFileSync(path.join(dist, "notes/index.html"), "utf8");
   assert.match(notesPage, /\/assets\/css\/notes\.css/);
 
-  const homePage = fs.readFileSync(path.join(dist, "portal/index.html"), "utf8");
+  const homePage = fs.readFileSync(path.join(dist, "index.html"), "utf8");
   assert.match(homePage, /href="\/classroom\?level=9th-federal-board"/);
   assert.match(homePage, /id="portal-hero-title"/);
   assert.match(homePage, /Choose your curriculum/);
@@ -281,6 +283,10 @@ test("Astro learning features have direct static pages with route-specific data 
   assert.match(homePage, /src="\/assets\/images\/cs\.gif"/);
   assert.match(homePage, /alt="Animated illustration of a student studying at a computer desk"/);
   assert.match(homePage, /width="800" height="600"/);
+
+  const instructorPage = fs.readFileSync(path.join(dist, "instructor/index.html"), "utf8");
+  assert.match(instructorPage, /Awinash Goswami/);
+  assert.match(instructorPage, /href="\/"/);
 
   const bookPage = fs.readFileSync(path.join(dist, "books/index.html"), "utf8");
   assert.match(bookPage, /Computer Science Books/);
@@ -299,7 +305,7 @@ test("Astro learning features have direct static pages with route-specific data 
 });
 
 test("Astro static site shell renders brand and navigation items", () => {
-  const homeHtml = fs.readFileSync(path.join(dist, "portal/index.html"), "utf8");
+  const homeHtml = fs.readFileSync(path.join(dist, "index.html"), "utf8");
   const navItems = [...homeHtml.matchAll(/data-navpage="(home|books|blog|glossary)"/g)]
     .map((match) => match[1]);
   assert.deepEqual(navItems, ["home", "books", "blog", "glossary"]);
@@ -311,6 +317,7 @@ test("all static pages and local assets in dist are served successfully over HTT
   const pages = [
     "portal/",
     "",
+    "instructor/",
     "home/",
     "classroom/?level=9th-federal-board",
     "notes/?level=9th-federal-board",

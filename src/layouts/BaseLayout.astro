@@ -62,6 +62,7 @@ const {
   {extraCss.map((href: string) => (
     <link rel="stylesheet" href={href} />
   ))}
+  <slot name="head" />
 </head>
 <body data-page={pageId} data-theme="light" data-bs-theme="light">
   <SiteHeader activeNav={activeNav} />
