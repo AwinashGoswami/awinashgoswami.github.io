@@ -5,28 +5,28 @@ globalThis.CATEGORY_META = {
     "label": "9th Grade",
     "subtitle": "Foundational Computer Science",
     "icon": "bi-book-half",
-    "colorClass": "o-level",
+    "colorClass": "board-sindh",
     "desc": "Foundational CS concepts for 9th grade Sindh Board students."
   },
   "10th-sindh-board": {
     "label": "10th Grade",
     "subtitle": "Foundational Computer Science",
     "icon": "bi-book-half",
-    "colorClass": "o-level",
+    "colorClass": "board-sindh",
     "desc": "Computer science fundamentals for 10th grade Sindh Board students."
   },
   "11th-sindh-board": {
     "label": "11th Grade",
     "subtitle": "Intermediate Computer Science",
     "icon": "bi-book-half",
-    "colorClass": "o-level",
+    "colorClass": "board-sindh",
     "desc": "Intermediate-level computer science support for 11th grade Sindh Board students."
   },
   "12th-sindh-board": {
     "label": "12th Grade",
     "subtitle": "Advanced Intermediate Computer Science",
     "icon": "bi-book-half",
-    "colorClass": "o-level",
+    "colorClass": "board-sindh",
     "desc": "Senior-level computer science notes and revision support for 12th grade Sindh Board students."
   },
 
@@ -35,28 +35,28 @@ globalThis.CATEGORY_META = {
     "label": "9th Grade",
     "subtitle": "Pre-College Computer Science",
     "icon": "bi-journal-text",
-    "colorClass": "a-level",
+    "colorClass": "board-federal",
     "desc": "Core theory and practical foundations for 9th grade Federal Board students."
   },
   "10th-federal-board": {
     "label": "10th Grade",
     "subtitle": "Advanced Computer Science",
     "icon": "bi-journal-text",
-    "colorClass": "a-level",
+    "colorClass": "board-federal",
     "desc": "Advanced preparation for 10th grade Federal Board students with revision-focused content."
   },
   "11th-federal-board": {
     "label": "11th Grade",
     "subtitle": "Intermediate Computer Science",
     "icon": "bi-journal-text",
-    "colorClass": "a-level",
+    "colorClass": "board-federal",
     "desc": "Intermediate-level concept notes and revision support for 11th grade Federal Board students."
   },
   "12th-federal-board": {
     "label": "12th Grade",
     "subtitle": "Senior Computer Science",
     "icon": "bi-journal-text",
-    "colorClass": "a-level",
+    "colorClass": "board-federal",
     "desc": "Senior-level board preparation for 12th grade Federal Board students."
   },
 
@@ -65,14 +65,14 @@ globalThis.CATEGORY_META = {
     "label": "O Level",
     "subtitle": "Foundational Computer Science",
     "icon": "bi-mortarboard",
-    "colorClass": "o-level",
+    "colorClass": "board-cambridge",
     "desc": "Essential CS concepts for O Level students — from programming basics to number systems."
   },
   "a-level": {
     "label": "A Level",
     "subtitle": "Advanced Computer Science",
     "icon": "bi-cpu",
-    "colorClass": "a-level",
+    "colorClass": "board-cambridge",
     "desc": "Advanced topics for A Level students — algorithms, architecture, databases, and more."
   },
 
@@ -81,7 +81,7 @@ globalThis.CATEGORY_META = {
     "label": "University",
     "subtitle": "Degree-Level Computer Science",
     "icon": "bi-building",
-    "colorClass": "university",
+    "colorClass": "board-university",
     "desc": "Degree-level content covering advanced algorithms, OS, distributed systems, and ML."
   }
 };

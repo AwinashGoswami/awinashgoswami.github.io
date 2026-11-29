@@ -16,6 +16,7 @@ let nextButton;
 let mobileToggle;
 let closeSidebar;
 let overlay;
+let pdfRequestId = 0;
 
 const NotesFeature = {
   render(level) {
@@ -59,6 +60,8 @@ function attachSidebarControls() {
       sidebar.classList.add("open");
       overlay.classList.add("active");
       mobileToggle.setAttribute("aria-expanded", "true");
+      const firstTopic = sidebar.querySelector(".sidebar-section-toggle, .sidebar-topic-toggle, .topic-item");
+      if (firstTopic) firstTopic.focus();
     });
   }
 
@@ -77,13 +80,41 @@ function attachSidebarControls() {
       hideMobileSidebar();
     });
   }
+
+  document.addEventListener("keydown", (event) => {
+    if (!sidebar || !sidebar.classList.contains("open")) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      hideMobileSidebar();
+      return;
+    }
+    if (event.key === "Tab") {
+      const focusable = Array.from(
+        sidebar.querySelectorAll("button:not([disabled]), a[href], [tabindex]:not([tabindex='-1'])"),
+      ).filter((element) => !element.hidden);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
 }
 
 function hideMobileSidebar() {
   if (!sidebar || !overlay) return;
+  const wasOpen = sidebar.classList.contains("open");
   sidebar.classList.remove("open");
   overlay.classList.remove("active");
-  if (mobileToggle) mobileToggle.setAttribute("aria-expanded", "false");
+  if (mobileToggle) {
+    mobileToggle.setAttribute("aria-expanded", "false");
+    if (wasOpen) mobileToggle.focus();
+  }
 }
 
 function attachTopicNavigation() {
@@ -233,6 +264,9 @@ function addTopicItem(topic, container) {
 
 // Failed note-data requests are logged and leave the topic list usable.
 async function fetchNotes(path) {
+  if (topicContent) {
+    CSHtml.replaceContents(topicContent, '<div role="status" aria-live="polite"><p>Loading study notes…</p></div>');
+  }
   try {
     const fetchPath = path.startsWith("/") || path.startsWith("http") ? path : "/" + path;
     const response = await fetch(fetchPath);
@@ -243,6 +277,16 @@ async function fetchNotes(path) {
   } catch (error) {
     currentNotes = {};
     console.warn("Notes data could not be loaded:", error);
+    if (topicContent) {
+      CSHtml.replaceContents(
+        topicContent,
+        '<div role="alert" class="topic-unavailable"><h2>Notes could not be loaded</h2><p>Check your connection and try again.</p><button type="button" class="topic-nav-button" id="retry-notes">Retry</button></div>',
+      );
+      const retry = document.getElementById("retry-notes");
+      if (retry) {
+        retry.addEventListener("click", () => setLevel(currentLevel), { once: true });
+      }
+    }
   }
 }
 
@@ -561,6 +605,7 @@ function showPdfUnavailableMessage() {
 }
 
 function renderTopic() {
+  const requestId = ++pdfRequestId;
   if (!currentTopicList.length) {
     return;
   }
@@ -568,11 +613,12 @@ function renderTopic() {
   if (!currentTopic) {
     currentTopic = currentTopicList[0];
   }
+  const requestedTopic = currentTopic;
 
   const itemNodes = document.querySelectorAll(".topic-item");
   itemNodes.forEach((item) => {
-    item.classList.toggle("active", item.dataset.topic === currentTopic);
-    item.setAttribute("aria-current", item.dataset.topic === currentTopic ? "page" : "false");
+    item.classList.toggle("active", item.dataset.topic === requestedTopic);
+    item.setAttribute("aria-current", item.dataset.topic === requestedTopic ? "page" : "false");
   });
 
   const topicData = resolveTopicData(currentTopic) || {
@@ -600,6 +646,9 @@ function renderTopic() {
 
   if (pdfUrl) {
     isPdfResourceAvailable(pdfUrl).then((available) => {
+      if (requestId !== pdfRequestId || currentTopic !== requestedTopic) {
+        return;
+      }
       if (!available) {
         showPdfUnavailableMessage();
         return;
@@ -616,7 +665,9 @@ function renderTopic() {
         NotesView.renderPdfViewer(viewerUrl, pdfTitle, toAbsolutePdfUrl(pdfUrl)),
       );
     }).catch(() => {
-      showPdfUnavailableMessage();
+      if (requestId === pdfRequestId && currentTopic === requestedTopic) {
+        showPdfUnavailableMessage();
+      }
     });
   } else {
     showPdfUnavailableMessage();

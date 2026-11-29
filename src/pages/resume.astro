@@ -11,27 +11,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 >
   <Fragment slot="head">
     <meta name="author" content="Awinash Goswami" />
-    <script is:inline defer src="/assets/fontawesome/js/all.min.js"></script>
-    <script is:inline>
-      var sc_project = 13225736;
-      var sc_invisible = 0;
-      var sc_security = "a97695f6";
-      var scJsHost = "https://";
-      document.write(
-        "<sc" +
-          "ript type='text/javascript' src='" +
-          scJsHost +
-          "statcounter.com/counter/counter.js'></" +
-          "script>",
-      );
-    </script>
-    <noscript>
-      <div class="statcounter">
-        <a title="Web Analytics" href="https://statcounter.com/" target="_blank" rel="noopener noreferrer">
-          <img class="statcounter" src="https://c.statcounter.com/13225736/0/a97695f6/0/" alt="Web Analytics" />
-        </a>
-      </div>
-    </noscript>
   </Fragment>
   <div class="cv-page">
     <article class="resume-wrapper">
@@ -67,8 +46,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                   <ul class="list-unstyled">
                     <li class="mb-2">
                       <i
-                        class="fas fa-location-dot fa-fw me-2"
-                        data-fa-transform="grow-3"
+                        class="bi bi-geo-alt me-2"
                       >
                       </i>
                       Tandojam, Pakistan
@@ -78,8 +56,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                         class="text-link"
                         href="mailto:awinashgoswami3@gmail.com"
                         ><i
-                          class="far fa-envelope fa-fw me-2"
-                          data-fa-transform="grow-3"
+                          class="bi bi-envelope me-2"
                         ></i>awinashgoswami3@gmail.com</a
                       >
                     </li>
@@ -94,7 +71,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                         href="https://www.youtube.com/@awinashgoswami"
                         target="_blank"
                         ><span class="fa-container text-center me-2"
-                          ><i class="fab fa-youtube fa-fw"></i></span
+                          ><i class="bi bi-youtube"></i></span
                         >YouTube</a
                       >
                     </li>
@@ -104,7 +81,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                         href="https://docs.google.com/document/d/1HSK27kKgjUqBRdy7s3wL5_mcJInmznIQMeSRHBdFOVs/edit?usp=sharing"
                         target="_blank"
                         ><span class="fa-container text-center me-2"
-                          ><i class="fas fa-download"></i></span
+                          ><i class="bi bi-download"></i></span
                         >Download CV</a
                       >
                     </li>
@@ -495,7 +472,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                         class="skill-card p-4 border-start border-5"
                       >
                         <div class="d-flex align-items-center mb-3">
-                          <i class="fas fa-code fa-2x me-3" style="color: #666;"
+                          <i class="bi bi-code-slash me-3" style="color: #666;"
                           ></i>
                           <h5
                             class="mb-0"
@@ -530,7 +507,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                       >
                         <div class="d-flex align-items-center mb-3">
                           <i
-                            class="fas fa-paint-brush fa-2x me-3"
+                            class="bi bi-palette me-3"
                             style="color: #666;"></i>
                           <h5
                             class="mb-0"
@@ -572,7 +549,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                       >
                         <div class="d-flex align-items-center mb-3">
                           <i
-                            class="fas fa-server fa-2x me-3"
+                            class="bi bi-server me-3"
                             style="color: #666;"></i>
                           <h5
                             class="mb-0"
@@ -635,7 +612,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                       >
                         <div class="d-flex align-items-center mb-3">
                           <i
-                            class="fas fa-database fa-2x me-3"
+                            class="bi bi-database me-3"
                             style="color: #666;"></i>
                           <h5
                             class="mb-0"
@@ -677,7 +654,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                       >
                         <div class="d-flex align-items-center mb-3">
                           <i
-                            class="fas fa-chart-bar fa-2x me-3"
+                            class="bi bi-bar-chart me-3"
                             style="color: #666;"></i>
                           <h5
                             class="mb-0"
@@ -719,7 +696,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                       >
                         <div class="d-flex align-items-center mb-3">
                           <i
-                            class="fas fa-wrench fa-2x me-3"
+                            class="bi bi-tools me-3"
                             style="color: #666;"></i>
                           <h5
                             class="mb-0"
@@ -760,7 +737,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                         class="skill-card p-4 border-start border-5"
                       >
                         <div class="d-flex align-items-center mb-3">
-                          <i class="fas fa-star fa-2x me-3" style="color: #666;"
+                          <i class="bi bi-star me-3" style="color: #666;"
                           ></i>
                           <h5
                             class="mb-0"
@@ -990,8 +967,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                   <ul class="list-unstyled resume-awards-list">
                     <li class="mb-3 ps-4 position-relative">
                       <i
-                        class="resume-award-icon fas fa-trophy position-absolute"
-                        data-fa-transform="shrink-2"></i>
+                        class="resume-award-icon bi bi-trophy position-absolute"
+                        ></i>
                       <div class="resume-award-name font-weight-bold">
                         Prime Minister National ICT Scholarship (Fully Funded)
                       </div>
@@ -1004,8 +981,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                     </li>
                     <li class="mb-3 ps-4 position-relative">
                       <i
-                        class="resume-award-icon fas fa-trophy position-absolute"
-                        data-fa-transform="shrink-2"></i>
+                        class="resume-award-icon bi bi-trophy position-absolute"
+                        ></i>
                       <div class="resume-award-name font-weight-bold">
                         Foundation Training Program (Fully Funded, Six Months) —
                         Competitive Selection
@@ -1018,8 +995,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                     </li>
                     <li class="mb-0 ps-4 position-relative">
                       <i
-                        class="resume-award-icon fas fa-trophy position-absolute"
-                        data-fa-transform="shrink-2"></i>
+                        class="resume-award-icon bi bi-trophy position-absolute"
+                        ></i>
                       <div class="resume-award-name font-weight-bold">
                         Capacity Building Workshop — Competitive Selection
                       </div>

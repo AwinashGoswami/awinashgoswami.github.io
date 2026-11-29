@@ -1,3 +1,4 @@
+import '../vendor/jquery.js';
 import '../shared/html.js';
 import '../data/site-data.js';
 import '../data/quizzes.js';

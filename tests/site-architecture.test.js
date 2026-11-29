@@ -349,11 +349,147 @@ test("Astro learning features have direct static pages with route-specific data 
 
 test("Astro static site shell renders brand and navigation items", () => {
   const homeHtml = fs.readFileSync(path.join(dist, "index.html"), "utf8");
-  const navItems = [...homeHtml.matchAll(/data-navpage="(home|books|blog|glossary)"/g)]
+  const navItems = [...homeHtml.matchAll(/data-navpage="(home|classroom|books|blog|glossary)"/g)]
     .map((match) => match[1]);
-  assert.deepEqual(navItems, ["home", "books", "blog", "glossary"]);
+  assert.deepEqual(navItems, ["home", "classroom", "books", "blog", "glossary"]);
   assert.doesNotMatch(homeHtml, /ADMIN_PASS|showBlogAdmin|publishToGitHub|btn-admin/);
   assert.equal(fs.existsSync(path.join(dist, "admin.html")), false);
+});
+
+test("interactive state helpers avoid recursion and stale async rendering", () => {
+  const quizSource = fs.readFileSync(
+    path.join(root, "src/scripts/features/quiz.js"),
+    "utf8",
+  );
+  assert.match(quizSource, /localStorage\.setItem\(key,\s*value\)/);
+  const safeSetStorageBlock = quizSource.match(
+    /function safeSetStorage[\s\S]*?\n  \}/,
+  );
+  assert.ok(safeSetStorageBlock);
+  assert.match(safeSetStorageBlock[0], /localStorage\.setItem\(key,\s*value\)/);
+
+  const notesSource = fs.readFileSync(
+    path.join(root, "src/scripts/features/notes.js"),
+    "utf8",
+  );
+  assert.match(notesSource, /requestId !== pdfRequestId/);
+  assert.match(notesSource, /currentTopic !== requestedTopic/);
+  assert.match(notesSource, /retry-notes/);
+});
+
+test("quiz and shell dependencies are bundled locally", () => {
+  const layout = fs.readFileSync(
+    path.join(root, "src/layouts/BaseLayout.astro"),
+    "utf8",
+  );
+  const quizPage = fs.readFileSync(
+    path.join(root, "src/pages/quiz.astro"),
+    "utf8",
+  );
+  assert.doesNotMatch(layout, /cdn\.jsdelivr\.net/);
+  assert.doesNotMatch(quizPage, /cdn\.jsdelivr\.net/);
+  assert.match(layout, /bootstrap\/dist\/css\/bootstrap\.min\.css/);
+  assert.match(layout, /bootstrap-icons\/font\/bootstrap-icons\.css/);
+});
+
+test("instructor icons use Bootstrap Icons and homepage nav tracks sections", () => {
+  const resume = fs.readFileSync(
+    path.join(root, "src/pages/resume.astro"),
+    "utf8",
+  );
+  assert.doesNotMatch(resume, /\b(fas|far|fab)\b/);
+  assert.match(resume, /bi-youtube/);
+  assert.match(resume, /bi-download/);
+  assert.match(resume, /bi-code-slash/);
+
+  const header = fs.readFileSync(
+    path.join(root, "src/components/SiteHeader.astro"),
+    "utf8",
+  );
+  assert.match(header, /syncPortalNavToScroll/);
+  assert.match(header, /id:\s*"books"/);
+  assert.match(header, /id:\s*"blog"/);
+  assert.match(header, /id:\s*"glossary"/);
+  assert.match(header, /id:\s*"instructor"/);
+});
+
+test("quiz downloads and classroom themes use the latest designs", () => {
+  const quizFeature = fs.readFileSync(
+    path.join(root, "src/scripts/features/quiz.js"),
+    "utf8",
+  );
+  assert.match(quizFeature, /YOUR RESULTS ARE READY/);
+  assert.match(quizFeature, /QUIZ STATS/);
+  assert.doesNotMatch(quizFeature, /QUIZ CHAMPION/);
+
+  const homeCss = fs.readFileSync(
+    path.join(root, "public/assets/css/home.css"),
+    "utf8",
+  );
+  assert.match(homeCss, /\.classroom-hero\.board-sindh/);
+  assert.match(homeCss, /\.classroom-hero\.board-federal/);
+  assert.match(homeCss, /\.classroom-hero\.board-cambridge/);
+  assert.match(homeCss, /\.classroom-hero\.board-university/);
+  assert.match(homeCss, /\.quiz-page \.quiz-report-shell \{[^}]*margin-top:\s*2\.5rem/s);
+
+  const siteData = fs.readFileSync(
+    path.join(root, "src/scripts/data/site-data.js"),
+    "utf8",
+  );
+  assert.match(siteData, /board-sindh/);
+  assert.match(siteData, /board-federal/);
+  assert.match(siteData, /board-cambridge/);
+  assert.match(siteData, /board-university/);
+});
+
+test("shared navigation links directly to every classroom and book cards stay un-underlined", () => {
+  const header = fs.readFileSync(
+    path.join(root, "src/components/SiteHeader.astro"),
+    "utf8",
+  );
+  for (const level of [
+    "9th-sindh-board",
+    "10th-sindh-board",
+    "11th-sindh-board",
+    "12th-sindh-board",
+    "9th-federal-board",
+    "10th-federal-board",
+    "11th-federal-board",
+    "12th-federal-board",
+    "o-level",
+    "a-level",
+  ]) {
+    assert.match(header, new RegExp(`level: "${level}"`));
+  }
+  assert.match(header, /id:\s*"university"/);
+  assert.match(header, /pathway\.id === "university" \? "\/quiz"/);
+  const builtHome = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+  assert.match(builtHome, /href="\/classroom\?level=9th-sindh-board"/);
+  assert.match(builtHome, /href="\/quiz\?level=university"/);
+  assert.match(builtHome, /href="#academia" data-navpage="classroom"/);
+  assert.doesNotMatch(builtHome, /id="classroomsDropdown"/);
+  const builtBooks = fs.readFileSync(path.join(dist, "books/index.html"), "utf8");
+  assert.match(builtBooks, /id="classroomsDropdown"/);
+  assert.match(header, /class="classroom-mega-layout"/);
+  assert.match(header, /data-classroom-category/);
+  assert.match(header, /data-classroom-panel/);
+  assert.match(header, /data-classroom-mobile-panel/);
+  assert.match(header, /classroomDropdown\.addEventListener\("mouseenter"/);
+  assert.match(header, /button\.addEventListener\("mouseenter"/);
+  assert.match(header, /event\.stopPropagation\(\)/);
+  assert.match(header, /activateClassroomCategory\("sindh"\)/);
+  assert.match(header, /classrooms-toggle-chevron/);
+  assert.match(header, /min-width: 768px/);
+  assert.match(header, /data-bs-auto-close="outside"/);
+  assert.match(header, /\{ id: "academia", nav: "classroom" \}/);
+
+  const homeCss = fs.readFileSync(
+    path.join(root, "public/assets/css/home.css"),
+    "utf8",
+  );
+  assert.match(homeCss, /\.navbar \.classroom-nav-item \.nav-link\.active/);
+  assert.match(homeCss, /\.book-card\s*\{[^}]*text-decoration:\s*none/s);
+  assert.match(homeCss, /\.book-card:visited,[\s\S]*?text-decoration:\s*none/);
 });
 
 test("all static pages and local assets in dist are served successfully over HTTP", async () => {

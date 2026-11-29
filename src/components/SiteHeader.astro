@@ -5,6 +5,51 @@ interface Props {
 
 const { activeNav = "" } = Astro.props;
 const isPortalHome = activeNav === "home";
+const classroomPathways = [
+  {
+    id: "sindh",
+    title: "Sindh Board",
+    icon: "bi-journal-bookmark",
+    description: "Board-aligned study resources for grades 9–12.",
+    courses: [
+      { title: "9th Grade", subtitle: "Build the fundamentals", level: "9th-sindh-board", icon: "bi-1-circle" },
+      { title: "10th Grade", subtitle: "Strengthen core concepts", level: "10th-sindh-board", icon: "bi-2-circle" },
+      { title: "11th Grade", subtitle: "Explore intermediate CS", level: "11th-sindh-board", icon: "bi-3-circle" },
+      { title: "12th Grade", subtitle: "Prepare for advanced study", level: "12th-sindh-board", icon: "bi-4-circle" },
+    ],
+  },
+  {
+    id: "federal",
+    title: "Federal Board",
+    icon: "bi-building",
+    description: "Structured computer science learning by grade.",
+    courses: [
+      { title: "9th Grade", subtitle: "Start with core concepts", level: "9th-federal-board", icon: "bi-1-circle" },
+      { title: "10th Grade", subtitle: "Grow your CS foundations", level: "10th-federal-board", icon: "bi-2-circle" },
+      { title: "11th Grade", subtitle: "Practice intermediate topics", level: "11th-federal-board", icon: "bi-3-circle" },
+      { title: "12th Grade", subtitle: "Revise senior-level topics", level: "12th-federal-board", icon: "bi-4-circle" },
+    ],
+  },
+  {
+    id: "cambridge",
+    title: "Cambridge",
+    icon: "bi-mortarboard",
+    description: "Explore the Cambridge computer science curriculum.",
+    courses: [
+      { title: "O Level", subtitle: "From programming to number systems", level: "o-level", icon: "bi-book" },
+      { title: "A Level", subtitle: "Algorithms, databases, and more", level: "a-level", icon: "bi-cpu" },
+    ],
+  },
+  {
+    id: "university",
+    title: "University",
+    icon: "bi-lightbulb",
+    description: "Challenge yourself with degree-level practice.",
+    courses: [
+      { title: "Practice Quiz", subtitle: "Algorithms, systems, and ML", level: "university", icon: "bi-patch-question" },
+    ],
+  },
+];
 ---
 
 <header id="site-header">
@@ -49,6 +94,101 @@ const isPortalHome = activeNav === "home";
               <i class="bi bi-house me-1"></i>Home
             </a>
           </li>
+          {isPortalHome ? (
+            <li class="nav-item">
+              <a class="nav-link" href="#academia" data-navpage="classroom">
+                <i class="bi bi-mortarboard me-1" aria-hidden="true"></i>Classrooms
+              </a>
+            </li>
+          ) : (
+            <li class="nav-item dropdown classroom-nav-item">
+              <button
+                class={`nav-link dropdown-toggle ${activeNav === "classroom" ? "active" : ""}`}
+                type="button"
+                id="classroomsDropdown"
+                data-bs-toggle="dropdown"
+                data-bs-auto-close="outside"
+                data-navpage="classroom"
+                aria-expanded="false"
+              >
+                <i class="bi bi-mortarboard me-1" aria-hidden="true"></i>Classrooms
+                <i class="bi bi-chevron-down classrooms-toggle-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="dropdown-menu dropdown-menu-end classroom-mega-menu" aria-labelledby="classroomsDropdown">
+                <div class="classroom-mega-layout">
+                  <aside class="classroom-mega-sidebar" aria-label="Choose a curriculum">
+                    <p class="classroom-mega-kicker">Find your path</p>
+                    <h2>Choose a curriculum</h2>
+                    <div class="classroom-category-list">
+                      {classroomPathways.map((pathway, index) => (
+                        <>
+                          <button
+                            type="button"
+                            class={`classroom-category ${index === 0 ? "active" : ""}`}
+                            data-classroom-category={pathway.id}
+                            aria-controls={`classroom-panel-${pathway.id} classroom-mobile-panel-${pathway.id}`}
+                            aria-pressed={index === 0 ? "true" : "false"}
+                          >
+                            <i class={`bi ${pathway.icon}`} aria-hidden="true"></i>
+                            <span>{pathway.title}</span>
+                            <i class="bi bi-chevron-right classroom-category-arrow" aria-hidden="true"></i>
+                          </button>
+                          <div
+                            id={`classroom-mobile-panel-${pathway.id}`}
+                            class="classroom-mobile-submenu"
+                            data-classroom-mobile-panel={pathway.id}
+                            hidden={index !== 0}
+                          >
+                            {pathway.courses.map((course) => (
+                              <a
+                                href={`${pathway.id === "university" ? "/quiz" : "/classroom"}?level=${course.level}`}
+                              >
+                                {course.title}
+                                <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                              </a>
+                            ))}
+                          </div>
+                        </>
+                      ))}
+                    </div>
+                  </aside>
+                  {classroomPathways.map((pathway, index) => (
+                    <section
+                      id={`classroom-panel-${pathway.id}`}
+                      class="classroom-mega-panel"
+                      data-classroom-panel={pathway.id}
+                      aria-labelledby={`classroom-panel-title-${pathway.id}`}
+                      hidden={index !== 0}
+                    >
+                      <div class="classroom-mega-panel-heading">
+                        <div>
+                          <span>Explore learning resources</span>
+                          <h3 id={`classroom-panel-title-${pathway.id}`}>{pathway.title}</h3>
+                          <p>{pathway.description}</p>
+                        </div>
+                        <i class={`bi ${pathway.icon}`} aria-hidden="true"></i>
+                      </div>
+                      <div class="classroom-course-grid">
+                        {pathway.courses.map((course) => (
+                          <a
+                            class="classroom-course-card"
+                            href={`${pathway.id === "university" ? "/quiz" : "/classroom"}?level=${course.level}`}
+                          >
+                            <span class="classroom-course-icon"><i class={`bi ${course.icon}`} aria-hidden="true"></i></span>
+                            <span class="classroom-course-copy">
+                              <strong>{course.title}</strong>
+                              <small>{course.subtitle}</small>
+                            </span>
+                            <i class="bi bi-arrow-up-right classroom-course-arrow" aria-hidden="true"></i>
+                          </a>
+                        ))}
+                      </div>
+                    </section>
+                  ))}
+                </div>
+              </div>
+            </li>
+          )}
           <li class="nav-item">
             <a
               class={`nav-link ${activeNav === "books" ? "active" : ""}`}
@@ -109,8 +249,96 @@ const isPortalHome = activeNav === "home";
 </header>
 
 <script is:inline>
+  (function () {
+    var categoryButtons = document.querySelectorAll("[data-classroom-category]");
+    var categoryPanels = document.querySelectorAll("[data-classroom-panel]");
+    var mobileCategoryPanels = document.querySelectorAll("[data-classroom-mobile-panel]");
+    var classroomDropdown = document.querySelector(".classroom-nav-item");
+    var classroomToggle = document.getElementById("classroomsDropdown");
+    var classroomMenu = document.querySelector(".classroom-mega-menu");
+    var desktopPointer = window.matchMedia("(min-width: 768px)");
+
+    function activateClassroomCategory(category) {
+      categoryButtons.forEach(function (button) {
+        var active = button.getAttribute("data-classroom-category") === category;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+      categoryPanels.forEach(function (panel) {
+        panel.hidden = panel.getAttribute("data-classroom-panel") !== category;
+      });
+      mobileCategoryPanels.forEach(function (panel) {
+        panel.hidden = panel.getAttribute("data-classroom-mobile-panel") !== category;
+      });
+    }
+
+    function showClassroomMenu() {
+      if (!classroomDropdown || !classroomToggle || !classroomMenu) return;
+      activateClassroomCategory("sindh");
+      classroomDropdown.classList.add("show");
+      classroomToggle.classList.add("show");
+      classroomToggle.setAttribute("aria-expanded", "true");
+      classroomMenu.classList.add("show");
+    }
+
+    function hideClassroomMenu() {
+      if (!classroomDropdown || !classroomToggle || !classroomMenu) return;
+      classroomDropdown.classList.remove("show");
+      classroomToggle.classList.remove("show");
+      classroomToggle.setAttribute("aria-expanded", "false");
+      classroomMenu.classList.remove("show");
+    }
+
+    categoryButtons.forEach(function (button) {
+      button.addEventListener("click", function (event) {
+        event.stopPropagation();
+        activateClassroomCategory(button.getAttribute("data-classroom-category"));
+      });
+      button.addEventListener("focus", function () {
+        activateClassroomCategory(button.getAttribute("data-classroom-category"));
+      });
+      button.addEventListener("mouseenter", function () {
+        if (desktopPointer.matches) {
+          activateClassroomCategory(button.getAttribute("data-classroom-category"));
+        }
+      });
+    });
+
+    if (classroomDropdown && classroomToggle && classroomMenu) {
+      classroomToggle.addEventListener("click", function (event) {
+        if (!desktopPointer.matches) return;
+        event.preventDefault();
+        event.stopPropagation();
+        showClassroomMenu();
+      });
+      classroomDropdown.addEventListener("mouseenter", function () {
+        if (desktopPointer.matches) showClassroomMenu();
+      });
+      classroomDropdown.addEventListener("mouseleave", function () {
+        if (desktopPointer.matches && !classroomDropdown.contains(document.activeElement)) {
+          hideClassroomMenu();
+        }
+      });
+      classroomDropdown.addEventListener("focusout", function () {
+        window.setTimeout(function () {
+          if (!classroomDropdown.matches(":hover") && !classroomDropdown.contains(document.activeElement)) {
+            hideClassroomMenu();
+          }
+        }, 0);
+      });
+    }
+
+    activateClassroomCategory("sindh");
+
+    if (desktopPointer.addEventListener) {
+      desktopPointer.addEventListener("change", function (event) {
+        if (!event.matches) hideClassroomMenu();
+      });
+    }
+  })();
+
   var portalNavLinks = document.querySelectorAll(
-    '#navbarNav a[data-navpage][href^="#"]',
+    "#navbarNav [data-navpage]",
   );
   var isPortalNavigation = document.querySelector(
     '#navbarNav a[href="#books"]',
@@ -130,6 +358,7 @@ const isPortalHome = activeNav === "home";
 
   if (isPortalNavigation) {
     function syncPortalNavToHash() {
+      if (!window.location.hash) return;
       var currentLink = Array.prototype.find.call(
         portalNavLinks,
         function (link) {
@@ -142,6 +371,38 @@ const isPortalHome = activeNav === "home";
     }
 
     window.addEventListener("hashchange", syncPortalNavToHash);
+
+    var scrollSyncFrame = null;
+    function syncPortalNavToScroll() {
+      if (scrollSyncFrame) return;
+      scrollSyncFrame = window.requestAnimationFrame(function () {
+        scrollSyncFrame = null;
+        var marker = window.innerHeight * 0.25;
+        var candidates = [
+          { id: "home", nav: "home" },
+          { id: "academia", nav: "classroom" },
+          { id: "skills", nav: "classroom" },
+          { id: "books", nav: "books" },
+          { id: "blog", nav: "blog" },
+          { id: "glossary", nav: "glossary" },
+          { id: "instructor", nav: "instructor" },
+        ];
+        var current = "home";
+
+        candidates.forEach(function (candidate) {
+          var section = document.getElementById(candidate.id);
+          if (section && section.getBoundingClientRect().top <= marker) {
+            current = candidate.nav;
+          }
+        });
+
+        setActivePortalNav(current);
+      });
+    }
+
+    window.addEventListener("scroll", syncPortalNavToScroll, { passive: true });
+    window.addEventListener("resize", syncPortalNavToScroll);
+    syncPortalNavToScroll();
     syncPortalNavToHash();
   }
 
@@ -149,7 +410,7 @@ const isPortalHome = activeNav === "home";
     var target = event.target;
     if (!(target instanceof Element)) return;
 
-    var navLink = target.closest("#navbarNav a[data-navpage]");
+    var navLink = target.closest("#navbarNav [data-navpage]");
     if (isPortalNavigation && navLink) {
       setActivePortalNav(navLink.getAttribute("data-navpage"));
     }

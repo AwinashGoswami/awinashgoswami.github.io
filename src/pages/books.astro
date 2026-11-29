@@ -72,17 +72,15 @@ const recommendedCount = books.filter((book) => book.categories.includes('Recomm
       </div>
       <div class="books-grid" id="books-grid">
         {books.map((book) => (
-          <article
+          <a
             class="book-card"
+            href={book.actionUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             data-categories={book.categories.join(',')}
             data-title={book.title}
             data-author={book.author}
             data-description={book.description}
-            data-url={book.actionUrl}
-            data-href={book.actionUrl}
-            data-action-url={book.actionUrl}
-            tabindex="0"
-            role="link"
             aria-label={`Open ${book.title} PDF`}
           >
             <div class={`book-cover book-cover--${book.coverTheme}`} role="img" aria-label={`Illustrated cover for ${book.title}`}>
@@ -97,7 +95,7 @@ const recommendedCount = books.filter((book) => book.categories.includes('Recomm
             <div class="book-card-body">
               <p class="book-description">{book.description}</p>
             </div>
-          </article>
+          </a>
         ))}
       </div>
       <div class="books-load-more-wrap" id="books-load-more-wrap">
@@ -219,20 +217,6 @@ const recommendedCount = books.filter((book) => book.categories.includes('Recomm
           render();
         });
       }
-
-      cards.forEach(function (card) {
-        const url = card.dataset.url || card.dataset.href || card.dataset.actionUrl;
-        function open() {
-          if (url) window.open(url, '_blank', 'noopener,noreferrer');
-        }
-        card.addEventListener('click', open);
-        card.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            open();
-          }
-        });
-      });
 
       const params = new URLSearchParams(window.location.search);
       const cat = params.get('category');

@@ -19,7 +19,7 @@
   border: 1px solid var(--border);
 }
 .navbar-toggler:focus {
-  box-shadow: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
 }
 .dropdown-menu {
   border: 1px solid var(--border);
@@ -379,8 +379,8 @@
 
 .topic-item:focus,
 .topic-item:focus-visible {
-  outline: none;
-  box-shadow: none;
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 .topic-item.active {

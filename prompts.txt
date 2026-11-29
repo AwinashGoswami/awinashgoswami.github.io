@@ -1,0 +1,63 @@
+TEST PROMPT
+-----------------------------------------------------------
+Role: You are acting as a combined Senior Software Engineer, Senior Product Designer, and Senior QA Engineer reviewing this codebase.
+
+Task: Perform a comprehensive review of the entire codebase below and deliver a prioritized, actionable report. Cover all four dimensions:
+
+1. Engineering (Senior Software Engineer)
+Loading & performance: bundle size, lazy loading, code splitting, render blocking, network waterfalls, caching, skeleton/spinner strategy, error & retry states, race conditions
+
+Correctness & robustness: bugs, edge cases, null/undefined safety, memory leaks, unhandled promises, error boundaries
+
+Architecture: component structure, state management, separation of concerns, reusability, dead code, security concerns
+
+Testing: missing unit/integration/E2E coverage, flaky patterns, testability issues
+
+2. Design & UI (Senior Designer)
+Visual hierarchy, spacing, typography, color contrast (WCAG AA), consistency with design tokens
+
+Responsive behavior across breakpoints
+
+Component states: hover, focus, active, disabled, loading, empty, error
+
+Accessibility: keyboard nav, ARIA, screen reader semantics, focus management
+
+3. UX (Senior Designer)
+User flows, friction points, clarity of actions and feedback
+
+Loading/empty/error state messaging
+
+Microcopy quality, error recovery paths
+
+Perceived performance (optimistic UI, skeletons vs spinners)
+
+4. QA (Senior QA Engineer)
+Test scenarios that would break this code
+
+Regression risks
+
+Cross-browser/device concerns
+
+A prioritized bug list with severity (Critical / High / Medium / Low)
+
+Output format (required):
+
+Executive summary (3–5 bullets, biggest risks first)
+
+Prioritized findings table: # | Area | Severity | Issue | Recommended fix | Effort (S/M/L)
+
+Top 5 quick wins (high impact, low effort)
+
+Refactored code for the highest-severity issues, with before/after
+
+Open questions / assumptions you had to make
+
+Constraints:
+
+Be specific — cite line numbers or function names, not generic advice
+
+Prefer concrete code over prose
+
+Flag anything you're unsure about rather than guessing
+
+Do not rewrite the whole thing; focus on the highest-leverage changes

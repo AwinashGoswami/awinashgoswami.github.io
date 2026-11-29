@@ -367,6 +367,7 @@
 .skill-card > .d-flex > i,
 .skill-card > .d-flex > svg {
   color: var(--primary) !important;
+  font-size: 2rem;
 }
 
 [data-theme="dark"] .skill-card > .d-flex > i,
@@ -417,6 +418,7 @@
   left: 0;
   top: 0.25rem;
   color: var(--primary);
+  font-size: 1.25rem;
 }
 
 .resume-award-name {

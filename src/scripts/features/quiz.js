@@ -188,8 +188,10 @@
   }
   function safeSetStorage(key, value) {
     try {
-      safeSetStorage(key, value);
-    } catch (e) {}
+      localStorage.setItem(key, value);
+    } catch (error) {
+      console.warn("Quiz progress could not be saved:", error);
+    }
   }
   function safeRemoveStorage(key) {
     try {
@@ -654,6 +656,21 @@
 
   let quizStopConfirmOpen = false;
 
+  function trapConfirmDialogFocus(backdrop, event) {
+    if (event.key !== "Tab") return;
+    const buttons = Array.from(backdrop.querySelectorAll("button:not([disabled])"));
+    if (!buttons.length) return;
+    const first = buttons[0];
+    const last = buttons[buttons.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
   function ensureQuizStopConfirmModal() {
     let backdrop = document.getElementById("quiz-stop-confirm");
     if (backdrop) return backdrop;
@@ -696,7 +713,9 @@
       if (event.key === "Escape") {
         event.preventDefault();
         closeQuizStopConfirm(false);
+        return;
       }
+      trapConfirmDialogFocus(backdrop, event);
     });
 
     return backdrop;
@@ -705,6 +724,7 @@
   function openQuizStopConfirm() {
     if (quizStopConfirmOpen) return;
     const backdrop = ensureQuizStopConfirmModal();
+    backdrop._previousFocus = document.activeElement;
     quizStopConfirmOpen = true;
 
     // Pause the live timer while the confirmation is open, matching the
@@ -734,6 +754,10 @@
         startQuizTimer();
       }
       delete backdrop.dataset.timerWasRunning;
+      if (backdrop._previousFocus && typeof backdrop._previousFocus.focus === "function") {
+        backdrop._previousFocus.focus();
+      }
+      delete backdrop._previousFocus;
     }
     if (confirmed) finishQuiz("stopped");
   }
@@ -786,7 +810,9 @@
       if (event.key === "Escape") {
         event.preventDefault();
         closeQuizRestartConfirm(false);
+        return;
       }
+      trapConfirmDialogFocus(backdrop, event);
     });
 
     return backdrop;
@@ -795,6 +821,7 @@
   function openQuizRestartConfirm() {
     if (quizRestartConfirmOpen) return;
     const backdrop = ensureQuizRestartConfirmModal();
+    backdrop._previousFocus = document.activeElement;
     quizRestartConfirmOpen = true;
 
     if (quizTimerId) {
@@ -822,6 +849,10 @@
         startQuizTimer();
       }
       delete backdrop.dataset.timerWasRunning;
+      if (backdrop._previousFocus && typeof backdrop._previousFocus.focus === "function") {
+        backdrop._previousFocus.focus();
+      }
+      delete backdrop._previousFocus;
     }
     if (confirmed) restartQuizForStudent();
   }
@@ -895,12 +926,16 @@
   }
 
   function getQuizClassLabel() {
-    const board =
-      quizLevel.indexOf("federal-board") !== -1
-        ? "Federal Board"
-        : quizLevel.indexOf("sindh-board") !== -1
-          ? "Sindh Board"
-          : "";
+    let board = "";
+    if (quizLevel.indexOf("federal-board") !== -1) {
+      board = "Federal Board";
+    } else if (quizLevel.indexOf("sindh-board") !== -1) {
+      board = "Sindh Board";
+    } else if (quizLevel === "o-level" || quizLevel === "a-level") {
+      board = "Cambridge";
+    } else if (quizLevel === "university") {
+      board = "University";
+    }
     return board
       ? CATEGORY_META[quizLevel].label + " - " + board
       : CATEGORY_META[quizLevel].label;
@@ -946,23 +981,52 @@
       end: escapeQuizSvgText($("#quiz-report-end-time").text()),
       message: escapeQuizSvgText(getQuizPerformanceMessage(percentage)),
     };
+    const statusFill = quizCompletionStatus === "stopped" ? "#fff0e9" : "#e3f6e9";
+    const statusColor = quizCompletionStatus === "stopped" ? "#b45309" : "#237d67";
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1120" viewBox="0 0 900 1120">
-    <defs><linearGradient id="paper" x2="1" y2="1"><stop stop-color="#fff7cc"/><stop offset="1" stop-color="#dff7ff"/></linearGradient><linearGradient id="score" x2="1" y2="1"><stop stop-color="#ffe47a"/><stop offset="1" stop-color="#ffc85a"/></linearGradient></defs>
-    <rect width="900" height="1120" rx="42" fill="url(#paper)"/><circle cx="90" cy="100" r="30" fill="#ff9d76"/><circle cx="810" cy="120" r="22" fill="#78d8c8"/><path d="M90 930l18 36 40 6-29 28 7 40-36-19-36 19 7-40-29-28 40-6z" fill="#f7bf45"/><path d="M790 900l13 26 29 4-21 20 5 29-26-14-26 14 5-29-21-20 29-4z" fill="#fd9476"/>
-    <rect x="105" y="72" width="690" height="976" rx="36" fill="#ffffff" stroke="#e4e8eb" stroke-width="3"/>
-    <rect x="260" y="105" width="380" height="54" rx="27" fill="#dcf7ed"/><text x="450" y="141" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#237d67">QUIZ CHAMPION</text>
-    <path d="M420 180h60v20c0 20-12 34-30 34s-30-14-30-34v-20m0 8h-15v10c0 12 7 20 20 22m55-32h15v10c0 12-7 20-20 22m-18 14v14h-12v9h36v-9h-12v-14z" fill="none" stroke="#d99b24" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><text x="450" y="280" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="3" fill="#798490">YOUR REPORT CARD</text>
-    <text x="450" y="334" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#243447">Brilliant effort, ${report.student}!</text><text x="450" y="376" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#526274">${report.message}</text>
-    <text x="450" y="430" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#334155">Father: ${report.father}</text><text x="450" y="470" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#334155">${report.className}</text>
-    <rect x="320" y="488" width="260" height="38" rx="19" fill="${quizCompletionStatus === "stopped" ? "#fff0e9" : "#e3f6e9"}"/><text x="450" y="513" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="${quizCompletionStatus === "stopped" ? "#b45309" : "#237d67"}">Test ${report.status}</text>
-    <rect x="185" y="540" width="530" height="190" rx="28" fill="url(#score)"/><text x="450" y="584" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="2" fill="#735311">YOUR SCORE</text><text x="450" y="655" text-anchor="middle" font-family="Arial,sans-serif" font-size="58" font-weight="800" fill="#342b18">${report.score}</text><text x="450" y="695" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#735311">${report.percentage}</text>
-    <text x="450" y="782" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#344256">QUIZ STATS</text>
-    <text x="165" y="830" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#526274">Attempted</text><text x="165" y="870" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#237d67">${report.attempted}</text>
-    <text x="310" y="830" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#526274">Skipped</text><text x="310" y="870" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#d97706">${report.skipped}</text>
-    <text x="450" y="830" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#526274">Correct</text><text x="450" y="870" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#237d67">${report.correct}</text>
-    <text x="590" y="830" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#526274">Incorrect</text><text x="590" y="870" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#b45309">${report.incorrect}</text>
-    <text x="735" y="830" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#526274">Total</text><text x="735" y="870" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#3d6f9b">${quizQuestions.length}</text>
-    <path d="M170 910h560" stroke="#e7ebef" stroke-width="2"/><text x="190" y="956" font-family="Arial,sans-serif" font-size="17" fill="#526274">Started: ${report.start}</text><text x="190" y="994" font-family="Arial,sans-serif" font-size="17" fill="#526274">Finished: ${report.end}</text>
+    <defs>
+      <linearGradient id="header" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0f172a"/><stop offset=".6" stop-color="#172554"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+      <linearGradient id="score" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+    </defs>
+    <rect width="900" height="1120" rx="26" fill="#f0f5ff"/>
+    <rect x="30" y="30" width="840" height="1060" rx="26" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+    <rect x="30" y="30" width="840" height="270" rx="26" fill="url(#header)"/>
+    <circle cx="746" cy="140" r="62" fill="#2563eb" stroke="#93c5fd" stroke-width="3"/>
+    <path d="M716 112h60v16c0 22-12 36-30 36s-30-14-30-36v-16m-12 4h12m60 0h12m-42 32v28m-20 0h40" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="78" y="78" width="210" height="48" rx="24" fill="#ffffff" fill-opacity=".10" stroke="#bfdbfe" stroke-opacity=".28"/>
+    <text x="183" y="109" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#dbeafe">QUIZ REPORT</text>
+    <text x="78" y="158" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="3" fill="#93c5fd">YOUR RESULTS ARE READY</text>
+    <text x="78" y="208" font-family="Arial,sans-serif" font-size="34" font-weight="800" fill="#ffffff">Results for ${report.student}</text>
+    <text x="78" y="250" font-family="Arial,sans-serif" font-size="18" fill="#bfdbfe">${report.message}</text>
+    <rect x="78" y="328" width="380" height="62" rx="14" fill="#f0f5ff" stroke="#e2e8f0"/>
+    <text x="98" y="365" font-family="Arial,sans-serif" font-size="17" fill="#334155">Father: <tspan font-weight="700">${report.father}</tspan></text>
+    <rect x="470" y="328" width="352" height="62" rx="14" fill="#f0f5ff" stroke="#e2e8f0"/>
+    <text x="490" y="365" font-family="Arial,sans-serif" font-size="17" fill="#334155">${report.className}</text>
+    <rect x="78" y="410" width="744" height="190" rx="24" fill="url(#score)"/>
+    <text x="450" y="458" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="3" fill="#dbeafe">YOUR SCORE</text>
+    <text x="450" y="526" text-anchor="middle" font-family="Arial,sans-serif" font-size="58" font-weight="800" fill="#ffffff">${report.score}</text>
+    <text x="450" y="574" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#dbeafe">${report.percentage}</text>
+    <rect x="78" y="620" width="744" height="82" rx="18" fill="${statusFill}"/>
+    <text x="450" y="670" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="${statusColor}">Test ${report.status}</text>
+    <text x="78" y="746" font-family="Arial,sans-serif" font-size="20" font-weight="800" fill="#334155">QUIZ STATS</text>
+    <rect x="78" y="770" width="138" height="150" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="147" y="806" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#64748b">Attempted</text>
+    <text x="147" y="866" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="800" fill="#2563eb">${report.attempted}</text>
+    <rect x="229" y="770" width="138" height="150" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="298" y="806" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#64748b">Skipped</text>
+    <text x="298" y="866" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="800" fill="#d97706">${report.skipped}</text>
+    <rect x="380" y="770" width="138" height="150" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="449" y="806" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#64748b">Correct</text>
+    <text x="449" y="866" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="800" fill="#16a34a">${report.correct}</text>
+    <rect x="531" y="770" width="138" height="150" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="600" y="806" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#64748b">Incorrect</text>
+    <text x="600" y="866" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="800" fill="#dc2626">${report.incorrect}</text>
+    <rect x="682" y="770" width="140" height="150" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="752" y="806" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#64748b">Total</text>
+    <text x="752" y="866" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="800" fill="#334155">${quizQuestions.length}</text>
+    <path d="M78 946h744" stroke="#e2e8f0" stroke-width="2"/>
+    <text x="78" y="988" font-family="Arial,sans-serif" font-size="16" fill="#64748b">Started: <tspan font-weight="700" fill="#334155">${report.start}</tspan></text>
+    <text x="78" y="1024" font-family="Arial,sans-serif" font-size="16" fill="#64748b">Finished: <tspan font-weight="700" fill="#334155">${report.end}</tspan></text>
   </svg>`;
     const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
     const url = URL.createObjectURL(blob);
