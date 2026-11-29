@@ -9,14 +9,46 @@ import { terms } from '../data/glossary.js';
   activeNav="glossary"
   description="Search computer science terms and definitions."
 >
-  <div class="section-wrap">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-12 col-lg-10 col-xl-9">
-          <div class="section-header">
-            <h2>CS Glossary</h2>
-            <p>Quickly search key computer science terms and definitions.</p>
+  <div class="resource-page glossary-page">
+    <section class="resource-hero resource-hero-glossary" aria-labelledby="glossary-page-title">
+      <div class="container resource-hero-grid">
+        <div class="resource-hero-copy">
+          <span class="resource-eyebrow"><i class="bi bi-lightning-charge" aria-hidden="true"></i> Clear answers, one term at a time</span>
+          <h1 id="glossary-page-title">Make the language of <span>computer science click.</span></h1>
+          <p>Look up clear, student-friendly explanations of the words and ideas that show up in your lessons, notes, and code.</p>
+          <div class="resource-hero-actions">
+            <a class="resource-button resource-button-light" href="#glossary-lookup">Find a definition <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+            <span class="resource-trust-note"><i class="bi bi-search" aria-hidden="true"></i> Search terms and definitions</span>
           </div>
+          <div class="resource-hero-stats" aria-label="Glossary highlights">
+            <span><strong>{terms.length}</strong><small>terms explained</small></span>
+            <span><strong>01</strong><small>simple search</small></span>
+            <span><strong>∞</strong><small>things to learn</small></span>
+          </div>
+        </div>
+        <figure class="resource-hero-artwork">
+          <img src="/assets/images/portal/glossary.svg" alt="" width="600" height="460" fetchpriority="high" />
+          <figcaption><i class="bi bi-patch-question-fill" aria-hidden="true"></i> Small words. Big ideas.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section-wrap resource-library" id="glossary-lookup" aria-labelledby="glossary-lookup-title">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-10 col-xl-9">
+            <header class="resource-section-heading">
+              <div>
+                <span class="resource-section-kicker">Your quick-reference desk</span>
+                <h2 id="glossary-lookup-title">CS Glossary</h2>
+                <p>Search for a term or a phrase from its definition.</p>
+              </div>
+              <span class="resource-section-decoration" aria-hidden="true"><i class="bi bi-bookmarks"></i></span>
+            </header>
+            <div class="glossary-topic-hints" aria-label="Example glossary terms">
+              <span>Try exploring:</span>
+              {terms.slice(0, 3).map((item) => <span class="glossary-topic-chip">{item.term}</span>)}
+            </div>
           <div class="search-panel glossary-search-panel mb-4" role="search">
             <label class="visually-hidden" for="glossary-search">Search glossary</label>
             <i class="bi bi-search glossary-search-icon" aria-hidden="true"></i>
@@ -50,9 +82,10 @@ import { terms } from '../data/glossary.js';
             <div id="glossary-external-results"></div>
             <p class="glossary-attribution">Wikipedia text is by its contributors and available under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-ShareAlike 4.0 License</a>.</p>
           </section>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   </div>
 
   <script is:inline>

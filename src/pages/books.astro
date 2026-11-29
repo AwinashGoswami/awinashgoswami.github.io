@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import bookData from '../data/books.json';
 
 const { categories, books } = bookData;
+const recommendedCount = books.filter((book) => book.categories.includes('Recommended')).length;
 ---
 
 <BaseLayout
@@ -12,13 +13,40 @@ const { categories, books } = bookData;
   activeNav="books"
   description="Browse free and openly available computer science books."
 >
-  <div class="section-wrap books-page">
-    <div class="container">
-      <div class="section-header">
-        <span class="books-eyebrow"><i class="bi bi-book-half" aria-hidden="true"></i> Open learning library</span>
-        <h2>Computer Science Books</h2>
-        <p>Browse computer science books with free PDF access from their authors or publishers.</p>
+  <div class="resource-page books-page">
+    <section class="resource-hero resource-hero-books" aria-labelledby="books-page-title">
+      <div class="container resource-hero-grid">
+        <div class="resource-hero-copy">
+          <span class="resource-eyebrow"><i class="bi bi-stars" aria-hidden="true"></i> The CS reading room</span>
+          <h1 id="books-page-title">A good book can <span>change how you think.</span></h1>
+          <p>Explore a curated shelf of free computer science books, selected to help you learn programming, algorithms, data science, and more.</p>
+          <div class="resource-hero-actions">
+            <a class="resource-button resource-button-light" href="#book-library">Explore the library <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+            <span class="resource-trust-note"><i class="bi bi-shield-check" aria-hidden="true"></i> Links to official sources</span>
+          </div>
+          <div class="resource-hero-stats" aria-label="Library highlights">
+            <span><strong>{books.length}</strong><small>free books</small></span>
+            <span><strong>{categories.length - 1}</strong><small>topics to explore</small></span>
+            <span><strong>{recommendedCount}</strong><small>staff picks</small></span>
+          </div>
+        </div>
+        <figure class="resource-hero-artwork">
+          <img src="/assets/images/portal/books.svg" alt="" width="600" height="460" fetchpriority="high" />
+          <figcaption><i class="bi bi-bookmark-star-fill" aria-hidden="true"></i> Your next favorite is waiting</figcaption>
+        </figure>
       </div>
+    </section>
+
+    <section class="section-wrap resource-library" id="book-library" aria-labelledby="book-library-title">
+      <div class="container">
+        <header class="resource-section-heading">
+          <div>
+            <span class="resource-section-kicker">Browse at your pace</span>
+            <h2 id="book-library-title">Computer Science Books</h2>
+            <p>Search by subject, or pick a topic to narrow the shelf.</p>
+          </div>
+          <span class="resource-section-decoration" aria-hidden="true"><i class="bi bi-bookshelf"></i></span>
+        </header>
       <div class="search-panel glossary-search-panel book-search-panel mb-3" role="search">
         <label class="visually-hidden" for="books-search">Search books</label>
         <i class="bi bi-search glossary-search-icon" aria-hidden="true"></i>
@@ -80,7 +108,8 @@ const { categories, books } = bookData;
         <p>No books match your search.</p>
       </div>
       <p class="books-license-note"><i class="bi bi-info-circle" aria-hidden="true"></i> Books remain the property of their authors. Availability and license terms vary; check each official source before reusing or redistributing a book.</p>
-    </div>
+      </div>
+    </section>
   </div>
 
   <script is:inline>

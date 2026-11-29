@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import posts from '../data/posts.json';
 
 const sortedPosts = posts.slice().reverse();
+const featuredPost = sortedPosts[0];
 ---
 
 <BaseLayout
@@ -11,13 +12,40 @@ const sortedPosts = posts.slice().reverse();
   activeNav="blog"
   description="Computer science study tips, guides, and teaching insights."
 >
-  <div class="section-wrap blog-page">
-    <div class="container">
-      <div class="section-header">
-        <span class="blog-eyebrow"><i class="bi bi-journal-richtext" aria-hidden="true"></i> Ideas, guides &amp; insights</span>
-        <h2>Blog</h2>
-        <p>Study tips, concept breakdowns, and teaching insights.</p>
+  <div class="resource-page blog-page">
+    <section class="resource-hero resource-hero-blog" aria-labelledby="blog-page-title">
+      <div class="container resource-hero-grid">
+        <div class="resource-hero-copy">
+          <span class="resource-eyebrow"><i class="bi bi-stars" aria-hidden="true"></i> Ideas, guides &amp; insights</span>
+          <h1 id="blog-page-title">Curiosity is a <span>great place to start.</span></h1>
+          <p>Thoughtful study tips, approachable explanations, and fresh perspectives to help computer science make more sense.</p>
+          <div class="resource-hero-actions">
+            <a class="resource-button resource-button-light" href="#blog-articles">Explore the blog <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+            {featuredPost && <a class="resource-text-link" href={`/blog-post?id=${encodeURIComponent(featuredPost.id)}`}>Read the latest <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>}
+          </div>
+          <div class="resource-hero-stats" aria-label="Blog highlights">
+            <span><strong>{sortedPosts.length}</strong><small>{sortedPosts.length === 1 ? "article to explore" : "articles to explore"}</small></span>
+            <span><strong><i class="bi bi-book-half" aria-hidden="true"></i></strong><small>student friendly</small></span>
+            <span><strong><i class="bi bi-lightbulb" aria-hidden="true"></i></strong><small>made to inspire</small></span>
+          </div>
+        </div>
+        <figure class="resource-hero-artwork">
+          <img src="/assets/images/portal/blog.svg" alt="" width="600" height="460" fetchpriority="high" />
+          <figcaption><i class="bi bi-chat-square-quote-fill" aria-hidden="true"></i> A fresh perspective awaits</figcaption>
+        </figure>
       </div>
+    </section>
+
+    <section class="section-wrap resource-library" id="blog-articles" aria-labelledby="blog-articles-title">
+    <div class="container">
+      <header class="resource-section-heading">
+        <div>
+          <span class="resource-section-kicker">Take a moment to discover</span>
+          <h2 id="blog-articles-title">The CS Moodle Blog</h2>
+          <p>Study tips, concept breakdowns, and teaching insights.</p>
+        </div>
+        <span class="resource-section-decoration" aria-hidden="true"><i class="bi bi-journal-richtext"></i></span>
+      </header>
 
       {sortedPosts.length > 0 ? (
         <>
@@ -76,5 +104,6 @@ const sortedPosts = posts.slice().reverse();
         </div>
       )}
     </div>
+    </section>
   </div>
 </BaseLayout>
