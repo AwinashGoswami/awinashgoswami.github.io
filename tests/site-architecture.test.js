@@ -185,16 +185,59 @@ test("classroom and quiz breadcrumbs link Home to the site root", () => {
   const context = loadDataModules([
     "src/scripts/data/site-data.js",
     "src/scripts/views/classroom.js",
+    "src/scripts/views/quiz.js",
   ]);
   context.CSHtml = { escape: (value) => String(value) };
 
   const quizBreadcrumb = context.ClassroomView.breadcrumb("university", "Quiz");
   const classroomPage = context.ClassroomView.render("9th-sindh-board");
+  const quizPage = context.QuizView.render(
+    "9th Grade",
+    quizBreadcrumb,
+    12,
+    "Foundational Computer Science",
+  );
 
   assert.match(quizBreadcrumb, /<a href="\/">Home<\/a>/);
   assert.match(classroomPage, /<a href="\/">Home<\/a>/);
   assert.doesNotMatch(quizBreadcrumb, /<a href="\/portal">Home<\/a>/);
   assert.doesNotMatch(classroomPage, /<a href="\/portal">Home<\/a>/);
+  assert.match(classroomPage, /class="section-wrap classroom-page"/);
+  assert.match(classroomPage, /href="\/notes\?level=9th-sindh-board"/);
+  assert.match(classroomPage, /href="\/quiz\?level=9th-sindh-board"/);
+  assert.match(quizPage, /class="quiz-intro-panel"/);
+  assert.match(quizPage, /<strong>12<\/strong>/);
+  assert.match(quizPage, /Foundational Computer Science/);
+  for (const id of [
+    "quiz-report-student",
+    "quiz-report-status",
+    "quiz-result-score",
+    "quiz-report-attempted",
+    "quiz-report-start-time",
+    "quiz-report-download",
+    "quiz-restart-end",
+  ]) {
+    assert.match(quizPage, new RegExp(`id="${id}"`));
+  }
+
+  for (const [level, meta] of Object.entries(context.CATEGORY_META)) {
+    const levelClassroom = context.ClassroomView.render(level);
+    const levelQuiz = context.QuizView.render(
+      meta.label,
+      context.ClassroomView.breadcrumb(level, "Quiz"),
+      1,
+      meta.subtitle,
+    );
+
+    assert.match(levelClassroom, /class="classroom-hero /, level);
+    assert.match(
+      levelClassroom,
+      new RegExp(`href="/notes\\?level=${level}"`),
+      level,
+    );
+    assert.match(levelQuiz, /class="quiz-intro-panel"/, level);
+    assert.match(levelQuiz, new RegExp(`<h1>${meta.label} Practice Quiz</h1>`), level);
+  }
 });
 
 test("PDF-backed classroom units expose their subtopics as note entries", () => {

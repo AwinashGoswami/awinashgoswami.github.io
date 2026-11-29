@@ -29,6 +29,8 @@
       QuizView.render(
         meta.label,
         ClassroomFeature.breadcrumb(level, "Quiz"),
+        (QUIZZES[level] || []).length,
+        meta.subtitle,
       ),
     );
     startQuiz(level);
