@@ -2,7 +2,7 @@
   "name": "awinashgoswami.github.io",
   "private": true,
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=22.23.4"
   },
   "scripts": {
     "dev": "astro dev",

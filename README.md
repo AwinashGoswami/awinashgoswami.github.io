@@ -33,7 +33,7 @@ Deploys to: [https://awinashgoswami.github.io/](https://awinashgoswami.github.io
 
 ### Prerequisites
 
-- **Node.js:** `>= 20.0.0` (matching `.nvmrc` and `package.json` engines)
+- **Node.js:** `>= 22.23.4` (Astro requirement; `.nvmrc` and GitHub Actions use Node 24)
 - **npm:** `>= 10.0.0`
 
 ### Installation
@@ -86,7 +86,7 @@ The repository uses a GitHub Actions workflow targeting GitHub Pages:
 
 1. In repository settings (**Settings → Pages → Source**), select **GitHub Actions**.
 2. When changes are pushed to `main`, GitHub Actions automatically:
-   - Sets up Node.js 20.
+   - Sets up Node.js 24.
    - Installs dependencies with `npm ci`.
    - Runs `npm run build` to generate static output in `dist/`.
    - Uploads `dist/` as the Pages artifact and deploys it to `https://awinashgoswami.github.io/`.
