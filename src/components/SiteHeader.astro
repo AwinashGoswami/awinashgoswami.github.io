@@ -106,8 +106,6 @@ const classroomPathways = [
                 class={`nav-link dropdown-toggle ${activeNav === "classroom" ? "active" : ""}`}
                 type="button"
                 id="classroomsDropdown"
-                data-bs-toggle="dropdown"
-                data-bs-auto-close="outside"
                 data-navpage="classroom"
                 aria-expanded="false"
               >
@@ -295,7 +293,9 @@ const classroomPathways = [
         activateClassroomCategory(button.getAttribute("data-classroom-category"));
       });
       button.addEventListener("focus", function () {
-        activateClassroomCategory(button.getAttribute("data-classroom-category"));
+        if (desktopPointer.matches) {
+          activateClassroomCategory(button.getAttribute("data-classroom-category"));
+        }
       });
       button.addEventListener("mouseenter", function () {
         if (desktopPointer.matches) {
@@ -306,10 +306,18 @@ const classroomPathways = [
 
     if (classroomDropdown && classroomToggle && classroomMenu) {
       classroomToggle.addEventListener("click", function (event) {
-        if (!desktopPointer.matches) return;
         event.preventDefault();
         event.stopPropagation();
-        showClassroomMenu();
+        if (desktopPointer.matches) {
+          showClassroomMenu();
+        } else if (classroomMenu.classList.contains("show")) {
+          hideClassroomMenu();
+        } else {
+          showClassroomMenu();
+        }
+      });
+      classroomMenu.addEventListener("click", function (event) {
+        event.stopPropagation();
       });
       classroomDropdown.addEventListener("mouseenter", function () {
         if (desktopPointer.matches) showClassroomMenu();
@@ -320,11 +328,22 @@ const classroomPathways = [
         }
       });
       classroomDropdown.addEventListener("focusout", function () {
+        if (!desktopPointer.matches) return;
         window.setTimeout(function () {
           if (!classroomDropdown.matches(":hover") && !classroomDropdown.contains(document.activeElement)) {
             hideClassroomMenu();
           }
         }, 0);
+      });
+
+      document.addEventListener("click", function (event) {
+        if (!classroomDropdown.contains(event.target)) hideClassroomMenu();
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && classroomMenu.classList.contains("show")) {
+          hideClassroomMenu();
+          classroomToggle.focus();
+        }
       });
     }
 

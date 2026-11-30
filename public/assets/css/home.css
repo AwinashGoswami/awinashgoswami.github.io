@@ -4631,6 +4631,11 @@ html[data-bs-theme="dark"],
 }
 
 @media (max-width: 767.98px) {
+  .navbar-collapse.collapsing {
+    transition-duration: 0.18s;
+    transition-timing-function: ease-out;
+  }
+
   .navbar .classroom-mega-menu {
     position: static !important;
     width: 100%;

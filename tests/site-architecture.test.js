@@ -470,6 +470,9 @@ test("shared navigation links directly to every classroom and book cards stay un
   assert.doesNotMatch(builtHome, /id="classroomsDropdown"/);
   const builtBooks = fs.readFileSync(path.join(dist, "books/index.html"), "utf8");
   assert.match(builtBooks, /id="classroomsDropdown"/);
+  assert.doesNotMatch(builtBooks, /id="classroomsDropdown"[^>]*data-bs-toggle="dropdown"/);
+  assert.match(builtBooks, /data-classroom-mobile-panel="cambridge"[^>]*>[\s\S]*?href="\/classroom\?level=o-level"/);
+  assert.match(builtBooks, /data-classroom-mobile-panel="university"[^>]*>[\s\S]*?href="\/quiz\?level=university"/);
   assert.match(header, /class="classroom-mega-layout"/);
   assert.match(header, /data-classroom-category/);
   assert.match(header, /data-classroom-panel/);
@@ -480,13 +483,18 @@ test("shared navigation links directly to every classroom and book cards stay un
   assert.match(header, /activateClassroomCategory\("sindh"\)/);
   assert.match(header, /classrooms-toggle-chevron/);
   assert.match(header, /min-width: 768px/);
-  assert.match(header, /data-bs-auto-close="outside"/);
+  assert.doesNotMatch(header, /data-bs-toggle="dropdown"/);
+  assert.match(header, /classroomMenu\.classList\.contains\("show"\)/);
+  assert.match(header, /classroomMenu\.addEventListener\("click"/);
+  assert.match(header, /button\.addEventListener\("focus"[\s\S]*?if \(desktopPointer\.matches\)/);
+  assert.match(header, /classroomDropdown\.addEventListener\("focusout"[\s\S]*?if \(!desktopPointer\.matches\) return;/);
   assert.match(header, /\{ id: "academia", nav: "classroom" \}/);
 
   const homeCss = fs.readFileSync(
     path.join(root, "public/assets/css/home.css"),
     "utf8",
   );
+  assert.match(homeCss, /\.navbar-collapse\.collapsing\s*\{[^}]*transition-duration:\s*0\.18s/s);
   assert.match(homeCss, /\.navbar \.classroom-nav-item \.nav-link\.active/);
   assert.match(homeCss, /\.book-card\s*\{[^}]*text-decoration:\s*none/s);
   assert.match(homeCss, /\.book-card:visited,[\s\S]*?text-decoration:\s*none/);
