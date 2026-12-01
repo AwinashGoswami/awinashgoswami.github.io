@@ -15,20 +15,20 @@
     "topicStatus": "to-upload"
   },
   "Unit 4": {
-    "title": "Unit 4",
+    "title": "Unit 4: Intro",
     "pdf": "assets/pdfs/federal-board/11th/unit_4.pdf",
     "topicStatus": "to-upload"
   },
   "Unit 5": {
-    "title": "Application Of Computer Science",
+    "title": "Unit 5: Application Of Computer Science",
     "pdf": "assets/pdfs/federal-board/11th/unit_5.pdf",
     "topicStatus": "processing",
     "topics": [
       {
-        "title": "INTRODUCTION TO IOT",
+        "title": "Introduction to IoT",
         "topicStatus": "processing",
         "pdf": "assets/pdfs/federal-board/11th/unit_5.pdf",
-        "content": "<h2>INTRODUCTION TO IOT CONT...</h2><ul><li>Technically, IoT is a network of physical devices (often run on microcontrollers with limited CPU,</li></ul><p>memory, and power) embedded with sensors and connectivity hardware that collect and</p><p>exchange data over network protocols — typically without requiring human intervention.</p><ul><li>Core Architecture (typically 4–5 layers)</li><li>Perception/Device Layer — Sensors (temperature, motion, GPS, etc.) that interact with world.</li><li>Network/Connectivity Layer —Bluetooth, Wi-Fi</li><li>Cloud/Platform Layer — AWS IoT, Azure IoT Hub for device management and storage.</li><li>Application Layer — Dashboards, APIs (smart home, industrial IoT, healthcare).</li></ul><h2>INTRODUCTION TO IOT CONT...</h2><ul><li>Technically, IoT is a network of physical devices (often run on microcontrollers with limited CPU,</li></ul><p>memory, and power) embedded with sensors and connectivity hardware that collect and</p><p>exchange data over network protocols — typically without requiring human intervention.</p><ul><li>Core Architecture (typically 4–5 layers)</li></ul><ul><li>Perception/Device Layer — Sensors (temperature, motion, GPS, etc.) that interact with world.</li></ul><ul><li>Network/Connectivity Layer —Bluetooth, Wi-Fi</li></ul><ul><li>Cloud/Platform Layer — AWS IoT, Azure IoT Hub for device management and storage.</li></ul><ul><li>Application Layer — Dashboards, APIs (smart home, industrial IoT, healthcare).</li></ul>",
+        "content": "<h2>Introduction</h2>Technically, IoT is a network of physical devices (often run on microcontrollers with limited CPU memory, and power) embedded with sensors and connectivity hardware that collect and exchange data over network protocols — typically without requiring human intervention.<ul><li>Core Architecture (typically 4–5 layers)</li><li>Perception/Device Layer — Sensors (temperature, motion, GPS, etc.) that interact with world.</li><li>Network/Connectivity Layer —Bluetooth, Wi-Fi</li><li>Cloud/Platform Layer — AWS IoT, Azure IoT Hub for device management and storage.</li><li>Application Layer — Dashboards, APIs (smart home, industrial IoT, healthcare).</li></ul><h2>INTRODUCTION TO IOT CONT...</h2><ul><li>Technically, IoT is a network of physical devices (often run on microcontrollers with limited CPU,</li></ul><p>memory, and power) embedded with sensors and connectivity hardware that collect and</p><p>exchange data over network protocols — typically without requiring human intervention.</p><ul><li>Core Architecture (typically 4–5 layers)</li></ul><ul><li>Perception/Device Layer — Sensors (temperature, motion, GPS, etc.) that interact with world.</li></ul><ul><li>Network/Connectivity Layer —Bluetooth, Wi-Fi</li></ul><ul><li>Cloud/Platform Layer — AWS IoT, Azure IoT Hub for device management and storage.</li></ul><ul><li>Application Layer — Dashboards, APIs (smart home, industrial IoT, healthcare).</li></ul>",
         "key": "INTRODUCTION TO IOT"
       },
       {
@@ -62,7 +62,7 @@
       {
         "title": "WIRELESS SENSOR NETWORKS: MOTION DETECTION SENSORS",
         "topicStatus": "processing",
-        "pdf": "assets/pdfs/federal-board/11th/unit_5.pdf",
+        "pdf": "assets/pdfs/federal-board/11th/unit_5.pdf"  ,
         "content": "<h2>WIRELESS SENSOR NETWORKS: MOTION DETECTION SENSORS.</h2><p>Motion detection sensors are used to</p><p>detect movement of human or objects</p><p>in its surrounding. These are commonly</p><p>used to prevent unauthorized</p><p>movement in restricted areas. The</p><p>motion detection sensors include</p><p>ultrasonic, proximity, vibration, Passive</p><p>Infrared sensors.</p><h2>WIRELESS SENSOR NETWORKS CONT.</h2><p>The application of WSN IoT systems</p><p>are:</p><ul><li>Surveillance System</li><li>Weather Monitoring System</li><li>Health Monitoring System</li><li>Smart Grid Electrical Network</li></ul><h2>TECHNOLOGIES THAT ENABLED INTERNET OF THINGS</h2><p>Wireless Sensor</p><p>Networks</p><p>Cloud Computing</p><p>Big Data Analytics</p><p>(WSNs)</p><p>Communication</p><p>Embedded</p><p>Protocols</p><p>Systems</p>",
         "key": "WIRELESS SENSOR NETWORKS: MOTION DETECTION SENSORS"
       },
@@ -121,6 +121,20 @@
         "pdf": "assets/pdfs/federal-board/11th/unit_5.pdf",
         "content": "<h2>EMBEDDED SYSTEMS</h2><ul><li>Embedded systems are small electronic devices which are combination of hardware and firmware (a software that is permanently installed in a device) designed to perform a specific task.</li><li>Embedded systems have a microcontroller or a microprocessor that controls the operation of embedded systems through firmware.</li><li>Embedded systems have various applications in IoT such as they can monitor a room's temperature and automatically adjust the thermostat.</li><li>Embedded Systems Examples: Traffic Management, Medical Equipment, Ticket Scanner, Vending Machine, Fax machine, Security system, Television, Printer, Audio system, Ultra sound machine, Oven</li></ul><h2>EMBEDDED SYSTEMS</h2><ul><li>Embedded systems are small electronic devices which are combination of hardware and firmware (a software that is permanently installed in a device) designed to perform a specific task.</li><li>Embedded systems have a microcontroller or a microprocessor that controls the operation of embedded systems through firmware.</li><li>Embedded systems have various applications in IoT such as they can monitor a room's temperature and automatically adjust the thermostat.</li><li>Embedded Systems Examples: Traffic Management, Medical Equipment, Ticket Scanner, Vending Machine, Fax machine, Security system, Television, Printer, Audio system, Ultra sound machine, Oven</li></ul>",
         "key": "EMBEDDED SYSTEMS"
+      }
+    ]
+  },
+  "Unit 6": {
+    "title": "Unit 6: Impacts of Computing",
+    "pdf": "assets/pdfs/federal-board/11th/unit_5.pdf",
+    "topicStatus": "processing",
+    "topics": [
+      {
+        "title": "Introduction",
+        "topicStatus": "processing",
+        "pdf": "assets/pdfs/federal-board/11th/unit_5.pdf",
+        "content": "<p>In daily life, we get information from books, websites, and  sources help us understand things and solve problems. There are different types of information sources, each with its own purpose. Information is data that has been organized, processed, or formatted to share facts and ideas with a user or system. Raw data is changed into information through activities like calculating, sorting, filtering, and analyzing. Information is easier to find and use when it is well-organized. It can be in many formats, including text, numbers, photos, audio, and video.</p>",
+        "key": "Introduction"
       }
     ]
   }

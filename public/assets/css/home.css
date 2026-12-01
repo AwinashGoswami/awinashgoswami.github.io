@@ -4618,6 +4618,7 @@ html[data-bs-theme="dark"],
 .quiz-page #quiz-body {
   max-width: 780px;
   margin: 0 auto;
+  margin-top: 2.5rem;
 }
 
 .quiz-page #quiz-body .quiz-card {
