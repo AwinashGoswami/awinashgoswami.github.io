@@ -157,6 +157,7 @@ function buildSidebar(sections) {
   if (!sidebarList) return;
   sidebarList.replaceChildren();
   currentTopicList = [];
+  let hasExpandedSection = false;
   let hasExpandedTopicGroup = false;
 
   sections.forEach((section) => {
@@ -169,13 +170,22 @@ function buildSidebar(sections) {
     const sectionToggle = document.createElement("button");
     sectionToggle.type = "button";
     sectionToggle.className = "sidebar-section-toggle";
-    sectionToggle.setAttribute("aria-expanded", "true");
+    const expanded = !hasExpandedSection;
+    sectionToggle.setAttribute("aria-expanded", String(expanded));
     const topicList = document.createElement("div");
     topicList.className = "sidebar-topic-list";
+    topicList.hidden = !expanded;
     sectionToggle.addEventListener("click", () => {
-      const isExpanded = sectionToggle.getAttribute("aria-expanded") === "true";
-      sectionToggle.setAttribute("aria-expanded", String(!isExpanded));
-      topicList.hidden = isExpanded;
+      const shouldExpand = sectionToggle.getAttribute("aria-expanded") !== "true";
+      if (shouldExpand) {
+        sidebarList.querySelectorAll(".group > .sidebar-section-toggle").forEach((otherToggle) => {
+          if (otherToggle === sectionToggle) return;
+          otherToggle.setAttribute("aria-expanded", "false");
+          otherToggle.nextElementSibling.hidden = true;
+        });
+      }
+      sectionToggle.setAttribute("aria-expanded", String(shouldExpand));
+      topicList.hidden = !shouldExpand;
     });
     group.append(sectionToggle, topicList);
     section.topics.forEach((topic) => {
@@ -195,22 +205,25 @@ function buildSidebar(sections) {
               title: topicTitle,
             };
           }).filter(Boolean);
+          const expandedTopicGroup = !hasExpandedTopicGroup;
           addTopicGroup(
             { title: noteData.title || topic, children: nestedTopics },
             topicList,
-            !hasExpandedTopicGroup,
+            expandedTopicGroup,
           );
           hasExpandedTopicGroup = true;
         } else {
           addTopicItem(topic, topicList);
         }
       } else if (typeof topic === "object" && topic.title) {
-        addTopicGroup(topic, topicList, !hasExpandedTopicGroup);
+        const expandedTopicGroup = !hasExpandedTopicGroup;
+        addTopicGroup(topic, topicList, expandedTopicGroup);
         hasExpandedTopicGroup = true;
       }
     });
 
     sidebarList.appendChild(group);
+    hasExpandedSection = true;
   });
 }
 
@@ -226,9 +239,16 @@ function addTopicGroup(topic, container, expanded = true) {
   children.className = "sidebar-subtopic-list";
   children.hidden = !expanded;
   toggle.addEventListener("click", () => {
-    const isExpanded = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!isExpanded));
-    children.hidden = isExpanded;
+    const shouldExpand = toggle.getAttribute("aria-expanded") !== "true";
+    if (shouldExpand) {
+      sidebarList.querySelectorAll(".sidebar-topic-toggle").forEach((siblingToggle) => {
+        if (siblingToggle === toggle) return;
+        siblingToggle.setAttribute("aria-expanded", "false");
+        siblingToggle.nextElementSibling.hidden = true;
+      });
+    }
+    toggle.setAttribute("aria-expanded", String(shouldExpand));
+    children.hidden = !shouldExpand;
   });
   (topic.children || []).forEach((child) => {
     if (typeof child === "string" || (child && (child.key || child.title))) {
