@@ -3094,7 +3094,7 @@ globalThis.QUIZZES = {
     },
     {
       q: "Which tag does NOT need an ending tag?",
-      opts: ["<div>", "<br>", "<p>", "<h1>"],
+      opts: ["<div>", "", "<p>", "<h1>"],
       ans: 1,
     },
     {
