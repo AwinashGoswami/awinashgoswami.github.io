@@ -1392,6 +1392,38 @@ body[data-page="notes"] #site-header .navbar {
   border-radius: 7px;
 }
 
+.notes-app .back-to-top {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 1080;
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--notes-accent) 70%, transparent);
+  border-radius: 50%;
+  background: var(--notes-accent);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
+  color: #fff;
+  font-size: 1.15rem;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.notes-app .back-to-top[hidden] {
+  display: none;
+}
+
+.notes-app .back-to-top:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 11px 28px rgba(15, 23, 42, 0.28);
+}
+
+.notes-app .back-to-top:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--notes-accent) 35%, transparent);
+  outline-offset: 3px;
+}
+
 .notes-app .sidebar-overlay {
   z-index: 1090;
 }

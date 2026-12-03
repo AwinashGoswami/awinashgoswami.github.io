@@ -34,6 +34,9 @@ globalThis.NotesView = {
           </section>
         </section>
         <div class="sidebar-overlay" id="sidebar-overlay"></div>
+        <button class="back-to-top" id="notes-back-to-top" type="button" aria-label="Back to top" title="Back to top" hidden>
+          <i class="bi bi-arrow-up" aria-hidden="true"></i>
+        </button>
       </div>
     `;
   },

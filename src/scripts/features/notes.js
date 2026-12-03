@@ -16,6 +16,7 @@ let nextButton;
 let mobileToggle;
 let closeSidebar;
 let overlay;
+let backToTopButton;
 let pdfRequestId = 0;
 
 const NotesFeature = {
@@ -48,9 +49,11 @@ function initNotesPage(level) {
   mobileToggle = document.getElementById("mobile-sidebar-toggle");
   closeSidebar = document.getElementById("sidebar-close");
   overlay = document.getElementById("sidebar-overlay");
+  backToTopButton = document.getElementById("notes-back-to-top");
 
   attachSidebarControls();
   attachTopicNavigation();
+  attachBackToTop();
   setLevel(level || currentLevel || "o-level");
 }
 
@@ -131,6 +134,24 @@ function attachTopicNavigation() {
   }
 }
 
+function attachBackToTop() {
+  if (!backToTopButton) return;
+  backToTopButton.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+    });
+  });
+  updateBackToTopVisibility();
+}
+
+function updateBackToTopVisibility() {
+  if (!backToTopButton) return;
+  backToTopButton.hidden = window.scrollY < Math.max(400, window.innerHeight * 0.6);
+}
+
 function setLevel(levelKey) {
   if (!CLASSROOM_NOTES[levelKey]) {
     return;
@@ -146,9 +167,10 @@ function setLevel(levelKey) {
   // Load the topic data before building the sidebar and selecting a topic.
   fetchNotes(levelConfig.json).then(() => {
     buildSidebar(levelConfig.sections);
-    if (!currentTopic || !currentTopicList.includes(currentTopic)) {
-      currentTopic = currentTopicList[0] || "";
-    }
+    const requestedTopic = new URLSearchParams(window.location.search).get("topic");
+    currentTopic = currentTopicList.some((topic) => topic.id === requestedTopic)
+      ? requestedTopic
+      : currentTopicList[0]?.id || "";
     renderTopic();
   });
 }
@@ -194,7 +216,11 @@ function buildSidebar(sections) {
         if (Array.isArray(noteData && noteData.topics) && noteData.topics.length) {
           const nestedTopics = noteData.topics.map((nestedTopic) => {
             if (typeof nestedTopic === "string") {
-              return nestedTopic;
+              return {
+                key: nestedTopic,
+                title: nestedTopic,
+                data: currentNotes[nestedTopic],
+              };
             }
             const topicTitle = nestedTopic.title || nestedTopic.key;
             if (!topicTitle) {
@@ -203,6 +229,7 @@ function buildSidebar(sections) {
             return {
               key: nestedTopic.key || topicTitle,
               title: topicTitle,
+              data: nestedTopic,
             };
           }).filter(Boolean);
           const expandedTopicGroup = !hasExpandedTopicGroup;
@@ -262,11 +289,19 @@ function addTopicGroup(topic, container, expanded = true) {
 function addTopicItem(topic, container) {
   const topicKey = typeof topic === "string" ? topic : (topic.key || topic.title);
   const topicLabel = typeof topic === "string" ? topic : (topic.title || topic.key);
-  currentTopicList.push(topicKey);
+  const topicEntry = {
+    id: `${currentLevel}:${currentTopicList.length}`,
+    key: topicKey,
+    data: typeof topic === "string"
+      ? currentNotes[topic] || resolveTopicData(topic)
+      : topic.data || currentNotes[topicKey] || resolveTopicData(topicKey),
+  };
+  currentTopicList.push(topicEntry);
   const item = document.createElement("button");
   item.type = "button";
   item.className = "topic-item";
   item.dataset.topic = topicKey;
+  item.dataset.topicId = topicEntry.id;
   item.setAttribute("aria-current", "false");
 
   const label = document.createElement("span");
@@ -275,7 +310,7 @@ function addTopicItem(topic, container) {
   item.appendChild(label);
 
   item.addEventListener("click", () => {
-    currentTopic = topicKey;
+    currentTopic = topicEntry.id;
     renderTopic();
     if (window.innerWidth < 900) hideMobileSidebar();
   });
@@ -360,7 +395,7 @@ async function downloadAllSidebarPdfs() {
   const downloads = [];
   const seen = new Set();
   currentTopicList.forEach((topic) => {
-    const topicData = resolveTopicData(topic) || {};
+    const topicData = topic.data || resolveTopicData(topic.key) || {};
     const pdfUrl = resolveTopicPdfUrl(topicData);
     if (!pdfUrl) return;
     const absoluteUrl = toAbsolutePdfUrl(pdfUrl);
@@ -368,7 +403,7 @@ async function downloadAllSidebarPdfs() {
     seen.add(absoluteUrl);
     downloads.push({
       url: absoluteUrl,
-      name: getDownloadFileName(absoluteUrl, topicData.title || topic),
+      name: getDownloadFileName(absoluteUrl, topicData.title || topic.key),
     });
   });
 
@@ -630,24 +665,33 @@ function renderTopic() {
     return;
   }
 
-  if (!currentTopic) {
-    currentTopic = currentTopicList[0];
+  if (!currentTopicList.some((topic) => topic.id === currentTopic)) {
+    currentTopic = currentTopicList[0].id;
   }
   const requestedTopic = currentTopic;
+  const url = new URL(window.location.href);
+  if (url.searchParams.get("topic") !== requestedTopic) {
+    url.searchParams.set("topic", requestedTopic);
+    window.history.replaceState(window.history.state, "", url);
+  }
+  const topicEntry = currentTopicList.find((topic) => topic.id === requestedTopic);
 
   const itemNodes = document.querySelectorAll(".topic-item");
   itemNodes.forEach((item) => {
-    item.classList.toggle("active", item.dataset.topic === requestedTopic);
-    item.setAttribute("aria-current", item.dataset.topic === requestedTopic ? "page" : "false");
+    const isCurrent = item.dataset.topicId === requestedTopic;
+    item.classList.toggle("active", isCurrent);
+    item.setAttribute("aria-current", isCurrent ? "page" : "false");
   });
+  syncSidebarToTopic(requestedTopic);
+  updateBackToTopVisibility();
 
-  const topicData = resolveTopicData(currentTopic) || {
-    title: currentTopic,
+  const topicData = topicEntry.data || resolveTopicData(topicEntry.key) || {
+    title: topicEntry.key,
     sections: [],
   };
 
   if (contentTitle) {
-    contentTitle.textContent = topicData.title || currentTopic;
+    contentTitle.textContent = topicData.title || topicEntry.key;
   }
 
   const pdfUrl = resolveTopicPdfUrl(topicData);
@@ -675,7 +719,7 @@ function renderTopic() {
         return;
       }
 
-      const pdfTitle = topicData.title || currentTopic || "Study Notes";
+      const pdfTitle = topicData.title || topicEntry.key || "Study Notes";
       let viewerUrl = pdfUrl.startsWith("/") || pdfUrl.startsWith("http") ? pdfUrl : "/" + pdfUrl;
       if (isMobileDevice()) {
         viewerUrl = buildPdfViewerUrl(pdfUrl);
@@ -695,6 +739,51 @@ function renderTopic() {
   }
 
   updateTopicNavigation();
+}
+
+function syncSidebarToTopic(topicKey) {
+  if (!sidebarList) return;
+  const topicItem = Array.from(sidebarList.querySelectorAll(".topic-item"))
+    .find((item) => item.dataset.topicId === topicKey);
+  if (!topicItem) return;
+
+  let ancestor = topicItem.parentElement;
+  while (ancestor && ancestor !== sidebarList) {
+    if (ancestor.classList.contains("sidebar-subtopic-list")) {
+      const toggle = ancestor.previousElementSibling;
+      if (toggle && toggle.classList.contains("sidebar-topic-toggle")) {
+        sidebarList.querySelectorAll(".sidebar-topic-toggle").forEach((otherToggle) => {
+          if (otherToggle === toggle) return;
+          otherToggle.setAttribute("aria-expanded", "false");
+          otherToggle.nextElementSibling.hidden = true;
+        });
+        toggle.setAttribute("aria-expanded", "true");
+        ancestor.hidden = false;
+      }
+    } else if (ancestor.classList.contains("sidebar-topic-list")) {
+      const group = ancestor.parentElement;
+      const toggle = group && group.querySelector(":scope > .sidebar-section-toggle");
+      if (toggle) {
+        sidebarList.querySelectorAll(".group > .sidebar-section-toggle").forEach((otherToggle) => {
+          if (otherToggle === toggle) return;
+          otherToggle.setAttribute("aria-expanded", "false");
+          otherToggle.nextElementSibling.hidden = true;
+        });
+        toggle.setAttribute("aria-expanded", "true");
+        ancestor.hidden = false;
+      }
+    }
+    ancestor = ancestor.parentElement;
+  }
+
+  const scrollContainer = sidebarList;
+  const containerBounds = scrollContainer.getBoundingClientRect();
+  const itemBounds = topicItem.getBoundingClientRect();
+  if (itemBounds.top < containerBounds.top) {
+    scrollContainer.scrollTop -= containerBounds.top - itemBounds.top;
+  } else if (itemBounds.bottom > containerBounds.bottom) {
+    scrollContainer.scrollTop += itemBounds.bottom - containerBounds.bottom;
+  }
 }
 
 function addResponsiveTableLabels(contentRoot) {
@@ -799,7 +888,7 @@ function addResponsiveTableLabels(contentRoot) {
 
 function updateTopicNavigation() {
   if (!prevButton || !nextButton) return;
-  const index = currentTopicList.indexOf(currentTopic);
+  const index = currentTopicList.findIndex((topic) => topic.id === currentTopic);
   prevButton.disabled = index <= 0;
   nextButton.disabled = index >= currentTopicList.length - 1;
 }
@@ -809,16 +898,18 @@ function navigateTopic(direction) {
     return;
   }
 
-  const currentIndex = currentTopicList.indexOf(currentTopic);
+  const currentIndex = currentTopicList.findIndex((topic) => topic.id === currentTopic);
   const nextIndex = currentIndex + direction;
 
   if (nextIndex >= 0 && nextIndex < currentTopicList.length) {
-    currentTopic = currentTopicList[nextIndex];
+    currentTopic = currentTopicList[nextIndex].id;
     renderTopic();
   }
 }
 
+window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
 window.addEventListener("resize", () => {
+  updateBackToTopVisibility();
   if (window.innerWidth >= 900) {
     hideMobileSidebar();
   }
