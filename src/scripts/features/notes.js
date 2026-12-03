@@ -713,11 +713,11 @@ function addResponsiveTableLabels(contentRoot) {
     table.classList.add(
       "table",
       "table-bordered",
-      "table-hover",
       "table-sm",
       "align-middle",
       "study-note-table",
     );
+    table.classList.remove("table-hover");
 
     const headerRow = table.querySelector("thead tr:last-child")
       || Array.from(table.rows).find((row) =>
