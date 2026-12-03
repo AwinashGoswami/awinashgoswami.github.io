@@ -1169,10 +1169,15 @@ body[data-page="notes"] #site-header .navbar {
 }
 
 .study-note-source {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.5rem;
+  max-width: 100%;
   margin-bottom: 1.15rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--notes-border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--notes-accent) 6%, var(--notes-surface));
   color: var(--notes-muted);
   font-size: 0.8rem;
 }
@@ -1180,6 +1185,15 @@ body[data-page="notes"] #site-header .navbar {
 .study-note-source i,
 .study-note-source a {
   color: var(--notes-accent);
+}
+
+.study-note-source i {
+  flex: 0 0 auto;
+}
+
+.study-note-source-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .study-note-source a {

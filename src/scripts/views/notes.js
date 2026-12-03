@@ -50,7 +50,7 @@ globalThis.NotesView = {
 
   renderTextContent(content, sourcePdfUrl = "") {
     const sourceLink = sourcePdfUrl
-      ? `<div class="study-note-source"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i><a href="${CSHtml.escape(sourcePdfUrl)}" target="_blank" rel="noopener noreferrer">Open original PDF</a><span>for diagrams and layout reference</span></div>`
+      ? `<div class="study-note-source"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i><span class="study-note-source-copy"><a href="${CSHtml.escape(sourcePdfUrl)}" target="_blank" rel="noopener noreferrer">Open original PDF</a> <span>for diagrams and layout reference</span></span></div>`
       : "";
     return `<div class="study-note-content">${sourceLink}${content}</div>`;
   },
