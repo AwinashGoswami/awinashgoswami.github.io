@@ -699,6 +699,26 @@ function renderTopic() {
 
 function addResponsiveTableLabels(contentRoot) {
   contentRoot.querySelectorAll(".study-note-content table").forEach((table) => {
+    if (!table.parentElement?.classList.contains("table-responsive")) {
+      const wrapper = document.createElement("div");
+      wrapper.className = "table-responsive study-note-table-wrap";
+      wrapper.setAttribute("tabindex", "0");
+      wrapper.setAttribute("aria-label", "Scrollable table");
+      table.parentNode.insertBefore(wrapper, table);
+      wrapper.appendChild(table);
+    }
+
+    table.removeAttribute("style");
+    table.querySelectorAll("[style]").forEach((cell) => cell.removeAttribute("style"));
+    table.classList.add(
+      "table",
+      "table-bordered",
+      "table-hover",
+      "table-sm",
+      "align-middle",
+      "study-note-table",
+    );
+
     const headerRow = table.querySelector("thead tr:last-child")
       || Array.from(table.rows).find((row) =>
         Array.from(row.cells).some((cell) => cell.tagName === "TH")
