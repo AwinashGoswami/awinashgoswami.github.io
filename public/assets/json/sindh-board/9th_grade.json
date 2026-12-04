@@ -253,44 +253,17 @@
   },
   "Unit 5": {
     "title": "Unit 5: Computer Security and Ethics",
-    "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
-    "topicStatus": "completed",
-    "topics": [
-      {
-        "title": "Basics of Data Communication",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
-        "content": "<h2>Basics of Data Communication</h2><ul><li>Communication is the process of sharing a message. A conversation between two people is an example of communication.</li><li>Data communications refers to the sharing of a virtual message between two devices. Electronic communications, like emails and instant messages and phone calls are examples of data communications.</li></ul>",
-        "key": "Basics of Data Communication"
-      }
-    ]
+    "pdf": "assets/pdfs/sindh-board/9th/unit_5.pdf",
+    "topicStatus": "to-upload"
   },
   "Unit 6": {
     "title": "Unit 6: Web Development",
-    "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
-    "topicStatus": "completed",
-    "topics": [
-      {
-        "title": "Basics of Data Communication",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
-        "content": "<h2>Basics of Data Communication</h2><ul><li>Communication is the process of sharing a message. A conversation between two people is an example of communication.</li><li>Data communications refers to the sharing of a virtual message between two devices. Electronic communications, like emails and instant messages and phone calls are examples of data communications.</li></ul>",
-        "key": "Basics of Data Communication"
-      }
-    ]
+    "pdf": "assets/pdfs/sindh-board/9th/unit_6.pdf",
+    "topicStatus": "to-upload"
   },
   "Unit 7": {
     "title": "Unit 7: Introduction to Database System",
-    "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
-    "topicStatus": "completed",
-    "topics": [
-      {
-        "title": "Basics of Data Communication",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
-        "content": "<h2>Basics of Data Communication</h2><ul><li>Communication is the process of sharing a message. A conversation between two people is an example of communication.</li><li>Data communications refers to the sharing of a virtual message between two devices. Electronic communications, like emails and instant messages and phone calls are examples of data communications.</li></ul>",
-        "key": "Basics of Data Communication"
-      }
-    ]
+    "pdf": "assets/pdfs/sindh-board/9th/unit_7.pdf",
+    "topicStatus": "to-upload"
   }
 }
