@@ -23,12 +23,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               Find your curriculum <i class="bi bi-arrow-right" aria-hidden="true"></i>
             </a>
             <a class="portal-button portal-button-secondary" href="#skills">
-              Explore skills
+              See programming and web skills
             </a>
           </div>
           <div class="portal-hero-highlights" aria-label="Learning resources">
             <span><i class="bi bi-journal-check" aria-hidden="true"></i> Topic-based notes</span>
-            <span><i class="bi bi-patch-question" aria-hidden="true"></i> Practice quizzes</span>
+            <span><i class="bi bi-patch-question" aria-hidden="true"></i> Optional practice</span>
             <span><i class="bi bi-code-slash" aria-hidden="true"></i> Practical skills</span>
           </div>
         </div>
@@ -36,8 +36,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <figure class="portal-hero-artwork">
           <div class="portal-artwork-glow" aria-hidden="true"></div>
           <img
-            src="/assets/images/cs.gif"
-            alt="Animated illustration of a student studying at a computer desk"
+            src="/assets/images/cs-study.png"
+            alt="Illustration of a student studying at a computer desk"
             width="800"
             height="600"
             loading="lazy"
@@ -51,94 +51,53 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       </div>
     </section>
 
-    <nav class="portal-resource-strip container" aria-label="Quick learning resources">
-      <a href="/quiz?level=9th-sindh-board">
-        <span class="portal-resource-icon"><i class="bi bi-patch-question" aria-hidden="true"></i></span>
-        <span><strong>Practice quizzes</strong><small>Check what you know</small></span>
-        <i class="bi bi-arrow-up-right portal-resource-arrow" aria-hidden="true"></i>
-      </a>
-      <a href="/tutorials">
-        <span class="portal-resource-icon"><i class="bi bi-play-btn" aria-hidden="true"></i></span>
-        <span><strong>Video lessons</strong><small>Learn from curated tutorials</small></span>
-        <i class="bi bi-arrow-up-right portal-resource-arrow" aria-hidden="true"></i>
-      </a>
-      <a href="/books">
-        <span class="portal-resource-icon"><i class="bi bi-book" aria-hidden="true"></i></span>
-        <span><strong>Free CS books</strong><small>Go deeper into a subject</small></span>
-        <i class="bi bi-arrow-up-right portal-resource-arrow" aria-hidden="true"></i>
-      </a>
-      <a href="/glossary">
-        <span class="portal-resource-icon"><i class="bi bi-journals" aria-hidden="true"></i></span>
-        <span><strong>CS glossary</strong><small>Look up key concepts</small></span>
-        <i class="bi bi-arrow-up-right portal-resource-arrow" aria-hidden="true"></i>
-      </a>
-    </nav>
-
     <section class="portal-academia" id="academia" aria-labelledby="academia-title">
       <div class="container">
         <header class="portal-section-heading">
-          <span class="portal-eyebrow">Start with your studies</span>
-          <h2 id="academia-title">Choose your curriculum</h2>
-          <p>Find study notes and learning resources organized around the course you follow.</p>
+          <span class="portal-eyebrow">A simple place to begin</span>
+          <h2 id="academia-title">What are you studying?</h2>
+          <p>Choose your curriculum to open topic-based notes. Optional timed practice is there whenever you feel ready.</p>
         </header>
 
-        <div class="portal-board-grid">
-          <article class="portal-board-card portal-board-sindh">
-            <div class="portal-board-topline">
-              <span class="portal-board-icon"><i class="bi bi-book-half" aria-hidden="true"></i></span>
-              <span class="portal-board-label">Board curriculum</span>
+        <div class="portal-pathfinder">
+          <div class="portal-pathfinder-icon" aria-hidden="true"><i class="bi bi-signpost-split"></i></div>
+          <div class="portal-pathfinder-content">
+            <label for="portal-curriculum">Your curriculum or grade</label>
+            <select id="portal-curriculum" class="form-select" aria-describedby="portal-pathfinder-help">
+              <option value="">Select a curriculum or grade</option>
+              <optgroup label="Sindh Board">
+                <option value="9th-sindh-board">9th Grade</option>
+                <option value="10th-sindh-board">10th Grade</option>
+                <option value="11th-sindh-board">11th Grade</option>
+                <option value="12th-sindh-board">12th Grade</option>
+              </optgroup>
+              <optgroup label="Federal Board">
+                <option value="9th-federal-board">9th Grade</option>
+                <option value="10th-federal-board">10th Grade</option>
+                <option value="11th-federal-board">11th Grade</option>
+                <option value="12th-federal-board">12th Grade</option>
+              </optgroup>
+              <optgroup label="Cambridge">
+                <option value="o-level">O Level</option>
+                <option value="a-level">A Level</option>
+              </optgroup>
+            </select>
+            <p id="portal-pathfinder-help">Begin with a topic. Your notes remain available, and timed practice is optional.</p>
+            <div class="portal-pathfinder-actions">
+              <a class="portal-button portal-button-primary" id="portal-notes-link" aria-disabled="true" tabindex="-1">
+                Open study notes
+              </a>
+              <a class="portal-button portal-button-secondary" id="portal-quiz-link" aria-disabled="true" tabindex="-1">
+                Try optional timed practice
+              </a>
             </div>
-            <h3>Sindh Board</h3>
-            <p>Build your computer science foundations with grade-wise notes and revision resources for classes 9 through 12.</p>
-            <nav class="portal-grade-links" aria-label="Sindh Board grades">
-              <a href="/classroom?level=9th-sindh-board">9th grade <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-              <a href="/classroom?level=10th-sindh-board">10th grade <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-              <a href="/classroom?level=11th-sindh-board">11th grade <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-              <a href="/classroom?level=12th-sindh-board">12th grade <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-            </nav>
-          </article>
-
-          <article class="portal-board-card portal-board-federal">
-            <div class="portal-board-topline">
-              <span class="portal-board-icon"><i class="bi bi-journal-text" aria-hidden="true"></i></span>
-              <span class="portal-board-label">Board curriculum</span>
-            </div>
-            <h3>Federal Board</h3>
-            <p>Explore computer science topics by grade, with clear explanations to support learning and exam preparation.</p>
-            <nav class="portal-grade-links" aria-label="Federal Board grades">
-              <a href="/classroom?level=9th-federal-board">9th grade <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-              <a href="/classroom?level=10th-federal-board">10th grade <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-              <a href="/classroom?level=11th-federal-board">11th grade <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-              <a href="/classroom?level=12th-federal-board">12th grade <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-            </nav>
-          </article>
+          </div>
         </div>
 
-        <div class="portal-other-paths">
-          <article class="portal-path-card">
-            <span class="portal-path-icon portal-path-cambridge"><i class="bi bi-mortarboard" aria-hidden="true"></i></span>
-            <div>
-              <span class="portal-board-label">International curriculum</span>
-              <h3>Cambridge</h3>
-              <p>Explore O Level and A Level computer science topics, from programming basics to advanced concepts.</p>
-              <div class="portal-inline-links">
-                <a href="/classroom?level=o-level">Explore O Level <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-                <a href="/classroom?level=a-level">Explore A Level <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="portal-path-card">
-            <span class="portal-path-icon portal-path-university"><i class="bi bi-building" aria-hidden="true"></i></span>
-            <div>
-              <span class="portal-board-label">Higher education</span>
-              <h3>University practice</h3>
-              <p>Test your understanding of core computer science areas including programming, algorithms, and systems.</p>
-              <div class="portal-inline-links">
-                <a href="/quiz?level=university">Try a university quiz <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-              </div>
-            </div>
-          </article>
+        <div class="portal-university-path">
+          <span class="portal-university-path-icon" aria-hidden="true"><i class="bi bi-lightbulb"></i></span>
+          <p><strong>Studying computer science at university?</strong> Optional timed practice covers algorithms, systems, and more.</p>
+          <a href="/quiz?level=university">Explore university-level practice <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
         </div>
       </div>
     </section>
@@ -148,7 +107,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <header class="portal-section-heading portal-skills-heading">
           <span class="portal-eyebrow">Go beyond the syllabus</span>
           <h2 id="skills-title">Build skills for what comes next</h2>
-          <p>Explore the technologies and tools that turn computer science ideas into real projects.</p>
+          <p>Explore the tools that turn computer science ideas into projects you can make yourself.</p>
         </header>
         <div class="portal-skill-grid">
           <article class="portal-skill-card">
@@ -174,7 +133,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </div>
         <div class="portal-skills-cta">
           <span>Ready to keep learning?</span>
-          <a href="/tutorials">Watch curated video lessons <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          <a href="/tutorials">Follow a programming or web lesson <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
         </div>
       </div>
     </section>
@@ -199,7 +158,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <span class="portal-eyebrow"><i class="bi bi-lightbulb" aria-hidden="true"></i> Notes from the wider world</span>
           <h2 id="blog-intro-title">Ideas worth exploring.</h2>
           <p>Get fresh perspectives on computer science through clear articles, practical examples, and stories about the technology shaping our lives.</p>
-          <a class="portal-button portal-button-primary" href="/blog">Read the latest articles <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          <a class="portal-button portal-button-primary" href="/blog">Read student-friendly CS articles <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
         </div>
         <figure class="portal-nav-artwork portal-nav-artwork-blog" aria-hidden="true">
           <img src="/assets/images/portal/blog.svg" alt="" width="600" height="460" loading="lazy" />
@@ -213,7 +172,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <span class="portal-eyebrow"><i class="bi bi-search" aria-hidden="true"></i> Your quick-reference desk</span>
           <h2 id="glossary-intro-title">Find the words behind the code.</h2>
           <p>Make unfamiliar terminology easier to understand with quick, student-friendly definitions for the concepts you meet while learning.</p>
-          <a class="portal-button portal-button-light" href="/glossary">Look up a CS term <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          <a class="portal-button portal-button-light" href="/glossary">Find a clear definition <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
         </div>
         <figure class="portal-nav-artwork portal-nav-artwork-glossary" aria-hidden="true">
           <img src="/assets/images/portal/glossary.svg" alt="" width="600" height="460" loading="lazy" />
@@ -236,3 +195,37 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     </section>
   </div>
 </BaseLayout>
+
+<script>
+  const curriculumSelect = document.getElementById("portal-curriculum");
+  const notesLink = document.getElementById("portal-notes-link");
+  const quizLink = document.getElementById("portal-quiz-link");
+
+  curriculumSelect?.addEventListener("change", () => {
+    const level = curriculumSelect.value;
+    const enabled = Boolean(level);
+
+    [notesLink, quizLink].forEach((link) => {
+      if (!link) return;
+      link.setAttribute("aria-disabled", String(!enabled));
+      link.tabIndex = enabled ? 0 : -1;
+    });
+
+    if (!enabled) {
+      notesLink?.removeAttribute("href");
+      quizLink?.removeAttribute("href");
+      return;
+    }
+
+    const option = curriculumSelect.selectedOptions[0];
+    const curriculum = option.parentElement.label;
+    if (notesLink) {
+      notesLink.href = `/notes?level=${encodeURIComponent(level)}`;
+      notesLink.setAttribute("aria-label", `Open ${option.textContent} ${curriculum} study notes`);
+    }
+    if (quizLink) {
+      quizLink.href = `/quiz?level=${encodeURIComponent(level)}`;
+      quizLink.setAttribute("aria-label", `Try optional timed ${option.textContent} ${curriculum} practice`);
+    }
+  });
+</script>

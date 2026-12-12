@@ -316,15 +316,28 @@ test("Astro learning features have direct static pages with route-specific data 
   assert.match(notesPage, /\/assets\/css\/notes\.css/);
 
   const homePage = fs.readFileSync(path.join(dist, "index.html"), "utf8");
-  assert.match(homePage, /href="\/classroom\?level=9th-federal-board"/);
   assert.match(homePage, /id="portal-hero-title"/);
-  assert.match(homePage, /Choose your curriculum/);
-  assert.match(homePage, /href="\/classroom\?level=9th-sindh-board"/);
-  assert.match(homePage, /href="\/classroom\?level=o-level"/);
+  assert.match(homePage, /id="portal-curriculum"/);
+  for (const level of [
+    "9th-sindh-board",
+    "10th-sindh-board",
+    "11th-sindh-board",
+    "12th-sindh-board",
+    "9th-federal-board",
+    "10th-federal-board",
+    "11th-federal-board",
+    "12th-federal-board",
+    "o-level",
+    "a-level",
+  ]) {
+    assert.match(homePage, new RegExp(`<option value="${level}">`), level);
+  }
+  assert.doesNotMatch(homePage, /class="portal-grade-links"/);
+  assert.match(homePage, /\/notes\?level=/);
   assert.match(homePage, /href="\/quiz\?level=university"/);
   assert.match(homePage, /id="skills"/);
-  assert.match(homePage, /src="\/assets\/images\/cs\.gif"/);
-  assert.match(homePage, /alt="Animated illustration of a student studying at a computer desk"/);
+  assert.match(homePage, /src="\/assets\/images\/cs-study\.png"/);
+  assert.match(homePage, /alt="Illustration of a student studying at a computer desk"/);
   assert.match(homePage, /width="800" height="600"/);
 
   const instructorPage = fs.readFileSync(path.join(dist, "instructor/index.html"), "utf8");
@@ -464,7 +477,9 @@ test("shared navigation links directly to every classroom and book cards stay un
   assert.match(header, /id:\s*"university"/);
   assert.match(header, /pathway\.id === "university" \? "\/quiz"/);
   const builtHome = fs.readFileSync(path.join(dist, "index.html"), "utf8");
-  assert.match(builtHome, /href="\/classroom\?level=9th-sindh-board"/);
+  assert.match(builtHome, /id="portal-curriculum"/);
+  assert.match(builtHome, /<option value="9th-sindh-board">/);
+  assert.match(builtHome, /\/notes\?level=/);
   assert.match(builtHome, /href="\/quiz\?level=university"/);
   assert.match(builtHome, /href="#academia" data-navpage="classroom"/);
   assert.doesNotMatch(builtHome, /id="classroomsDropdown"/);

@@ -35,7 +35,9 @@ test("Astro generated pages use root-relative links and correct metadata", () =>
   const homeHtml = fs.readFileSync(path.join(dist, "portal/index.html"), "utf8");
   assert.match(homeHtml, /<body[^>]*data-page="home"/);
   assert.match(homeHtml, /href="\/assets\/css\/home\.css"/);
-  assert.match(homeHtml, /href="\/classroom\?level=9th-federal-board"/);
+  assert.match(homeHtml, /id="portal-curriculum"/);
+  assert.match(homeHtml, /<option value="9th-federal-board">/);
+  assert.match(homeHtml, /\/notes\?level=/);
   assert.doesNotMatch(homeHtml, /href="\/awinashgoswami\.github\.io\//);
 
   const notesHtml = fs.readFileSync(path.join(dist, "notes/index.html"), "utf8");
