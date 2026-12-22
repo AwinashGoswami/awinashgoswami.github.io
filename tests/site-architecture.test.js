@@ -72,14 +72,20 @@ test("course data contains notes only; quizzes and books are separate modules", 
   const context = loadDataModules([
     "src/scripts/data/site-data.js",
     "src/scripts/data/quizzes.js",
+    "src/scripts/data/tutorials.js",
   ]);
 
-  assert.equal(Object.keys(context.CATEGORIES).length, 11);
+  assert.equal(Object.keys(context.CATEGORIES).length, 10);
+  assert.equal(Object.keys(context.CATEGORY_META).length, 10);
+  assert.equal(Object.hasOwn(context.CATEGORY_META, "university"), false);
+  assert.equal(Object.hasOwn(context.CATEGORIES, "university"), false);
   for (const category of Object.values(context.CATEGORIES)) {
     assert.deepEqual(Object.keys(category), ["notes"]);
     assert.ok(Array.isArray(category.notes));
   }
-  assert.equal(Object.keys(context.QUIZZES).length, 11);
+  assert.equal(Object.keys(context.QUIZZES).length, 10);
+  assert.equal(Object.hasOwn(context.QUIZZES, "university"), false);
+  assert.equal(Object.hasOwn(context.TUTORIAL_PLAYLISTS, "university"), false);
 
   const booksData = JSON.parse(
     fs.readFileSync(path.join(root, "src/data/books.json"), "utf8"),
@@ -99,7 +105,6 @@ test("every quiz question has four valid choices and a valid answer index", () =
   const expectedCounts = {
     "o-level": 10,
     "a-level": 10,
-    university: 10,
     "9th-sindh-board": 139,
     "10th-sindh-board": 149,
     "11th-sindh-board": 10,
@@ -189,7 +194,7 @@ test("classroom and quiz breadcrumbs link Home to the site root", () => {
   ]);
   context.CSHtml = { escape: (value) => String(value) };
 
-  const quizBreadcrumb = context.ClassroomView.breadcrumb("university", "Quiz");
+  const quizBreadcrumb = context.ClassroomView.breadcrumb("a-level", "Quiz");
   const classroomPage = context.ClassroomView.render("9th-sindh-board");
   const quizPage = context.QuizView.render(
     "9th Grade",
@@ -334,8 +339,8 @@ test("Astro learning features have direct static pages with route-specific data 
   }
   assert.doesNotMatch(homePage, /class="portal-grade-links"/);
   assert.match(homePage, /\/notes\?level=/);
-  assert.match(homePage, /href="\/quiz\?level=university"/);
-  assert.match(homePage, /id="skills"/);
+  assert.doesNotMatch(homePage, /university/i);
+  assert.match(homePage, /id="instructor"/);
   assert.match(homePage, /src="\/assets\/images\/cs-study\.png"/);
   assert.match(homePage, /alt="Illustration of a student studying at a computer desk"/);
   assert.match(homePage, /width="800" height="600"/);
@@ -362,9 +367,10 @@ test("Astro learning features have direct static pages with route-specific data 
 
 test("Astro static site shell renders brand and navigation items", () => {
   const homeHtml = fs.readFileSync(path.join(dist, "index.html"), "utf8");
-  const navItems = [...homeHtml.matchAll(/data-navpage="(home|classroom|books|blog|glossary)"/g)]
+  const navItems = [...homeHtml.matchAll(/data-navpage="(home|classroom|instructor)"/g)]
     .map((match) => match[1]);
-  assert.deepEqual(navItems, ["home", "classroom", "books", "blog", "glossary"]);
+  assert.deepEqual(navItems, ["home", "classroom", "instructor"]);
+  assert.doesNotMatch(homeHtml, /data-navpage="(books|blog|glossary)"/);
   assert.doesNotMatch(homeHtml, /ADMIN_PASS|showBlogAdmin|publishToGitHub|btn-admin/);
   assert.equal(fs.existsSync(path.join(dist, "admin.html")), false);
 });
@@ -420,9 +426,6 @@ test("instructor icons use Bootstrap Icons and homepage nav tracks sections", ()
     "utf8",
   );
   assert.match(header, /syncPortalNavToScroll/);
-  assert.match(header, /id:\s*"books"/);
-  assert.match(header, /id:\s*"blog"/);
-  assert.match(header, /id:\s*"glossary"/);
   assert.match(header, /id:\s*"instructor"/);
 });
 
@@ -442,7 +445,7 @@ test("quiz downloads and classroom themes use the latest designs", () => {
   assert.match(homeCss, /\.classroom-hero\.board-sindh/);
   assert.match(homeCss, /\.classroom-hero\.board-federal/);
   assert.match(homeCss, /\.classroom-hero\.board-cambridge/);
-  assert.match(homeCss, /\.classroom-hero\.board-university/);
+  assert.doesNotMatch(homeCss, /university/i);
   assert.match(homeCss, /\.quiz-page \.quiz-report-shell \{[^}]*margin-top:\s*2\.5rem/s);
 
   const siteData = fs.readFileSync(
@@ -452,7 +455,7 @@ test("quiz downloads and classroom themes use the latest designs", () => {
   assert.match(siteData, /board-sindh/);
   assert.match(siteData, /board-federal/);
   assert.match(siteData, /board-cambridge/);
-  assert.match(siteData, /board-university/);
+  assert.doesNotMatch(siteData, /"university"/i);
 });
 
 test("shared navigation links directly to every classroom and book cards stay un-underlined", () => {
@@ -474,20 +477,19 @@ test("shared navigation links directly to every classroom and book cards stay un
   ]) {
     assert.match(header, new RegExp(`level: "${level}"`));
   }
-  assert.match(header, /id:\s*"university"/);
-  assert.match(header, /pathway\.id === "university" \? "\/quiz"/);
+  assert.doesNotMatch(header, /university/i);
   const builtHome = fs.readFileSync(path.join(dist, "index.html"), "utf8");
   assert.match(builtHome, /id="portal-curriculum"/);
   assert.match(builtHome, /<option value="9th-sindh-board">/);
   assert.match(builtHome, /\/notes\?level=/);
-  assert.match(builtHome, /href="\/quiz\?level=university"/);
+  assert.doesNotMatch(builtHome, /university/i);
   assert.match(builtHome, /href="#academia" data-navpage="classroom"/);
   assert.doesNotMatch(builtHome, /id="classroomsDropdown"/);
   const builtBooks = fs.readFileSync(path.join(dist, "books/index.html"), "utf8");
   assert.match(builtBooks, /id="classroomsDropdown"/);
   assert.doesNotMatch(builtBooks, /id="classroomsDropdown"[^>]*data-bs-toggle="dropdown"/);
   assert.match(builtBooks, /data-classroom-mobile-panel="cambridge"[^>]*>[\s\S]*?href="\/classroom\?level=o-level"/);
-  assert.match(builtBooks, /data-classroom-mobile-panel="university"[^>]*>[\s\S]*?href="\/quiz\?level=university"/);
+  assert.doesNotMatch(builtBooks, /university/i);
   assert.match(header, /class="classroom-mega-layout"/);
   assert.match(header, /data-classroom-category/);
   assert.match(header, /data-classroom-panel/);

@@ -1,11 +1,11 @@
-import '../shared/html.js';
-import '../data/site-data.js';
-import '../views/classroom.js';
+import "../shared/html.js";
+import "../data/site-data.js";
+import "../views/classroom.js";
 
 (function () {
   const queryParams = new URLSearchParams(window.location.search);
-  const currentLevel = queryParams.get('level');
-  const target = document.getElementById('classroom-content');
+  const currentLevel = queryParams.get("level");
+  const target = document.getElementById("classroom-content");
 
   if (
     !currentLevel ||
@@ -14,9 +14,9 @@ import '../views/classroom.js';
   ) {
     window.CSHtml.renderRouteNotice(
       target,
-      'Choose a classroom from the home page to continue.',
-      'warning',
-      { href: '/', label: 'Go to Home' },
+      "Choose a classroom from the home page to continue.",
+      "warning",
+      { href: "/", label: "Go to Home" },
     );
   } else {
     target.innerHTML = window.ClassroomView.render(currentLevel);

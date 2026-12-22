@@ -6,7 +6,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   title="CS Moodle by Awi | Learn Computer Science"
   pageId="home"
   activeNav="home"
-  description="Free computer science notes, quizzes, tutorials, and learning paths for Sindh Board, Federal Board, Cambridge, and university students."
+  description="Free computer science notes, quizzes, tutorials, and learning paths for Sindh Board, Federal Board, and Cambridge students."
 >
   <div class="portal-home">
     <section class="portal-hero" id="home" aria-labelledby="portal-hero-title">
@@ -94,93 +94,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           </div>
         </div>
 
-        <div class="portal-university-path">
-          <span class="portal-university-path-icon" aria-hidden="true"><i class="bi bi-lightbulb"></i></span>
-          <p><strong>Studying computer science at university?</strong> Optional timed practice covers algorithms, systems, and more.</p>
-          <a href="/quiz?level=university">Explore university-level practice <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-        </div>
       </div>
     </section>
 
-    <section class="portal-skills" id="skills" aria-labelledby="skills-title">
-      <div class="container">
-        <header class="portal-section-heading portal-skills-heading">
-          <span class="portal-eyebrow">Go beyond the syllabus</span>
-          <h2 id="skills-title">Build skills for what comes next</h2>
-          <p>Explore the tools that turn computer science ideas into projects you can make yourself.</p>
-        </header>
-        <div class="portal-skill-grid">
-          <article class="portal-skill-card">
-            <span class="portal-skill-icon"><i class="bi bi-terminal" aria-hidden="true"></i></span>
-            <div>
-              <h3>Programming</h3>
-              <p>Practice problem-solving and learn to express your ideas in code.</p>
-              <ul class="portal-skill-tags" aria-label="Programming topics">
-                <li>C++</li><li>Python</li>
-              </ul>
-            </div>
-          </article>
-          <article class="portal-skill-card">
-            <span class="portal-skill-icon portal-skill-icon-web"><i class="bi bi-window-stack" aria-hidden="true"></i></span>
-            <div>
-              <h3>Web technologies</h3>
-              <p>Discover how websites are structured, styled, and made interactive.</p>
-              <ul class="portal-skill-tags" aria-label="Web technology topics">
-                <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Databases</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-        <div class="portal-skills-cta">
-          <span>Ready to keep learning?</span>
-          <a href="/tutorials">Follow a programming or web lesson <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-        </div>
-      </div>
-    </section>
 
-    <section class="portal-nav-intro portal-nav-intro-books" id="books" aria-labelledby="books-intro-title">
-      <div class="container portal-nav-intro-grid">
-        <div class="portal-nav-intro-copy">
-          <span class="portal-eyebrow"><i class="bi bi-collection" aria-hidden="true"></i> The CS reading room</span>
-          <h2 id="books-intro-title">A bookshelf for your next big idea.</h2>
-          <p>Go beyond class notes with a hand-picked collection of free books on programming, algorithms, operating systems, data science, and more.</p>
-          <a class="portal-button portal-button-light" href="/books">Browse the book library <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-        </div>
-        <figure class="portal-nav-artwork portal-nav-artwork-books" aria-hidden="true">
-          <img src="/assets/images/portal/books.svg" alt="" width="600" height="460" loading="lazy" />
-        </figure>
-      </div>
-    </section>
-
-    <section class="portal-nav-intro portal-nav-intro-blog" id="blog" aria-labelledby="blog-intro-title">
-      <div class="container portal-nav-intro-grid">
-        <div class="portal-nav-intro-copy">
-          <span class="portal-eyebrow"><i class="bi bi-lightbulb" aria-hidden="true"></i> Notes from the wider world</span>
-          <h2 id="blog-intro-title">Ideas worth exploring.</h2>
-          <p>Get fresh perspectives on computer science through clear articles, practical examples, and stories about the technology shaping our lives.</p>
-          <a class="portal-button portal-button-primary" href="/blog">Read student-friendly CS articles <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-        </div>
-        <figure class="portal-nav-artwork portal-nav-artwork-blog" aria-hidden="true">
-          <img src="/assets/images/portal/blog.svg" alt="" width="600" height="460" loading="lazy" />
-        </figure>
-      </div>
-    </section>
-
-    <section class="portal-nav-intro portal-nav-intro-glossary" id="glossary" aria-labelledby="glossary-intro-title">
-      <div class="container portal-nav-intro-grid">
-        <div class="portal-nav-intro-copy">
-          <span class="portal-eyebrow"><i class="bi bi-search" aria-hidden="true"></i> Your quick-reference desk</span>
-          <h2 id="glossary-intro-title">Find the words behind the code.</h2>
-          <p>Make unfamiliar terminology easier to understand with quick, student-friendly definitions for the concepts you meet while learning.</p>
-          <a class="portal-button portal-button-light" href="/glossary">Find a clear definition <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-        </div>
-        <figure class="portal-nav-artwork portal-nav-artwork-glossary" aria-hidden="true">
-          <img src="/assets/images/portal/glossary.svg" alt="" width="600" height="460" loading="lazy" />
-        </figure>
-      </div>
-    </section>
-
-    <section class="portal-nav-intro portal-nav-intro-instructor" id="instructor" aria-labelledby="instructor-intro-title">
+    <section style="background: radial-gradient(ellipse at 10% 85%,
+color-mix(in srgb, #8b5cf6 8%, transparent), transparent 33%), var(--primary-lighter" class="portal-nav-intro portal-nav-intro-instructor" id="instructor" aria-labelledby="instructor-intro-title">
       <div class="container portal-nav-intro-grid">
         <div class="portal-nav-intro-copy">
           <span class="portal-eyebrow"><i class="bi bi-mortarboard" aria-hidden="true"></i> Meet your guide</span>

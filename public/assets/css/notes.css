@@ -834,8 +834,6 @@ html[data-bs-theme="dark"],
   --o-bg: #2e1065;
   --a-color: #38bdf8;
   --a-bg: #0c4a6e;
-  --u-color: #fbbf24;
-  --u-bg: #78350f;
 }
 
 [data-theme="dark"] body,
@@ -1388,6 +1386,7 @@ body[data-page="notes"] #site-header .navbar {
 }
 
 .notes-app .mobile-toggle {
+  display: none;
   align-self: flex-start;
   border-radius: 7px;
 }

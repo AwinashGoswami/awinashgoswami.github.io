@@ -74,15 +74,6 @@ globalThis.CATEGORY_META = {
     "icon": "bi-cpu",
     "colorClass": "board-cambridge",
     "desc": "Advanced topics for A Level students — algorithms, architecture, databases, and more."
-  },
-
-  // University 
-  "university": {
-    "label": "University",
-    "subtitle": "Degree-Level Computer Science",
-    "icon": "bi-building",
-    "colorClass": "board-university",
-    "desc": "Degree-level content covering advanced algorithms, OS, distributed systems, and ML."
   }
 };
 
@@ -176,46 +167,6 @@ globalThis.CATEGORIES = {
         "tag": "Engineering",
         "desc": "SDLC models, testing strategies, design patterns, version control, and documentation.",
         "file": "assets/pdfs/a-level/software-development.pdf"
-      }
-    ]
-  },
-  "university": {
-    "notes": [
-      {
-        "title": "Advanced Algorithms and Complexity",
-        "tag": "Theory",
-        "desc": "P vs NP, dynamic programming, graph algorithms, greedy methods, and amortised analysis.",
-        "file": "assets/pdfs/university/advanced-algorithms.pdf"
-      },
-      {
-        "title": "Operating Systems",
-        "tag": "Systems",
-        "desc": "Process scheduling, memory management (paging, segmentation), file systems, and synchronisation.",
-        "file": "assets/pdfs/university/operating-systems.pdf"
-      },
-      {
-        "title": "Distributed Systems",
-        "tag": "Systems",
-        "desc": "CAP theorem, consensus algorithms, replication, fault tolerance, and microservices architecture.",
-        "file": "assets/pdfs/university/distributed-systems.pdf"
-      },
-      {
-        "title": "Machine Learning Fundamentals",
-        "tag": "AI/ML",
-        "desc": "Supervised/unsupervised learning, gradient descent, neural networks, and evaluation metrics.",
-        "file": "assets/pdfs/university/machine-learning.pdf"
-      },
-      {
-        "title": "Advanced Computer Architecture",
-        "tag": "Hardware",
-        "desc": "RISC vs CISC, branch prediction, cache coherence, multi-core design, and GPU architecture.",
-        "file": "assets/pdfs/university/computer-architecture.pdf"
-      },
-      {
-        "title": "Compiler Design and Languages",
-        "tag": "Theory",
-        "desc": "Lexical analysis, parsing, semantic analysis, intermediate code generation, and optimisation.",
-        "file": "assets/pdfs/university/compiler-design.pdf"
       }
     ]
   },

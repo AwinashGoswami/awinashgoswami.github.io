@@ -40,15 +40,6 @@ const classroomPathways = [
       { title: "A Level", subtitle: "Algorithms, databases, and more", level: "a-level", icon: "bi-cpu" },
     ],
   },
-  {
-    id: "university",
-    title: "University",
-    icon: "bi-lightbulb",
-    description: "Challenge yourself with degree-level practice.",
-    courses: [
-      { title: "Practice Quiz", subtitle: "Algorithms, systems, and ML", level: "university", icon: "bi-patch-question" },
-    ],
-  },
 ];
 ---
 
@@ -139,7 +130,7 @@ const classroomPathways = [
                           >
                             {pathway.courses.map((course) => (
                               <a
-                                href={`${pathway.id === "university" ? "/quiz" : "/classroom"}?level=${course.level}`}
+                                href={`/classroom?level=${course.level}`}
                               >
                                 {course.title}
                                 <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
@@ -170,7 +161,7 @@ const classroomPathways = [
                         {pathway.courses.map((course) => (
                           <a
                             class="classroom-course-card"
-                            href={`${pathway.id === "university" ? "/quiz" : "/classroom"}?level=${course.level}`}
+                            href={`/classroom?level=${course.level}`}
                           >
                             <span class="classroom-course-icon"><i class={`bi ${course.icon}`} aria-hidden="true"></i></span>
                             <span class="classroom-course-copy">
@@ -187,33 +178,6 @@ const classroomPathways = [
               </div>
             </li>
           )}
-          <li class="nav-item">
-            <a
-              class={`nav-link ${activeNav === "books" ? "active" : ""}`}
-              href={isPortalHome ? "#books" : "/books"}
-              data-navpage="books"
-            >
-              Books
-            </a>
-          </li>
-          <li class="nav-item">
-            <a
-              class={`nav-link ${activeNav === "blog" ? "active" : ""}`}
-              href={isPortalHome ? "#blog" : "/blog"}
-              data-navpage="blog"
-            >
-              Blog
-            </a>
-          </li>
-          <li class="nav-item">
-            <a
-              class={`nav-link ${activeNav === "glossary" ? "active" : ""}`}
-              href={isPortalHome ? "#glossary" : "/glossary"}
-              data-navpage="glossary"
-            >
-              Glossary
-            </a>
-          </li>
           <li class="nav-item">
             <a
               class={`nav-link ${activeNav === "instructor" ? "active" : ""}`}
@@ -360,7 +324,7 @@ const classroomPathways = [
     "#navbarNav [data-navpage]",
   );
   var isPortalNavigation = document.querySelector(
-    '#navbarNav a[href="#books"]',
+    '#navbarNav a[href="#instructor"]',
   );
 
   function setActivePortalNav(navPage) {
@@ -401,9 +365,6 @@ const classroomPathways = [
           { id: "home", nav: "home" },
           { id: "academia", nav: "classroom" },
           { id: "skills", nav: "classroom" },
-          { id: "books", nav: "books" },
-          { id: "blog", nav: "blog" },
-          { id: "glossary", nav: "glossary" },
           { id: "instructor", nav: "instructor" },
         ];
         var current = "home";

@@ -8,8 +8,7 @@ globalThis.TUTORIAL_PLAYLISTS = {
   "10th-federal-board": "https://www.youtube.com/@awinashgoswami",
   "11th-federal-board": "https://www.youtube.com/@awinashgoswami",
   "12th-federal-board": "https://www.youtube.com/@awinashgoswami",
-  "a-level": "https://www.youtube.com/@awinashgoswami",
-  "university": "https://www.youtube.com/@awinashgoswami"
+  "a-level": "https://www.youtube.com/@awinashgoswami"
 };
 
 globalThis.TUTORIALS = [

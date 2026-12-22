@@ -933,8 +933,6 @@
       board = "Sindh Board";
     } else if (quizLevel === "o-level" || quizLevel === "a-level") {
       board = "Cambridge";
-    } else if (quizLevel === "university") {
-      board = "University";
     }
     return board
       ? CATEGORY_META[quizLevel].label + " - " + board
