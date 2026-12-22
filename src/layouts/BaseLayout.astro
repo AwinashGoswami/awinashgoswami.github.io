@@ -29,25 +29,20 @@ const {
   <title>{title}</title>
   <meta name="description" content={description} />
 
-  <!-- Apply saved/system theme before paint to avoid flash of unstyled content -->
+  <!-- Apply the saved mode or system preference before paint to avoid a theme flash. -->
   <script is:inline>
     (function () {
+      var mode = 'system';
       try {
-        function normalizeTheme(value) {
-          if (value === 'dark' || value === 'true') return 'dark';
-          if (value === 'light' || value === 'false') return 'light';
-          return null;
-        }
-        var stored = normalizeTheme(localStorage.getItem('theme'))
-          || normalizeTheme(localStorage.getItem('color-theme'))
-          || normalizeTheme(localStorage.getItem('darkMode'));
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var theme = stored || (prefersDark ? 'dark' : 'light');
-        var root = document.documentElement;
-        root.setAttribute('data-theme', theme);
-        root.setAttribute('data-bs-theme', theme);
-        root.style.colorScheme = theme;
+        mode = localStorage.getItem('theme-mode') || 'system';
       } catch (e) {}
+      if (mode !== 'dark' && mode !== 'light') mode = 'system';
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = mode === 'system' ? (prefersDark ? 'dark' : 'light') : mode;
+      var root = document.documentElement;
+      root.setAttribute('data-theme', theme);
+      root.setAttribute('data-bs-theme', theme);
+      root.style.colorScheme = theme;
     })();
   </script>
 
@@ -71,7 +66,18 @@ const {
   <script is:inline>
     (function () {
       var root = document.documentElement;
-      function applyTheme(theme) {
+      var systemPreference = window.matchMedia('(prefers-color-scheme: dark)');
+      var themeMode = 'system';
+
+      function normalizeMode(mode) {
+        return mode === 'dark' || mode === 'light' ? mode : 'system';
+      }
+
+      function applyMode(mode) {
+        themeMode = normalizeMode(mode);
+        var theme = themeMode === 'system'
+          ? (systemPreference.matches ? 'dark' : 'light')
+          : themeMode;
         root.setAttribute('data-theme', theme);
         root.setAttribute('data-bs-theme', theme);
         root.style.colorScheme = theme;
@@ -79,31 +85,59 @@ const {
           document.body.setAttribute('data-theme', theme);
           document.body.setAttribute('data-bs-theme', theme);
         }
-        try {
-          localStorage.setItem('theme', theme);
-          localStorage.setItem('color-theme', theme);
-        } catch (e) {}
         var isDark = theme === 'dark';
         var moon = document.querySelector('.theme-icon-moon');
         var sun = document.querySelector('.theme-icon-sun');
         if (moon) moon.hidden = isDark;
         if (sun) sun.hidden = !isDark;
         var btn = document.getElementById('theme-toggle');
-        if (btn) btn.setAttribute('aria-pressed', String(isDark));
+        if (btn) {
+          btn.setAttribute('aria-pressed', String(isDark));
+          btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        }
+        var systemButton = document.getElementById('theme-system-reset');
+        if (systemButton) systemButton.hidden = themeMode === 'system';
       }
-      function currentTheme() {
-        return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+
+      function saveMode(mode) {
+        mode = normalizeMode(mode);
+        applyMode(mode);
+        try {
+          localStorage.setItem('theme-mode', mode);
+        } catch (e) {}
       }
-      applyTheme(currentTheme());
+
+      try {
+        themeMode = normalizeMode(localStorage.getItem('theme-mode'));
+      } catch (e) {}
+      applyMode(themeMode);
+
       var btn = document.getElementById('theme-toggle');
       if (btn) {
         btn.addEventListener('click', function () {
-          applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
+          saveMode(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
         });
       }
+
+      var systemButton = document.getElementById('theme-system-reset');
+      if (systemButton) {
+        systemButton.addEventListener('click', function () {
+          saveMode('system');
+        });
+      }
+
+      function handleSystemPreferenceChange() {
+        if (themeMode === 'system') applyMode('system');
+      }
+      if (systemPreference.addEventListener) {
+        systemPreference.addEventListener('change', handleSystemPreferenceChange);
+      } else if (systemPreference.addListener) {
+        systemPreference.addListener(handleSystemPreferenceChange);
+      }
+
       window.addEventListener('storage', function (e) {
-        if (e.key === 'theme' && (e.newValue === 'dark' || e.newValue === 'light')) {
-          applyTheme(e.newValue);
+        if (e.key === 'theme-mode') {
+          applyMode(e.newValue);
         }
       });
     })();

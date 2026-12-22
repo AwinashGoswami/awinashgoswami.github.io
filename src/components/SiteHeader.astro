@@ -193,7 +193,7 @@ const classroomPathways = [
               id="theme-toggle"
               class="nav-link theme-toggle"
               data-theme-toggle
-              aria-label="Toggle dark mode"
+              aria-label="Switch to dark mode"
               aria-pressed="false"
             >
               <i
@@ -202,6 +202,17 @@ const classroomPathways = [
               ></i>
               <i class="bi bi-sun theme-icon-sun" aria-hidden="true" hidden></i>
               <span class="visually-hidden">Toggle dark mode</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button
+              type="button"
+              id="theme-system-reset"
+              class="nav-link"
+              aria-label="Use system color scheme"
+              hidden
+            >
+              System
             </button>
           </li>
         </ul>
