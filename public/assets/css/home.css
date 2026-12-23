@@ -2992,6 +2992,7 @@ html[data-bs-theme="dark"],
   display: flex;
   flex-wrap: wrap;
   gap: 0.7rem;
+  margin-top: 1rem;
 }
 
 .portal-pathfinder-actions .portal-button[aria-disabled="true"] {

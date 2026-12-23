@@ -12,7 +12,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <section class="portal-hero" id="home" aria-labelledby="portal-hero-title">
       <div class="container portal-hero-grid">
         <div class="portal-hero-copy">
-          <span class="portal-eyebrow"><i class="bi bi-stars" aria-hidden="true"></i> Free computer science learning</span>
           <h1 id="portal-hero-title">Make computer science <span>make sense.</span></h1>
           <p>
             Clear notes, useful practice, and practical learning paths for your
@@ -22,14 +21,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <a class="portal-button portal-button-primary" href="#academia">
               Find your curriculum <i class="bi bi-arrow-right" aria-hidden="true"></i>
             </a>
-            <a class="portal-button portal-button-secondary" href="#skills">
-              See programming and web skills
-            </a>
-          </div>
-          <div class="portal-hero-highlights" aria-label="Learning resources">
-            <span><i class="bi bi-journal-check" aria-hidden="true"></i> Topic-based notes</span>
-            <span><i class="bi bi-patch-question" aria-hidden="true"></i> Optional practice</span>
-            <span><i class="bi bi-code-slash" aria-hidden="true"></i> Practical skills</span>
           </div>
         </div>
 
@@ -54,9 +45,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <section class="portal-academia" id="academia" aria-labelledby="academia-title">
       <div class="container">
         <header class="portal-section-heading">
-          <span class="portal-eyebrow">A simple place to begin</span>
           <h2 id="academia-title">What are you studying?</h2>
-          <p>Choose your curriculum to open topic-based notes. Optional timed practice is there whenever you feel ready.</p>
         </header>
 
         <div class="portal-pathfinder">
@@ -82,7 +71,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                 <option value="a-level">A Level</option>
               </optgroup>
             </select>
-            <p id="portal-pathfinder-help">Begin with a topic. Your notes remain available, and timed practice is optional.</p>
             <div class="portal-pathfinder-actions">
               <a class="portal-button portal-button-primary" id="portal-notes-link" aria-disabled="true" tabindex="-1">
                 Open study notes
@@ -102,10 +90,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 color-mix(in srgb, #8b5cf6 8%, transparent), transparent 33%), var(--primary-lighter" class="portal-nav-intro portal-nav-intro-instructor" id="instructor" aria-labelledby="instructor-intro-title">
       <div class="container portal-nav-intro-grid">
         <div class="portal-nav-intro-copy">
-          <span class="portal-eyebrow"><i class="bi bi-mortarboard" aria-hidden="true"></i> Meet your guide</span>
           <h2 id="instructor-intro-title">Good learning starts with a good teacher.</h2>
           <p>Meet Awinash Goswami, the computer science educator behind these resources, and learn about his teaching experience and approach.</p>
-          <a class="portal-button portal-button-primary" href="/instructor">Meet your instructor <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          <a class="portal-button portal-button-primary" href="/instructor">Know More <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
         </div>
         <figure class="portal-nav-artwork portal-nav-artwork-instructor">
           <img src="/assets/images/image4.jpeg" alt="Awinash Goswami, computer science educator" width="800" height="800" loading="lazy" />
