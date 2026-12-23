@@ -5,7 +5,7 @@
     "topicStatus": "to-upload"
   },
   "Unit 2": {
-    "title": "Unit 2: Computational Thinking & Algorithms",
+    "title": "Unit 2",
     "pdf": "assets/pdfs/federal-board/9th/unit_2.pdf",
     "topicStatus": "completed",
     "topics": [
@@ -54,7 +54,7 @@
     ]
   },
   "Unit 3": {
-    "title": "Unit 3: Programming Fundamentals",
+    "title": "Unit 3",
     "pdf": "assets/pdfs/federal-board/9th/unit_3.pdf",
     "topicStatus": "completed",
     "topics": [
@@ -117,7 +117,7 @@
     ]
   },
   "Unit 4": {
-    "title": "Unit 4: Data and Analysis",
+    "title": "Unit 4",
     "pdf": "assets/pdfs/federal-board/9th/unit_4.pdf",
     "topicStatus": "completed",
     "topics": [

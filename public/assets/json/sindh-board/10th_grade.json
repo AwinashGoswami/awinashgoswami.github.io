@@ -1,6 +1,6 @@
 {
   "Unit 1": {
-    "title": "Unit 1: Problem Solving and Algorithm Designing",
+    "title": "Unit 1",
     "pdf": "assets/pdfs/sindh-board/10th/unit_1.pdf",
     "topicStatus": "completed",
     "topics": [
@@ -56,7 +56,7 @@
     ]
   },
   "Unit 2": {
-    "title": "Unit 2: Basics of Programming in C++",
+    "title": "Unit 2",
     "pdf": "assets/pdfs/sindh-board/10th/unit_2.pdf",
     "topicStatus": "completed",
     "topics": [
@@ -105,7 +105,7 @@
     ]
   },
   "Unit 3": {
-    "title": "Unit 3: Input/Output Handling in C++",
+    "title": "Unit 3",
     "pdf": "assets/pdfs/sindh-board/10th/unit_3.pdf",
     "topicStatus": "completed",
     "topics": [
@@ -196,7 +196,7 @@
     ]
   },
   "Unit 4": {
-    "title": "Unit 4: Control Structure",
+    "title": "Unit 4",
     "pdf": "assets/pdfs/sindh-board/10th/unit_4.pdf",
     "topicStatus": "completed",
     "topics": [
@@ -245,7 +245,7 @@
     ]
   },
   "Unit 5": {
-    "title": "Unit 5: Functions",
+    "title": "Unit 5",
     "pdf": "assets/pdfs/sindh-board/10th/unit_4.pdf",
     "topicStatus": "completed",
     "topics": [
@@ -259,7 +259,7 @@
     ]
   },
   "Unit 6": {
-    "title": "Unit 6: Digital Logic and Design",
+    "title": "Unit 6",
     "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
     "topicStatus": "completed",
     "topics": [
@@ -273,7 +273,7 @@
     ]
   },
   "Unit 7": {
-    "title": "Unit 7: Introduction to Scratch",
+    "title": "Unit 7",
     "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
     "topicStatus": "completed",
     "topics": [
