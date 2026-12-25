@@ -14,6 +14,7 @@ test("Astro static build outputs all required pages and assets", () => {
     "portal/index.html",
     "classroom/index.html",
     "notes/index.html",
+    "test-preparation/index.html",
     "quiz/index.html",
     "tutorials/index.html",
     "blog/index.html",
@@ -44,6 +45,13 @@ test("Astro generated pages use root-relative links and correct metadata", () =>
   assert.match(notesHtml, /<body[^>]*data-page="notes"/);
   assert.match(notesHtml, /href="\/assets\/css\/notes\.css"/);
 
+  const testPreparationHtml = fs.readFileSync(
+    path.join(dist, "test-preparation/index.html"),
+    "utf8",
+  );
+  assert.match(testPreparationHtml, /<body[^>]*data-page="test-preparation"/);
+  assert.match(testPreparationHtml, /href="\/assets\/css\/test-preparation\.css"/);
+
   const quizHtml = fs.readFileSync(path.join(dist, "quiz/index.html"), "utf8");
   assert.match(quizHtml, /<body[^>]*data-page="cat-quiz"/);
 
@@ -63,6 +71,7 @@ test("Astro generated pages use root-relative links and correct metadata", () =>
 test("Astro assets directory is copied to dist root and PDFs exist", () => {
   assert.ok(fs.existsSync(path.join(dist, "assets/css/home.css")));
   assert.ok(fs.existsSync(path.join(dist, "assets/css/notes.css")));
+  assert.ok(fs.existsSync(path.join(dist, "assets/css/test-preparation.css")));
   assert.ok(fs.existsSync(path.join(dist, "assets/json/posts.json")));
   assert.ok(fs.existsSync(path.join(dist, "assets/json/cambridge/o_level.json")));
   assert.ok(fs.existsSync(path.join(dist, "assets/pdfs/federal-board/9th/unit_2.pdf")));

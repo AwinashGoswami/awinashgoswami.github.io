@@ -17,11 +17,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             Clear notes and practical learning paths for your
             curriculum — brought together by a computer science teacher.
           </p>
-          <div class="portal-hero-actions">
-            <a class="portal-button portal-button-primary" href="#academia">
-              Find your curriculum <i class="bi bi-arrow-right" aria-hidden="true"></i>
-            </a>
-          </div>
         </div>
 
         <figure class="portal-hero-artwork">
@@ -80,14 +75,48 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               </a>
             </div>
           </div>
+          <aside class="portal-pathfinder-guide" aria-label="A simple classroom learning route">
+            <span class="portal-pathfinder-guide-label">A SIMPLE ROUTE</span>
+            <h3>Learn one step at a time</h3>
+            <ol>
+              <li>Choose your curriculum</li>
+              <li>Read the matching study notes</li>
+              <li>Try optional quiz practice</li>
+            </ol>
+          </aside>
         </div>
 
       </div>
     </section>
 
+    <section class="portal-test-prep-section" id="test-prep" aria-labelledby="test-prep-title">
+      <div class="container portal-test-prep-grid">
+        <div class="portal-test-prep-content">
+          <span class="portal-eyebrow">GOVERNMENT JOB TEST PREPARATION</span>
+          <h2 id="test-prep-title">Prepare for computer science questions in public-service exams.</h2>
+          <p>Practice subject-wise MCQs, check your answers instantly, and build confidence one topic at a time.</p>
+          <a class="portal-button portal-button-primary" href="/test-preparation/">
+            Start Test-Prep <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+          </a>
+        </div>
+        <ul class="portal-test-prep-highlights" aria-label="Test-preparation features">
+          <li>
+            <span class="portal-test-prep-highlight-icon" aria-hidden="true"><i class="bi bi-journals"></i></span>
+            <span><strong>Subject-wise practice</strong><small>Focus on one area at a time</small></span>
+          </li>
+          <li>
+            <span class="portal-test-prep-highlight-icon" aria-hidden="true"><i class="bi bi-list-ol"></i></span>
+            <span><strong>10 questions per page</strong><small>Short, manageable practice sets</small></span>
+          </li>
+          <li>
+            <span class="portal-test-prep-highlight-icon" aria-hidden="true"><i class="bi bi-check2-circle"></i></span>
+            <span><strong>Instant answer feedback</strong><small>See your choice as you practice</small></span>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-    <section style="background: radial-gradient(ellipse at 10% 85%,
-color-mix(in srgb, #8b5cf6 8%, transparent), transparent 33%), var(--primary-lighter" class="portal-nav-intro portal-nav-intro-instructor" id="instructor" aria-labelledby="instructor-intro-title">
+    <section class="portal-nav-intro portal-nav-intro-instructor" id="instructor" aria-labelledby="instructor-intro-title">
       <div class="container portal-nav-intro-grid">
         <div class="portal-nav-intro-copy">
           <h2 id="instructor-intro-title">Good learning starts with a good teacher.</h2>

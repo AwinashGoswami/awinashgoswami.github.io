@@ -180,6 +180,15 @@ const classroomPathways = [
           )}
           <li class="nav-item">
             <a
+              class={`nav-link ${activeNav === "test-prep" ? "active" : ""}`}
+              href={isPortalHome ? "#test-prep" : "/test-preparation/"}
+              data-navpage="test-prep"
+            >
+              Test-Prep
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
               class={`nav-link ${activeNav === "instructor" ? "active" : ""}`}
               href={isPortalHome ? "#instructor" : "/instructor"}
               data-navpage="instructor"
@@ -376,6 +385,7 @@ const classroomPathways = [
           { id: "home", nav: "home" },
           { id: "academia", nav: "classroom" },
           { id: "skills", nav: "classroom" },
+          { id: "test-prep", nav: "test-prep" },
           { id: "instructor", nav: "instructor" },
         ];
         var current = "home";

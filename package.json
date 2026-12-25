@@ -8,9 +8,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node --test",
+    "test": "node --test tests/astro-dist.test.js tests/site-architecture.test.js",
     "test:data": "node --test --test-name-pattern=\"course data|quiz question|Federal 9th|books only|classroom configuration\" tests/site-architecture.test.js",
-    "test:smoke": "node --test --test-name-pattern=\"Astro|static pages|assets\""
+    "test:smoke": "node --test --test-name-pattern=\"Astro|static pages|assets\" tests/astro-dist.test.js tests/site-architecture.test.js"
   },
   "dependencies": {
     "astro": "^7.5.3",

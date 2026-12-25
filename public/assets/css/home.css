@@ -2913,8 +2913,8 @@ html[data-bs-theme="dark"],
 
 .portal-section-heading {
   max-width: 680px;
-  margin: 0 auto 2.25rem;
-  text-align: center;
+  margin: 0 0 2.25rem;
+  text-align: left;
 }
 
 .portal-section-heading h2 {
@@ -2934,15 +2934,51 @@ html[data-bs-theme="dark"],
 
 .portal-pathfinder {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1.2fr) minmax(300px, 0.8fr);
   gap: 1.25rem;
-  max-width: 860px;
-  margin: 0 auto;
+  max-width: none;
+  align-items: center;
+  margin: 0;
   padding: clamp(1.25rem, 3vw, 2rem);
   border: 1px solid var(--border);
   border-radius: 22px;
   background: var(--white);
   box-shadow: var(--portal-card-shadow);
+}
+
+.portal-pathfinder-guide {
+  padding: 1.25rem 1.35rem;
+  border-radius: 15px;
+  background: var(--primary-lighter);
+}
+
+.portal-pathfinder-guide-label {
+  color: var(--primary);
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+}
+
+.portal-pathfinder-guide h3 {
+  margin: 0.45rem 0 0.7rem;
+  color: var(--text-dark);
+  font-size: 1.12rem;
+  font-weight: 750;
+}
+
+.portal-pathfinder-guide ol {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.portal-pathfinder-guide li::marker {
+  color: var(--primary);
+  font-weight: 750;
 }
 
 .portal-pathfinder-icon {
@@ -3413,6 +3449,19 @@ html[data-bs-theme="dark"],
   .portal-nav-intro h2 {
     font-size: clamp(2.15rem, 4.5vw, 3rem);
   }
+
+  .portal-pathfinder {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .portal-pathfinder-guide {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--border);
+    padding: 1.15rem 0 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
 }
 
 @media (max-width: 767.98px) {
@@ -3450,6 +3499,20 @@ html[data-bs-theme="dark"],
 
   .portal-pathfinder {
     grid-template-columns: 1fr;
+  }
+
+  .portal-test-prep-highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .portal-section-heading {
+    margin-right: auto;
+    margin-left: auto;
+    text-align: center;
+  }
+
+  .portal-pathfinder {
+    margin-inline: auto;
   }
 
   .portal-nav-intro {
@@ -3531,6 +3594,121 @@ html[data-bs-theme="dark"],
 
   .portal-pathfinder-actions {
     flex-direction: column;
+  }
+}
+
+.portal-test-prep-section {
+  scroll-margin-top: 6.5rem;
+  padding: clamp(4rem, 7vw, 6rem) 0;
+  background: var(--primary-lighter);
+}
+
+.portal-test-prep-content {
+  max-width: 760px;
+  margin: 0;
+  text-align: left;
+}
+
+.portal-test-prep-content h2 {
+  max-width: 22ch;
+  margin: 0.9rem 0 0.85rem;
+  color: var(--text-dark);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.portal-test-prep-content p {
+  max-width: 600px;
+  margin: 0 0 1.5rem;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.portal-test-prep-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.8fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.portal-test-prep-highlights {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: var(--portal-card-shadow);
+  list-style: none;
+}
+
+.portal-test-prep-highlights li {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+}
+
+.portal-test-prep-highlights li + li {
+  border-top: 1px solid var(--border);
+}
+
+.portal-test-prep-highlight-icon {
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--primary-lighter);
+  color: var(--primary);
+  font-size: 1.1rem;
+}
+
+.portal-test-prep-highlights strong,
+.portal-test-prep-highlights small {
+  display: block;
+}
+
+.portal-test-prep-highlights strong {
+  color: var(--text-dark);
+  font-size: 0.9rem;
+}
+
+.portal-test-prep-highlights small {
+  margin-top: 0.15rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .portal-test-prep-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portal-test-prep-highlights {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767.98px) {
+  .portal-test-prep-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portal-test-prep-content {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .portal-test-prep-content h2,
+  .portal-test-prep-content p {
+    margin-right: auto;
+    margin-left: auto;
   }
 }
 

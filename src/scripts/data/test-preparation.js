@@ -1,0 +1,158 @@
+globalThis.TEST_PREP_SUBJECTS = [
+  {
+    id: "computer-fundamentals",
+    title: "Computer Fundamentals",
+    questions: [
+      {
+        q: "Which component performs arithmetic and logical operations?",
+        opts: ["Control Unit", "Arithmetic Logic Unit", "Cache Unit", "Power Supply"],
+        ans: 1,
+        explanation: "The Arithmetic Logic Unit (ALU) performs arithmetic calculations and logical comparisons.",
+      },
+      {
+        q: "Which type of memory loses its contents when power is switched off?",
+        opts: ["ROM", "Flash memory", "RAM", "SSD"],
+        ans: 2,
+        explanation: "RAM is volatile memory, so its contents are lost when power is removed.",
+      },
+      {
+        q: "What is the main purpose of an operating system?",
+        opts: ["Designing web pages", "Managing computer resources", "Manufacturing processors", "Compressing every file"],
+        ans: 1,
+        explanation: "An operating system manages hardware and software resources and provides services to applications.",
+      },
+      {
+        q: "Which number system uses the digits 0 through 9 and A through F?",
+        opts: ["Binary", "Octal", "Decimal", "Hexadecimal"],
+        ans: 3,
+        explanation: "Hexadecimal is base 16 and uses 0–9 plus A–F to represent its sixteen digit values.",
+      },
+      {
+        q: "How many bits are in one byte?",
+        opts: ["4", "8", "16", "32"],
+        ans: 1,
+        explanation: "A byte consists of 8 bits.",
+      },
+      {
+        q: "Which device is primarily used to convert a paper document into a digital image?",
+        opts: ["Plotter", "Scanner", "Speaker", "Projector"],
+        ans: 1,
+        explanation: "A scanner captures a paper document or image and converts it into digital data.",
+      },
+      {
+        q: "Which of these is an example of system software?",
+        opts: ["Spreadsheet", "Presentation", "Operating system", "Photo editor"],
+        ans: 2,
+        explanation: "An operating system is system software that manages hardware and supports application software.",
+      },
+      {
+        q: "What does CPU stand for?",
+        opts: ["Central Processing Unit", "Computer Program Utility", "Core Peripheral Unit", "Central Power Utility"],
+        ans: 0,
+        explanation: "CPU stands for Central Processing Unit, the processor that executes instructions.",
+      },
+      {
+        q: "Which storage device has no moving mechanical parts?",
+        opts: ["Magnetic tape", "Hard disk drive", "Solid-state drive", "Floppy disk"],
+        ans: 2,
+        explanation: "An SSD stores data in flash memory and has no spinning platters or moving read/write heads.",
+      },
+      {
+        q: "Which software translates a high-level program into machine code before execution?",
+        opts: ["Compiler", "Text editor", "Device driver", "File manager"],
+        ans: 0,
+        explanation: "A compiler translates a program from a high-level language into a lower-level executable form.",
+      },
+      {
+        q: "Which memory is generally the fastest and closest to the CPU?",
+        opts: ["Optical disc", "Cache memory", "Hard disk", "USB flash drive"],
+        ans: 1,
+        explanation: "Cache memory is a small, high-speed memory located close to the CPU for frequently used data.",
+      },
+      {
+        q: "What is the primary purpose of a device driver?",
+        opts: ["Create user documents", "Allow the operating system to communicate with a device", "Protect a computer from all malware", "Increase internet bandwidth"],
+        ans: 1,
+        explanation: "A device driver lets the operating system communicate with and control a particular hardware device.",
+      },
+    ],
+  },
+  {
+    id: "networking",
+    title: "Networking & Internet",
+    questions: [
+      {
+        q: "Which device forwards data between different IP networks?",
+        opts: ["Hub", "Router", "Repeater", "Bridge"],
+        ans: 1,
+        explanation: "A router forwards packets between networks using their IP addresses.",
+      },
+      {
+        q: "Which protocol is primarily used to transfer web pages securely?",
+        opts: ["FTP", "HTTP", "HTTPS", "SMTP"],
+        ans: 2,
+        explanation: "HTTPS is HTTP protected by TLS encryption, securing data exchanged with a website.",
+      },
+      {
+        q: "What is the main function of DNS?",
+        opts: ["Assign MAC addresses", "Translate domain names to IP addresses", "Encrypt stored files", "Measure network speed"],
+        ans: 1,
+        explanation: "DNS resolves human-readable domain names to the IP addresses used to reach network hosts.",
+      },
+      {
+        q: "How many layers are in the OSI reference model?",
+        opts: ["4", "5", "7", "8"],
+        ans: 2,
+        explanation: "The OSI reference model has seven layers, from Physical through Application.",
+      },
+      {
+        q: "Which protocol provides reliable, connection-oriented data delivery?",
+        opts: ["UDP", "IP", "TCP", "ARP"],
+        ans: 2,
+        explanation: "TCP establishes a connection and provides ordered, reliable delivery with error recovery.",
+      },
+      {
+        q: "Which address is used to identify a network interface on a local network?",
+        opts: ["URL", "MAC address", "Domain name", "Port number"],
+        ans: 1,
+        explanation: "A MAC address identifies a network interface at the data-link layer on a local network.",
+      },
+      {
+        q: "Which topology connects each device to a central switch or hub?",
+        opts: ["Ring", "Bus", "Star", "Mesh"],
+        ans: 2,
+        explanation: "In a star topology, each device has a connection to a central networking device.",
+      },
+      {
+        q: "Which service automatically assigns IP configuration to network clients?",
+        opts: ["DHCP", "DNS", "SMTP", "SSH"],
+        ans: 0,
+        explanation: "DHCP automatically leases IP addresses and related network settings to clients.",
+      },
+      {
+        q: "Which protocol is commonly used to send email between mail servers?",
+        opts: ["POP3", "IMAP", "SMTP", "SNMP"],
+        ans: 2,
+        explanation: "SMTP is the standard protocol commonly used to send and relay email.",
+      },
+      {
+        q: "What does bandwidth describe in a data communication channel?",
+        opts: ["The physical length of a cable", "The maximum data-carrying capacity", "The number of connected users only", "The delay for one packet"],
+        ans: 1,
+        explanation: "Bandwidth describes a channel's data-carrying capacity, usually measured in bits per second.",
+      },
+      {
+        q: "Which protocol is commonly used to securely access a remote command-line system?",
+        opts: ["Telnet", "SSH", "TFTP", "HTTP"],
+        ans: 1,
+        explanation: "SSH provides encrypted remote login and command execution.",
+      },
+      {
+        q: "What is the purpose of a subnet mask in IPv4?",
+        opts: ["Separate the network and host portions of an address", "Encrypt an IP packet", "Translate a domain name", "Select an email server"],
+        ans: 0,
+        explanation: "A subnet mask indicates which bits of an IPv4 address identify the network and which identify the host.",
+      },
+    ],
+  },
+];

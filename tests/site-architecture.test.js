@@ -139,6 +139,43 @@ test("every quiz question has four valid choices and a valid answer index", () =
   }
 });
 
+test("government job test preparation has paginated subject question banks", () => {
+  const { TEST_PREP_SUBJECTS } = loadDataModules([
+    "src/scripts/data/test-preparation.js",
+  ]);
+  assert.ok(TEST_PREP_SUBJECTS.length >= 2);
+
+  for (const subject of TEST_PREP_SUBJECTS) {
+    assert.ok(subject.id);
+    assert.ok(subject.title);
+    assert.ok(subject.questions.length > 10, `${subject.title} should paginate`);
+    for (const [index, question] of subject.questions.entries()) {
+      assert.equal(typeof question.q, "string", `${subject.id} question ${index + 1}`);
+      assert.equal(question.opts.length, 4, `${subject.id} question ${index + 1}`);
+      assert.ok(question.explanation, `${subject.id} question ${index + 1} needs an explanation`);
+      assert.ok(
+        Number.isInteger(question.ans) &&
+          question.ans >= 0 &&
+          question.ans < question.opts.length,
+        `${subject.id} question ${index + 1} has an invalid answer index`,
+      );
+    }
+  }
+
+  const pageSource = fs.readFileSync(
+    path.join(root, "src/scripts/pages/test-preparation.js"),
+    "utf8",
+  );
+  assert.match(pageSource, /const PAGE_SIZE = 10/);
+  assert.match(pageSource, /aria-current="page"/);
+  assert.match(pageSource, /question\.explanation/);
+  assert.match(pageSource, /classList\.toggle\('is-correct'/);
+  assert.match(pageSource, /classList\.toggle\('is-incorrect'/);
+  assert.match(pageSource, /querySelector\('\[role="status"\]'\)/);
+  assert.doesNotMatch(pageSource, /Check answer|test-prep-check/);
+  assert.doesNotMatch(pageSource, /PAKISTAN GOVERNMENT JOBS|TEST PREPARATION · COMPUTER SCIENCE/);
+});
+
 test("Federal 9th step-count answer keys remain C: 4 and B: 6", () => {
   const { QUIZZES } = loadDataModules(["src/scripts/data/quizzes.js"]);
   const questions = QUIZZES["9th-federal-board"];
@@ -341,6 +378,12 @@ test("Astro learning features have direct static pages with route-specific data 
   assert.match(homePage, /\/notes\?level=/);
   assert.doesNotMatch(homePage, /university/i);
   assert.match(homePage, /id="instructor"/);
+  assert.match(homePage, /Good learning starts with a good teacher/);
+  assert.match(homePage, /id="test-prep"/);
+  assert.match(homePage, /Prepare for computer science questions in public-service exams/);
+  assert.match(homePage, /href="\/test-preparation\/"/);
+  assert.match(homePage, /class="portal-pathfinder-guide"/);
+  assert.match(homePage, /class="portal-test-prep-highlights"/);
   assert.match(homePage, /src="\/assets\/images\/cs-study\.png"/);
   assert.match(homePage, /alt="Illustration of a student studying at a computer desk"/);
   assert.match(homePage, /width="800" height="600"/);
@@ -367,9 +410,9 @@ test("Astro learning features have direct static pages with route-specific data 
 
 test("Astro static site shell renders brand and navigation items", () => {
   const homeHtml = fs.readFileSync(path.join(dist, "index.html"), "utf8");
-  const navItems = [...homeHtml.matchAll(/data-navpage="(home|classroom|instructor)"/g)]
+  const navItems = [...homeHtml.matchAll(/data-navpage="(home|classroom|instructor|test-prep)"/g)]
     .map((match) => match[1]);
-  assert.deepEqual(navItems, ["home", "classroom", "instructor"]);
+  assert.deepEqual(navItems, ["home", "classroom", "test-prep", "instructor"]);
   assert.doesNotMatch(homeHtml, /data-navpage="(books|blog|glossary)"/);
   assert.doesNotMatch(homeHtml, /ADMIN_PASS|showBlogAdmin|publishToGitHub|btn-admin/);
   assert.equal(fs.existsSync(path.join(dist, "admin.html")), false);
@@ -484,6 +527,7 @@ test("shared navigation links directly to every classroom and book cards stay un
   assert.match(builtHome, /\/notes\?level=/);
   assert.doesNotMatch(builtHome, /university/i);
   assert.match(builtHome, /href="#academia" data-navpage="classroom"/);
+  assert.match(builtHome, /href="#test-prep" data-navpage="test-prep"/);
   assert.doesNotMatch(builtHome, /id="classroomsDropdown"/);
   const builtBooks = fs.readFileSync(path.join(dist, "books/index.html"), "utf8");
   assert.match(builtBooks, /id="classroomsDropdown"/);
