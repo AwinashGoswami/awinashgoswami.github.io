@@ -40,6 +40,7 @@ import '../data/test-preparation.js';
           type="radio"
           name="${questionId}"
           value="${optionIndex}"
+          aria-describedby="${questionId}-feedback"
         />
         <span class="test-prep-choice-letter" aria-hidden="true">${String.fromCharCode(65 + optionIndex)}</span>
         <span>${escape(option)}</span>
@@ -47,12 +48,30 @@ import '../data/test-preparation.js';
     `).join('');
 
     return `
-      <fieldset class="test-prep-question" data-question-index="${startIndex + index}">
-        <legend><span>Question ${questionNumber}</span>${escape(question.q)}</legend>
-        <div class="test-prep-choices">${choices}</div>
-        <span class="visually-hidden" id="${questionId}-feedback" role="status" aria-live="polite"></span>
-      </fieldset>
+      <article class="test-prep-question" data-question-index="${startIndex + index}">
+        <h2 class="test-prep-question-title" id="${questionId}-title">
+          <span>Question ${questionNumber}</span>
+          <span>${escape(question.q)}</span>
+        </h2>
+        <div class="test-prep-question-answers">
+          <div class="test-prep-choices" role="radiogroup" aria-labelledby="${questionId}-title">${choices}</div>
+          <span class="visually-hidden" id="${questionId}-feedback" role="status" aria-live="polite"></span>
+        </div>
+      </article>
     `;
+  }
+
+  function renderQuestionRows() {
+    const rows = [];
+    for (let index = 0; index < questions.length; index += 2) {
+      rows.push(`
+        <div class="test-prep-question-row">
+          ${renderQuestion(questions[index], index)}
+          ${questions[index + 1] ? renderQuestion(questions[index + 1], index + 1) : ''}
+        </div>
+      `);
+    }
+    return rows.join('');
   }
 
   function renderPagination() {
@@ -111,7 +130,7 @@ import '../data/test-preparation.js';
             Showing questions ${startIndex + 1}–${startIndex + questions.length} of ${subject.questions.length}
           </div>
           <div class="test-prep-question-list">
-            ${questions.map(renderQuestion).join('')}
+            ${renderQuestionRows()}
           </div>
           ${renderPagination()}
         </section>

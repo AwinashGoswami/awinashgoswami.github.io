@@ -4,7 +4,7 @@ globalThis.TEST_PREP_SUBJECTS = [
     title: "Computer Fundamentals",
     questions: [
       {
-        q: "Which component performs arithmetic and logical operations?",
+        q: "A program asks the processor to add two values, compare the result with a limit, and decide whether to continue. Which CPU component performs the arithmetic and logical operations?",
         opts: ["Control Unit", "Arithmetic Logic Unit", "Cache Unit", "Power Supply"],
         ans: 1,
         explanation: "The Arithmetic Logic Unit (ALU) performs arithmetic calculations and logical comparisons.",
