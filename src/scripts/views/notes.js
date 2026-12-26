@@ -18,7 +18,7 @@ globalThis.NotesView = {
               <i class="bi bi-list me-2" aria-hidden="true"></i>Topics
             </button>
             
-            <article class="topic-panel" aria-live="polite">
+            <article class="topic-panel" aria-live="polite" style="margin-top: 10px;">
               <div id="topic-content"></div>
             </article>
             <header class="content-header">
