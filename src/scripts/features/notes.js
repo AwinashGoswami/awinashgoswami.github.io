@@ -213,7 +213,13 @@ function buildSidebar(sections) {
     section.topics.forEach((topic) => {
       if (typeof topic === "string") {
         const noteData = currentNotes[topic];
-        if (Array.isArray(noteData && noteData.topics) && noteData.topics.length) {
+        if (resolveTopicPdfUrl(noteData)) {
+          addTopicItem(
+            { key: topic, title: noteData.title || topic, data: noteData },
+            topicList,
+            "sidebar-unit-item",
+          );
+        } else if (Array.isArray(noteData && noteData.topics) && noteData.topics.length) {
           const nestedTopics = noteData.topics.map((nestedTopic) => {
             if (typeof nestedTopic === "string") {
               return {
@@ -286,7 +292,7 @@ function addTopicGroup(topic, container, expanded = true) {
   container.appendChild(topicGroup);
 }
 
-function addTopicItem(topic, container) {
+function addTopicItem(topic, container, additionalClass = "") {
   const topicKey = typeof topic === "string" ? topic : (topic.key || topic.title);
   const topicLabel = typeof topic === "string" ? topic : (topic.title || topic.key);
   const topicEntry = {
@@ -299,7 +305,7 @@ function addTopicItem(topic, container) {
   currentTopicList.push(topicEntry);
   const item = document.createElement("button");
   item.type = "button";
-  item.className = "topic-item";
+  item.className = `topic-item${additionalClass ? ` ${additionalClass}` : ""}`;
   item.dataset.topic = topicKey;
   item.dataset.topicId = topicEntry.id;
   item.setAttribute("aria-current", "false");
@@ -696,19 +702,6 @@ function renderTopic() {
 
   const pdfUrl = resolveTopicPdfUrl(topicData);
 
-  if (typeof topicData.content === "string" && topicData.content.trim()) {
-    CSHtml.replaceContents(
-      topicContent,
-      NotesView.renderTextContent(
-        topicData.content,
-        pdfUrl ? toAbsolutePdfUrl(pdfUrl) : "",
-      ),
-    );
-    addResponsiveTableLabels(topicContent);
-    updateTopicNavigation();
-    return;
-  }
-
   if (pdfUrl) {
     isPdfResourceAvailable(pdfUrl).then((available) => {
       if (requestId !== pdfRequestId || currentTopic !== requestedTopic) {
@@ -734,6 +727,12 @@ function renderTopic() {
         showPdfUnavailableMessage();
       }
     });
+  } else if (typeof topicData.content === "string" && topicData.content.trim()) {
+    CSHtml.replaceContents(
+      topicContent,
+      NotesView.renderTextContent(topicData.content),
+    );
+    addResponsiveTableLabels(topicContent);
   } else {
     showPdfUnavailableMessage();
   }

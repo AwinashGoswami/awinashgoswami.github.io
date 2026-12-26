@@ -1049,6 +1049,15 @@ body[data-page="notes"] #site-header .navbar {
   transform: none;
 }
 
+.notes-app .sidebar-unit-item {
+  justify-content: flex-start;
+  margin: 0;
+  padding: 0.55rem 0.75rem 0.45rem 1rem;
+  border-radius: 0;
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
 .notes-app .topic-item:hover {
   background: var(--primary-lighter);
   color: var(--primary);
@@ -1103,6 +1112,8 @@ body[data-page="notes"] #site-header .navbar {
 
 .notes-app .topic-navigation {
   display: flex;
+  width: 100%;
+  justify-content: space-between;
   gap: 0.55rem;
 }
 
