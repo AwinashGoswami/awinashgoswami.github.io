@@ -727,12 +727,6 @@ function renderTopic() {
         showPdfUnavailableMessage();
       }
     });
-  } else if (typeof topicData.content === "string" && topicData.content.trim()) {
-    CSHtml.replaceContents(
-      topicContent,
-      NotesView.renderTextContent(topicData.content),
-    );
-    addResponsiveTableLabels(topicContent);
   } else {
     showPdfUnavailableMessage();
   }
@@ -783,106 +777,6 @@ function syncSidebarToTopic(topicKey) {
   } else if (itemBounds.bottom > containerBounds.bottom) {
     scrollContainer.scrollTop += itemBounds.bottom - containerBounds.bottom;
   }
-}
-
-function addResponsiveTableLabels(contentRoot) {
-  contentRoot.querySelectorAll(".study-note-content table").forEach((table) => {
-    if (!table.parentElement?.classList.contains("table-responsive")) {
-      const wrapper = document.createElement("div");
-      wrapper.className = "table-responsive study-note-table-wrap";
-      wrapper.setAttribute("tabindex", "0");
-      wrapper.setAttribute("aria-label", "Scrollable table");
-      table.parentNode.insertBefore(wrapper, table);
-      wrapper.appendChild(table);
-    }
-
-    table.removeAttribute("style");
-    table.querySelectorAll("[style]").forEach((cell) => cell.removeAttribute("style"));
-    table.classList.add(
-      "table",
-      "table-bordered",
-      "table-sm",
-      "align-middle",
-      "study-note-table",
-    );
-    table.classList.remove("table-hover");
-
-    const headerRow = table.querySelector("thead tr:last-child")
-      || Array.from(table.rows).find((row) =>
-        Array.from(row.cells).some((cell) => cell.tagName === "TH")
-      );
-    if (!headerRow) return;
-
-    const labels = Array.from(headerRow.cells, (cell) => cell.textContent.trim());
-    const bodyRows = Array.from(table.rows).filter((row) => row !== headerRow);
-    if (!labels.length || !bodyRows.length) return;
-
-    table.classList.add("study-note-table-responsive");
-    table.setAttribute("role", "table");
-    table.querySelectorAll("thead, tbody, tfoot").forEach((group) => {
-      group.setAttribute("role", "rowgroup");
-    });
-    const rowGroups = [];
-    const occupiedUntil = [];
-    const rows = Array.from(table.rows);
-    rows.forEach((row, rowIndex) => {
-      row.setAttribute("role", "row");
-      if (row === headerRow) {
-        Array.from(row.cells).forEach((cell) => {
-          cell.setAttribute("role", "columnheader");
-        });
-        return;
-      }
-
-      const activeGroups = rowGroups
-        .filter((group) => group.column === 0 && group.endRow > rowIndex)
-        .map((group) => group.label);
-      let columnIndex = 0;
-      Array.from(row.cells).forEach((cell) => {
-        while (occupiedUntil[columnIndex] > rowIndex) {
-          columnIndex += 1;
-        }
-
-        const columnSpan = cell.colSpan || 1;
-        const rowSpan = cell.rowSpan || 1;
-        const label = labels
-          .slice(columnIndex, columnIndex + columnSpan)
-          .filter(Boolean)
-          .join(" / ");
-
-        if (cell.tagName === "TH") {
-          cell.setAttribute(
-            "role",
-            cell.scope === "row" || cell.scope === "rowgroup" ? "rowheader" : "columnheader",
-          );
-          if (cell.scope === "rowgroup") {
-            const groupLabel = cell.textContent.trim();
-            if (groupLabel) activeGroups.push(groupLabel);
-            if (rowSpan > 1) {
-              rowGroups.push({
-                column: columnIndex,
-                endRow: rowIndex + rowSpan,
-                label: groupLabel,
-              });
-            }
-          } else if (label) {
-            cell.dataset.label = label;
-          }
-        } else {
-          cell.setAttribute("role", "cell");
-          if (label) cell.dataset.label = label;
-        }
-
-        for (let offset = 0; offset < columnSpan; offset += 1) {
-          occupiedUntil[columnIndex + offset] = rowIndex + rowSpan;
-        }
-        columnIndex += columnSpan;
-      });
-      if (activeGroups.length) {
-        row.dataset.rowGroup = activeGroups.join(" / ");
-      }
-    });
-  });
 }
 
 function updateTopicNavigation() {
