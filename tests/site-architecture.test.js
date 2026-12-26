@@ -282,53 +282,39 @@ test("classroom and quiz breadcrumbs link Home to the site root", () => {
   }
 });
 
-test("PDF-backed classroom units expose their subtopics as note entries", () => {
+test("Study Notes course data stores PDFs without duplicate HTML bodies", () => {
   const jsonRoot = path.join(root, "public", "assets", "json");
-  let convertedUnits = 0;
+  let noteFiles = 0;
+  let pdfUnits = 0;
 
-  for (const board of ["sindh-board", "federal-board"]) {
-    const boardPath = path.join(jsonRoot, board);
-    for (const file of fs.readdirSync(boardPath).filter((name) => name.endsWith(".json"))) {
-      const notes = JSON.parse(fs.readFileSync(path.join(boardPath, file), "utf8"));
+  for (const collection of ["cambridge", "sindh-board", "federal-board"]) {
+    const collectionPath = path.join(jsonRoot, collection);
+    for (const file of fs.readdirSync(collectionPath).filter((name) => name.endsWith(".json"))) {
+      const notes = JSON.parse(fs.readFileSync(path.join(collectionPath, file), "utf8"));
+      noteFiles += 1;
+
+      function assertNoEmbeddedHtml(value, location = file) {
+        if (!value || typeof value !== "object") return;
+        for (const [key, nestedValue] of Object.entries(value)) {
+          assert.notEqual(key, "content", `${location} should not store duplicate HTML note content`);
+          assertNoEmbeddedHtml(nestedValue, `${location}.${key}`);
+        }
+      }
+
+      assertNoEmbeddedHtml(notes);
+
+      if (collection === "cambridge") continue;
       for (const [unit, unitData] of Object.entries(notes)) {
-        if (!/^Unit \d+$/.test(unit) || !unitData.pdf || !Array.isArray(unitData.topics)) {
-          continue;
-        }
-
-        assert.ok(unitData.topics.length > 0, `${file} ${unit} should have subtopics`);
-        convertedUnits += 1;
-        for (const topic of unitData.topics) {
-          const key = typeof topic === "string" ? topic : (topic.key || topic.title);
-          const entry = typeof topic === "string"
-            ? notes[key]
-            : (notes[topic.key] || notes[topic.title] || topic);
-          assert.ok(entry, `${file} ${unit} references missing topic ${key}`);
-          assert.equal(typeof entry.title, "string", `${file} ${key} needs a title`);
-          assert.equal(typeof entry.content, "string", `${file} ${key} needs HTML note content`);
-          assert.match(entry.content, /<[a-z][^>]*>/i, `${file} ${key} should use HTML tags`);
-          assert.equal(Object.hasOwn(entry, "pdfContent"), false);
-          assert.equal(entry.pdf || unitData.pdf, unitData.pdf, `${file} ${key} should retain its PDF`);
-        }
+        if (!/^Unit \d+$/.test(unit) || !unitData.pdf) continue;
+        assert.equal(typeof unitData.title, "string", `${file} ${unit} should retain its title`);
+        assert.match(unitData.pdf, /\.pdf$/i, `${file} ${unit} should retain its PDF`);
+        pdfUnits += 1;
       }
     }
   }
 
-  assert.ok(convertedUnits > 0);
-
-  const sindhNinth = JSON.parse(
-    fs.readFileSync(path.join(jsonRoot, "sindh-board", "9th_grade.json"), "utf8"),
-  );
-  const nestedEvolution = sindhNinth["Unit 1"].topics.find(
-    (topic) => topic.title === "Evolution of Computers",
-  );
-  const nestedClassification = sindhNinth["Unit 1"].topics.find(
-    (topic) => topic.title === "Classification of Computers",
-  );
-  assert.match(nestedEvolution.content, /Computers evolved across three main eras/);
-  assert.equal(Object.hasOwn(nestedEvolution, "pdfContent"), false);
-  assert.match(nestedClassification.content, /Computers are classified in different ways/);
-  assert.match(nestedClassification.content, /General-purpose computers are designed/);
-  assert.equal(Object.hasOwn(nestedClassification, "pdfContent"), false);
+  assert.ok(noteFiles > 0);
+  assert.ok(pdfUnits > 0);
 });
 
 test("Astro learning features have direct static pages with route-specific data in dist", () => {
