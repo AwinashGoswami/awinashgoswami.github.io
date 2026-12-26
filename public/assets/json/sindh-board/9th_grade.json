@@ -1,237 +1,30 @@
 {
   "Unit 1": {
     "title": "Unit 1",
-    "pdf": "assets/pdfs/sindh-board/9th/unit_1.pdf",
-    "topicStatus": "completed",
-    "topics": [
-      {
-        "title": "Introduction to Computers",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_1.pdf",
-        "key": "INTRODUCTION"
-      },
-      {
-        "title": "Evolution of Computers",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_1.pdf",
-        "key": "EVOLUTION OVERVIEW"
-      },
-      {
-        "title": "Mechanical Era (Dark Age)",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_1.pdf",
-        "key": "MECHANICAL ERA"
-      },
-      {
-        "title": "Electro-Mechanical Era (Middle Age)",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_1.pdf",
-        "key": "ELECTRO MECHANICAL ERA"
-      },
-      {
-        "title": "Electronic Era: The Five Generations",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_1.pdf",
-        "key": "FIVE GENERATIONS"
-      },
-      {
-        "title": "Classification of Computers",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_1.pdf",
-        "key": "CLASSIFICATION"
-      },
-      {
-        "title": "Role of Computer",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_1.pdf",
-        "key": "ROLE"
-      },
-      {
-        "title": "Careers in IT Field",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_1.pdf",
-        "key": "CAREERS"
-      },
-      {
-        "title": "Computer Hardware",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_1.pdf",
-        "key": "HARDWARE SYSTEM UNIT"
-      },
-      {
-        "title": "Input and Output Devices",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_1.pdf",
-        "key": "INPUT OUTPUT"
-      },
-      {
-        "title": "Basic Operations of a Computer",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_1.pdf",
-        "key": "OPERATIONS"
-      },
-      {
-        "title": "Computer Software",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_1.pdf",
-        "key": "SOFTWARE"
-      }
-    ]
+    "pdf": "assets/pdfs/sindh-board/9th/unit_1.pdf"
   },
   "Unit 2": {
     "title": "Unit 2",
-    "pdf": "assets/pdfs/sindh-board/9th/unit_2.pdf",
-    "topicStatus": "completed",
-    "topics": [
-      {
-        "title": "Introduction to Operating System",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_2.pdf",
-        "key": "INTRODUCTION"
-      },
-      {
-        "title": "Functions of Operating System",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_2.pdf",
-        "key": "FUNCTIONS"
-      },
-      {
-        "title": "Types of Interface: CLI vs. GUI",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_2.pdf",
-        "key": "INTERFACES"
-      },
-      {
-        "title": "Types of Operating Systems",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_2.pdf",
-        "key": "TYPES OF OS"
-      }
-    ]
+    "pdf": "assets/pdfs/sindh-board/9th/unit_2.pdf"
   },
   "Unit 3": {
     "title": "Unit 3",
-    "pdf": "assets/pdfs/sindh-board/9th/unit_3.pdf",
-    "topicStatus": "completed",
-    "topics": [
-      {
-        "title": "MS Word",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_3.pdf",
-        "key": "MS Word"
-      },
-      {
-        "title": "MS Excel",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_3.pdf",
-        "key": "MS Excel"
-      }
-    ]
+    "pdf": "assets/pdfs/sindh-board/9th/unit_3.pdf"
   },
   "Unit 4": {
     "title": "Unit 4",
-    "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
-    "topicStatus": "completed",
-    "topics": [
-      {
-        "title": "Basics and Terminologies of Data Communication",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
-        "key": "BASICS"
-      },
-      {
-        "title": "Components of a Communication System",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
-        "key": "COMPONENTS"
-      },
-      {
-        "title": "Properties of a Good Communication System",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
-        "key": "PROPERTIES"
-      },
-      {
-        "title": "Transmission Media",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
-        "key": "TRANSMISSION MEDIA"
-      },
-      {
-        "title": "Transmission Impairments",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
-        "key": "IMPAIRMENTS"
-      },
-      {
-        "title": "Communication Devices",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
-        "key": "COMMUNICATION DEVICES"
-      },
-      {
-        "title": "Basics and Types of Computer Networks",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
-        "key": "NETWORKS"
-      },
-      {
-        "title": "Fundamentals of Topologies",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
-        "key": "TOPOLOGIES"
-      },
-      {
-        "title": "Network Architecture: OSI Model",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
-        "key": "OSI MODEL"
-      },
-      {
-        "title": "Network Architecture: TCP/IP Model",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
-        "key": "TCP IP MODEL"
-      },
-      {
-        "title": "TCP vs. UDP (Transport Layer Protocols)",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
-        "key": "TCP VS UDP"
-      },
-      {
-        "title": "Comparison: OSI vs. TCP/IP",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
-        "key": "OSI VS TCP IP"
-      },
-      {
-        "title": "Physical vs. Logical Address",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
-        "key": "ADDRESSES"
-      },
-      {
-        "title": "IPv4 Address",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
-        "key": "IPV4"
-      }
-    ]
+    "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf"
   },
   "Unit 5": {
     "title": "Unit 5",
-    "pdf": "assets/pdfs/sindh-board/9th/unit_5.pdf",
-    "topicStatus": "to-upload"
+    "pdf": "assets/pdfs/sindh-board/9th/unit_5.pdf"
   },
   "Unit 6": {
     "title": "Unit 6",
-    "pdf": "assets/pdfs/sindh-board/9th/unit_6.pdf",
-    "topicStatus": "to-upload"
+    "pdf": "assets/pdfs/sindh-board/9th/unit_6.pdf"
   },
   "Unit 7": {
     "title": "Unit 7",
-    "pdf": "assets/pdfs/sindh-board/9th/unit_7.pdf",
-    "topicStatus": "to-upload"
+    "pdf": "assets/pdfs/sindh-board/9th/unit_7.pdf"
   }
 }

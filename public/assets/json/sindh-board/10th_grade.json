@@ -1,255 +1,30 @@
 {
   "Unit 1": {
     "title": "Unit 1",
-    "pdf": "assets/pdfs/sindh-board/10th/unit_1.pdf",
-    "topicStatus": "completed",
-    "topics": [
-      {
-        "title": "Problem Solving",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_1.pdf",
-        "key": "PROBLEM SOLVING"
-      },
-      {
-        "title": "Algorithms",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_1.pdf",
-        "key": "ALGORITHMS"
-      },
-      {
-        "title": "Flowcharts",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_1.pdf",
-        "key": "FLOWCHARTS"
-      },
-      {
-        "title": "Data Structures: Linear vs. Non-Linear",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_1.pdf",
-        "key": "DATA STRUCTURES OVERVIEW"
-      },
-      {
-        "title": "Linear Data Structures: Stack and Queue",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_1.pdf",
-        "key": "STACK QUEUE"
-      },
-      {
-        "title": "Linear Data Structures: Array",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_1.pdf",
-        "key": "ARRAY"
-      },
-      {
-        "title": "Non-Linear Data Structures: Tree and Graph",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_1.pdf",
-        "key": "TREE GRAPH"
-      }
-    ]
+    "pdf": "assets/pdfs/sindh-board/10th/unit_1.pdf"
   },
   "Unit 2": {
     "title": "Unit 2",
-    "pdf": "assets/pdfs/sindh-board/10th/unit_2.pdf",
-    "topicStatus": "completed",
-    "topics": [
-      {
-        "title": "Introduction to Programming",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_2.pdf",
-        "key": "INTRODUCTION"
-      },
-      {
-        "title": "Classification of Programming Languages",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_2.pdf",
-        "key": "LANGUAGES"
-      },
-      {
-        "title": "Translators",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_2.pdf",
-        "key": "TRANSLATORS"
-      },
-      {
-        "title": "Types of Errors",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_2.pdf",
-        "key": "ERRORS"
-      },
-      {
-        "title": "C++ Programming Language",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_2.pdf",
-        "key": "CPP INTRODUCTION"
-      },
-      {
-        "title": "Data Types, Constants, and Variables",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_2.pdf",
-        "key": "DATA TYPES"
-      }
-    ]
+    "pdf": "assets/pdfs/sindh-board/10th/unit_2.pdf"
   },
   "Unit 3": {
     "title": "Unit 3",
-    "pdf": "assets/pdfs/sindh-board/10th/unit_3.pdf",
-    "topicStatus": "completed",
-    "topics": [
-      {
-        "title": "Basic Structure of C++ Program",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_3.pdf",
-        "key": "STRUCTURE"
-      },
-      {
-        "title": "Comment Statements",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_3.pdf",
-        "key": "COMMENTS"
-      },
-      {
-        "title": "Output Handling: cout and puts()",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_3.pdf",
-        "key": "OUTPUT"
-      },
-      {
-        "title": "Input Handling: cin, getch, gets, getche, getchar",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_3.pdf",
-        "key": "INPUT"
-      },
-      {
-        "title": "Statement Terminator",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_3.pdf",
-        "key": "TERMINATOR"
-      },
-      {
-        "title": "Escape Sequences",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_3.pdf",
-        "key": "ESCAPE"
-      },
-      {
-        "title": "Introduction to Operators",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_3.pdf",
-        "key": "OPERATORS INTRO"
-      },
-      {
-        "title": "Arithmetic Operators",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_3.pdf",
-        "key": "ARITHMETIC"
-      },
-      {
-        "title": "Increment and Decrement Operators",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_3.pdf",
-        "key": "INCREMENT DECREMENT"
-      },
-      {
-        "title": "Relational Operators",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_3.pdf",
-        "key": "RELATIONAL"
-      },
-      {
-        "title": "Logical Operators",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_3.pdf",
-        "key": "LOGICAL"
-      },
-      {
-        "title": "Assignment vs. Equal To Operator",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_3.pdf",
-        "key": "ASSIGNMENT VS EQUAL"
-      }
-    ]
+    "pdf": "assets/pdfs/sindh-board/10th/unit_3.pdf"
   },
   "Unit 4": {
     "title": "Unit 4",
-    "pdf": "assets/pdfs/sindh-board/10th/unit_4.pdf",
-    "topicStatus": "completed",
-    "topics": [
-      {
-        "title": "Introduction to Control Statements",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_4.pdf",
-        "key": "CONTROL STATEMENTS"
-      },
-      {
-        "title": "Selection / Decision Making Structure",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_4.pdf",
-        "key": "IF ELSE SWITCH"
-      },
-      {
-        "title": "Comparison: If vs. If-Else vs. Switch",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_4.pdf",
-        "key": "COMPARISON SELECTION"
-      },
-      {
-        "title": "Iteration / Loops",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_4.pdf",
-        "key": "LOOPS"
-      },
-      {
-        "title": "Comparison: For vs. While vs. Do-While",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_4.pdf",
-        "key": "COMPARISON LOOPS"
-      },
-      {
-        "title": "Jump Statements",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_4.pdf",
-        "key": "JUMP STATEMENTS"
-      }
-    ]
+    "pdf": "assets/pdfs/sindh-board/10th/unit_4.pdf"
   },
   "Unit 5": {
     "title": "Unit 5",
-    "pdf": "assets/pdfs/sindh-board/10th/unit_4.pdf",
-    "topicStatus": "completed",
-    "topics": [
-      {
-        "title": "Control Statement",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/10th/unit_4.pdf",
-        "key": "Control Statement"
-      }
-    ]
+    "pdf": "assets/pdfs/sindh-board/10th/unit_4.pdf"
   },
   "Unit 6": {
     "title": "Unit 6",
-    "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
-    "topicStatus": "completed",
-    "topics": [
-      {
-        "title": "Basics of Data Communication",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
-        "key": "Basics of Data Communication"
-      }
-    ]
+    "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf"
   },
   "Unit 7": {
     "title": "Unit 7",
-    "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
-    "topicStatus": "completed",
-    "topics": [
-      {
-        "title": "Basics of Data Communication",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf",
-        "key": "Basics of Data Communication"
-      }
-    ]
+    "pdf": "assets/pdfs/sindh-board/9th/unit_4.pdf"
   }
 }

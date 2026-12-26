@@ -1,169 +1,30 @@
 {
   "Unit 1": {
     "title": "Unit 1",
-    "pdf": "assets/pdfs/federal-board/9th/unit_1.pdf",
-    "topicStatus": "to-upload"
+    "pdf": "assets/pdfs/federal-board/9th/unit_1.pdf"
   },
   "Unit 2": {
     "title": "Unit 2",
-    "pdf": "assets/pdfs/federal-board/9th/unit_2.pdf",
-    "topicStatus": "completed",
-    "topics": [
-      {
-        "title": "Introduction to Computing & Problems",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/9th/unit_2.pdf",
-        "key": "INTRODUCTION TO COMPUTING"
-      },
-      {
-        "title": "Identifying a Computing Problem",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/9th/unit_2.pdf",
-        "key": "IDENTIFYING COMPUTING PROBLEM"
-      },
-      {
-        "title": "Problem Solving and the IPO Model",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/9th/unit_2.pdf",
-        "key": "PROBLEM SOLVING IPO"
-      },
-      {
-        "title": "Computational Thinking & Principles",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/9th/unit_2.pdf",
-        "key": "COMPUTATIONAL THINKING PRINCIPLES"
-      },
-      {
-        "title": "Algorithmic Thinking",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/9th/unit_2.pdf",
-        "key": "ALGORITHMIC THINKING"
-      },
-      {
-        "title": "Methods to Design a Solution: Flowcharts",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/9th/unit_2.pdf",
-        "key": "FLOWCHARTS"
-      }
-    ]
+    "pdf": "assets/pdfs/federal-board/9th/unit_2.pdf"
   },
   "Unit 3": {
     "title": "Unit 3",
-    "pdf": "assets/pdfs/federal-board/9th/unit_3.pdf",
-    "topicStatus": "completed",
-    "topics": [
-      {
-        "title": "Basic Web Terminologies",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/9th/unit_3.pdf",
-        "key": "BASIC TERMINOLOGIES"
-      },
-      {
-        "title": "Webpages vs. Web Applications & Static vs. Dynamic",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/9th/unit_3.pdf",
-        "key": "WEBPAGES VS WEB APPS"
-      },
-      {
-        "title": "Front-End vs. Back-End Development",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/9th/unit_3.pdf",
-        "key": "FRONTEND BACKEND"
-      },
-      {
-        "title": "HTML Fundamentals",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/9th/unit_3.pdf",
-        "key": "HTML FUNDAMENTALS"
-      },
-      {
-        "title": "HTML Text Formatting and Media Tags",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/9th/unit_3.pdf",
-        "key": "HTML TAGS"
-      },
-      {
-        "title": "Cascading Style Sheets (CSS)",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/9th/unit_3.pdf",
-        "key": "CSS"
-      },
-      {
-        "title": "JavaScript (JS)",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/9th/unit_3.pdf",
-        "key": "JAVASCRIPT BASICS"
-      },
-      {
-        "title": "JavaScript: Conditional and Iterative Statements",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/9th/unit_3.pdf",
-        "key": "JAVASCRIPT CONTROL"
-      }
-    ]
+    "pdf": "assets/pdfs/federal-board/9th/unit_3.pdf"
   },
   "Unit 4": {
     "title": "Unit 4",
-    "pdf": "assets/pdfs/federal-board/9th/unit_4.pdf",
-    "topicStatus": "completed",
-    "topics": [
-      {
-        "title": "Data and Data Analytics",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/9th/unit_4.pdf",
-        "key": "DATA AND ANALYTICS"
-      },
-      {
-        "title": "Data Science and Its Concepts",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/9th/unit_4.pdf",
-        "key": "DATA SCIENCE CONCEPTS"
-      },
-      {
-        "title": "Scope and Applications of Data Science",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/9th/unit_4.pdf",
-        "key": "SCOPE OF DATA SCIENCE"
-      },
-      {
-        "title": "Data Types in Data Science",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/9th/unit_4.pdf",
-        "key": "DATA TYPES"
-      },
-      {
-        "title": "Sources of Data and Data Collection Methods",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/9th/unit_4.pdf",
-        "key": "DATA SOURCES"
-      },
-      {
-        "title": "Dataset, Database, and Data Storage",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/9th/unit_4.pdf",
-        "key": "DATASET DATABASE STORAGE"
-      },
-      {
-        "title": "Data Visualization, Summary Statistics, and Big Data",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/9th/unit_4.pdf",
-        "key": "VISUALIZATION BIG DATA"
-      }
-    ]
+    "pdf": "assets/pdfs/federal-board/9th/unit_4.pdf"
   },
   "Unit 5": {
     "title": "Unit 5",
-    "pdf": "assets/pdfs/federal-board/9th/unit_5.pdf",
-    "topicStatus": "to-upload"
+    "pdf": "assets/pdfs/federal-board/9th/unit_5.pdf"
   },
   "Unit 6": {
     "title": "Unit 6",
-    "pdf": "assets/pdfs/federal-board/9th/unit_6.pdf",
-    "topicStatus": "to-upload"
+    "pdf": "assets/pdfs/federal-board/9th/unit_6.pdf"
   },
   "Unit 7": {
     "title": "Unit 7",
-    "pdf": "assets/pdfs/federal-board/9th/unit_7.pdf",
-    "topicStatus": "to-upload"
+    "pdf": "assets/pdfs/federal-board/9th/unit_7.pdf"
   }
 }

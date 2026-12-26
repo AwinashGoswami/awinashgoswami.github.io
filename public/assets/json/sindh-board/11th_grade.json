@@ -1,76 +1,26 @@
 {
   "Unit 1": {
     "title": "Unit 1",
-    "pdf": "assets/pdfs/sindh-board/11th/unit_1.pdf",
-    "topicStatus": "to-upload"
+    "pdf": "assets/pdfs/sindh-board/11th/unit_1.pdf"
   },
   "Unit 2": {
     "title": "Unit 2",
-    "pdf": "assets/pdfs/sindh-board/11th/unit_2.pdf",
-    "topicStatus": "completed",
-    "topics": [
-      {
-        "title": "Introduction to Computational Thinking",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/11th/unit_2.pdf",
-        "key": "COMPUTATIONAL THINKING"
-      },
-      {
-        "title": "Algorithm",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/11th/unit_2.pdf",
-        "key": "ALGORITHM"
-      },
-      {
-        "title": "Decomposition, Pattern Recognition, and Abstraction",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/11th/unit_2.pdf",
-        "key": "DECOMPOSITION PATTERN ABSTRACTION"
-      },
-      {
-        "title": "Sorting Algorithms",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/11th/unit_2.pdf",
-        "key": "SORTING ALGORITHMS"
-      },
-      {
-        "title": "Searching Algorithms",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/11th/unit_2.pdf",
-        "key": "SEARCHING ALGORITHMS"
-      },
-      {
-        "title": "Evaluation Criteria of Algorithm",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/11th/unit_2.pdf",
-        "key": "EVALUATION CRITERIA"
-      },
-      {
-        "title": "How to Decide Which Algorithm to Use",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/sindh-board/11th/unit_2.pdf",
-        "key": "DECIDING ALGORITHM"
-      }
-    ]
+    "pdf": "assets/pdfs/sindh-board/11th/unit_2.pdf"
   },
   "Unit 3": {
     "title": "Unit 3",
-    "pdf": "assets/pdfs/sindh-board/11th/unit_3.pdf",
-    "topicStatus": "to-upload"
+    "pdf": "assets/pdfs/sindh-board/11th/unit_3.pdf"
   },
   "Unit 4": {
     "title": "Unit 4",
-    "pdf": "assets/pdfs/sindh-board/11th/unit_4.pdf",
-    "topicStatus": "to-upload"
+    "pdf": "assets/pdfs/sindh-board/11th/unit_4.pdf"
   },
   "Unit 5": {
     "title": "Unit 5",
-    "pdf": "assets/pdfs/sindh-board/11th/unit_5.pdf",
-    "topicStatus": "to-upload"
+    "pdf": "assets/pdfs/sindh-board/11th/unit_5.pdf"
   },
   "Unit 6": {
     "title": "Unit 6",
-    "pdf": "assets/pdfs/sindh-board/11th/unit_6.pdf",
-    "topicStatus": "to-upload"
+    "pdf": "assets/pdfs/sindh-board/11th/unit_6.pdf"
   }
 }

@@ -1,198 +1,42 @@
 {
   "Unit 1": {
     "title": "Unit 1",
-    "pdf": "assets/pdfs/federal-board/10th/unit_1.pdf",
-    "topicStatus": "processing",
-    "topics": [
-      {
-        "title": "MACHINE LEVEL REPRESENTATION OF DATA",
-        "topicStatus": "processing",
-        "pdf": "assets/pdfs/federal-board/10th/unit_1.pdf",
-        "key": "MACHINE LEVEL REPRESENTATION OF DATA"
-      }
-    ]
+    "pdf": "assets/pdfs/federal-board/10th/unit_1.pdf"
   },
   "Unit 2": {
     "title": "Unit 2",
-    "pdf": "assets/pdfs/federal-board/10th/unit_2.pdf",
-    "topicStatus": "completed",
-    "topics": [
-      {
-        "title": "Introduction to Computational Thinking & Computing Problems",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/10th/unit_2.pdf",
-        "key": "COMPUTING PROBLEMS"
-      },
-      {
-        "title": "Algorithms and Their Characteristics",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/10th/unit_2.pdf",
-        "key": "ALGORITHMS"
-      },
-      {
-        "title": "Boolean Logic",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/10th/unit_2.pdf",
-        "key": "BOOLEAN LOGIC"
-      },
-      {
-        "title": "Standard Algorithms",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/10th/unit_2.pdf",
-        "key": "STANDARD ALGORITHMS"
-      },
-      {
-        "title": "Core Concepts of Computational Thinking",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/10th/unit_2.pdf",
-        "key": "CT CONCEPTS"
-      },
-      {
-        "title": "Abstraction in Computing",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/10th/unit_2.pdf",
-        "key": "ABSTRACTION COMPUTING"
-      },
-      {
-        "title": "Creating Generalized Solutions & Modular Design",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/10th/unit_2.pdf",
-        "key": "GENERALIZED MODULAR"
-      },
-      {
-        "title": "Algorithm Dry Run & Errors",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/10th/unit_2.pdf",
-        "key": "DRY RUN ERRORS"
-      }
-    ]
+    "pdf": "assets/pdfs/federal-board/10th/unit_2.pdf"
   },
   "Unit 3": {
     "title": "Unit 3",
-    "pdf": "assets/pdfs/federal-board/10th/unit_3.pdf",
-    "topicStatus": "completed",
-    "topics": [
-      {
-        "title": "Front-End vs. Back-End Development",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/10th/unit_3.pdf",
-        "key": "FRONTEND BACKEND"
-      },
-      {
-        "title": "Forms in HTML",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/10th/unit_3.pdf",
-        "key": "FORMS HTML"
-      },
-      {
-        "title": "Tables in HTML",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/10th/unit_3.pdf",
-        "key": "TABLES HTML"
-      },
-      {
-        "title": "Animation in CSS",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/10th/unit_3.pdf",
-        "key": "CSS ANIMATION"
-      },
-      {
-        "title": "JavaScript: Arrays and DOM Manipulation",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/10th/unit_3.pdf",
-        "key": "JAVASCRIPT"
-      },
-      {
-        "title": "Bullet Points, Unit Testing, and Debugging",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/10th/unit_3.pdf",
-        "key": "TESTING DEBUGGING"
-      }
-    ]
+    "pdf": "assets/pdfs/federal-board/10th/unit_3.pdf"
   },
   "Unit 4": {
     "title": "Unit 4",
-    "pdf": "assets/pdfs/federal-board/10th/unit_4.pdf",
-    "topicStatus": "completed",
-    "topics": [
-      {
-        "title": "Data Science and Its Scope",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/10th/unit_4.pdf",
-        "key": "DATA SCIENCE"
-      },
-      {
-        "title": "Artificial Intelligence (AI) and Its Scope",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/10th/unit_4.pdf",
-        "key": "AI SCOPE"
-      },
-      {
-        "title": "Machine Learning Models",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/10th/unit_4.pdf",
-        "key": "ML MODELS"
-      },
-      {
-        "title": "Machine Learning Process Steps",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/10th/unit_4.pdf",
-        "key": "ML PROCESS"
-      },
-      {
-        "title": "Churn Prediction and Behavioral Segmentation",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/10th/unit_4.pdf",
-        "key": "CHURN SEGMENTATION"
-      },
-      {
-        "title": "Data Visualization",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/10th/unit_4.pdf",
-        "key": "DATA VISUALIZATION"
-      },
-      {
-        "title": "Stages of the Data Science Life Cycle",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/10th/unit_4.pdf",
-        "key": "DS LIFECYCLE"
-      },
-      {
-        "title": "Case Study (Template)",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/10th/unit_4.pdf",
-        "key": "CASE STUDY"
-      }
-    ]
+    "pdf": "assets/pdfs/federal-board/10th/unit_4.pdf"
   },
   "Unit 5": {
     "title": "Unit 5",
-    "pdf": "assets/pdfs/federal-board/10th/unit_5.pdf",
-    "topicStatus": "to-upload"
+    "pdf": "assets/pdfs/federal-board/10th/unit_5.pdf"
   },
   "Unit 6": {
     "title": "Unit 6",
-    "pdf": "assets/pdfs/federal-board/10th/unit_6.pdf",
-    "topicStatus": "to-upload"
+    "pdf": "assets/pdfs/federal-board/10th/unit_6.pdf"
   },
   "Unit 7": {
     "title": "Unit 7",
-    "pdf": "assets/pdfs/federal-board/10th/unit_7.pdf",
-    "topicStatus": "to-upload"
+    "pdf": "assets/pdfs/federal-board/10th/unit_7.pdf"
   },
   "Unit 8": {
     "title": "Unit 8",
-    "pdf": "assets/pdfs/federal-board/10th/unit_8.pdf",
-    "topicStatus": "to-upload"
+    "pdf": "assets/pdfs/federal-board/10th/unit_8.pdf"
   },
   "Unit test": {
     "title": "Unit test",
-    "topicStatus": "completed",
     "pdf": "assets/pdfs/federal-board/10th/unit_3.pdf"
   },
   "Unit 4: Introduction": {
     "title": "Introduction",
-    "topicStatus": "completed",
     "pdf": "assets/pdfs/federal-board/10th/unit_4.pdf"
   }
 }

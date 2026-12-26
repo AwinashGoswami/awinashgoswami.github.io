@@ -63,7 +63,7 @@ function attachSidebarControls() {
       sidebar.classList.add("open");
       overlay.classList.add("active");
       mobileToggle.setAttribute("aria-expanded", "true");
-      const firstTopic = sidebar.querySelector(".sidebar-section-toggle, .sidebar-topic-toggle, .topic-item");
+      const firstTopic = sidebar.querySelector(".sidebar-section-toggle, .topic-item");
       if (firstTopic) firstTopic.focus();
     });
   }
@@ -180,7 +180,6 @@ function buildSidebar(sections) {
   sidebarList.replaceChildren();
   currentTopicList = [];
   let hasExpandedSection = false;
-  let hasExpandedTopicGroup = false;
 
   sections.forEach((section) => {
     if (!section.topics || !section.topics.length) {
@@ -213,83 +212,22 @@ function buildSidebar(sections) {
     section.topics.forEach((topic) => {
       if (typeof topic === "string") {
         const noteData = currentNotes[topic];
-        if (resolveTopicPdfUrl(noteData)) {
-          addTopicItem(
-            { key: topic, title: noteData.title || topic, data: noteData },
-            topicList,
-            "sidebar-unit-item",
-          );
-        } else if (Array.isArray(noteData && noteData.topics) && noteData.topics.length) {
-          const nestedTopics = noteData.topics.map((nestedTopic) => {
-            if (typeof nestedTopic === "string") {
-              return {
-                key: nestedTopic,
-                title: nestedTopic,
-                data: currentNotes[nestedTopic],
-              };
-            }
-            const topicTitle = nestedTopic.title || nestedTopic.key;
-            if (!topicTitle) {
-              return null;
-            }
-            return {
-              key: nestedTopic.key || topicTitle,
-              title: topicTitle,
-              data: nestedTopic,
-            };
-          }).filter(Boolean);
-          const expandedTopicGroup = !hasExpandedTopicGroup;
-          addTopicGroup(
-            { title: noteData.title || topic, children: nestedTopics },
-            topicList,
-            expandedTopicGroup,
-          );
-          hasExpandedTopicGroup = true;
-        } else {
-          addTopicItem(topic, topicList);
-        }
+        const isPdfUnit = Boolean(resolveTopicPdfUrl(noteData));
+        addTopicItem(
+          isPdfUnit
+            ? { key: topic, title: noteData.title || topic, data: noteData }
+            : topic,
+          topicList,
+          isPdfUnit ? "sidebar-unit-item" : "",
+        );
       } else if (typeof topic === "object" && topic.title) {
-        const expandedTopicGroup = !hasExpandedTopicGroup;
-        addTopicGroup(topic, topicList, expandedTopicGroup);
-        hasExpandedTopicGroup = true;
+        addTopicItem(topic, topicList);
       }
     });
 
     sidebarList.appendChild(group);
     hasExpandedSection = true;
   });
-}
-
-function addTopicGroup(topic, container, expanded = true) {
-  const topicGroup = document.createElement("div");
-  topicGroup.className = "sidebar-topic-group";
-  const toggle = document.createElement("button");
-  toggle.type = "button";
-  toggle.className = "sidebar-topic-toggle";
-  toggle.setAttribute("aria-expanded", String(expanded));
-  toggle.innerHTML = `<span>${CSHtml.escape(topic.title)}</span><i class="bi bi-chevron-down" aria-hidden="true"></i>`;
-  const children = document.createElement("div");
-  children.className = "sidebar-subtopic-list";
-  children.hidden = !expanded;
-  toggle.addEventListener("click", () => {
-    const shouldExpand = toggle.getAttribute("aria-expanded") !== "true";
-    if (shouldExpand) {
-      sidebarList.querySelectorAll(".sidebar-topic-toggle").forEach((siblingToggle) => {
-        if (siblingToggle === toggle) return;
-        siblingToggle.setAttribute("aria-expanded", "false");
-        siblingToggle.nextElementSibling.hidden = true;
-      });
-    }
-    toggle.setAttribute("aria-expanded", String(shouldExpand));
-    children.hidden = !shouldExpand;
-  });
-  (topic.children || []).forEach((child) => {
-    if (typeof child === "string" || (child && (child.key || child.title))) {
-      addTopicItem(child, children);
-    }
-  });
-  topicGroup.append(toggle, children);
-  container.appendChild(topicGroup);
 }
 
 function addTopicItem(topic, container, additionalClass = "") {
@@ -299,8 +237,8 @@ function addTopicItem(topic, container, additionalClass = "") {
     id: `${currentLevel}:${currentTopicList.length}`,
     key: topicKey,
     data: typeof topic === "string"
-      ? currentNotes[topic] || resolveTopicData(topic)
-      : topic.data || currentNotes[topicKey] || resolveTopicData(topicKey),
+      ? currentNotes[topic]
+      : topic.data || currentNotes[topicKey],
   };
   currentTopicList.push(topicEntry);
   const item = document.createElement("button");
@@ -351,33 +289,6 @@ async function fetchNotes(path) {
   }
 }
 
-function resolveTopicData(topicKey) {
-  if (!topicKey) {
-    return null;
-  }
-
-  if (currentNotes[topicKey]) {
-    return currentNotes[topicKey];
-  }
-
-  for (const unitData of Object.values(currentNotes)) {
-    if (!unitData || !Array.isArray(unitData.topics)) {
-      continue;
-    }
-
-    for (const topic of unitData.topics) {
-      if (typeof topic !== "object" || !topic) {
-        continue;
-      }
-      if ((topic.key || topic.title) === topicKey) {
-        return topic;
-      }
-    }
-  }
-
-  return null;
-}
-
 function resolveTopicPdfUrl(topicData) {
   // Note data files use several names for the PDF field.
   const candidates = [
@@ -401,7 +312,7 @@ async function downloadAllSidebarPdfs() {
   const downloads = [];
   const seen = new Set();
   currentTopicList.forEach((topic) => {
-    const topicData = topic.data || resolveTopicData(topic.key) || {};
+    const topicData = topic.data || currentNotes[topic.key] || {};
     const pdfUrl = resolveTopicPdfUrl(topicData);
     if (!pdfUrl) return;
     const absoluteUrl = toAbsolutePdfUrl(pdfUrl);
@@ -691,7 +602,7 @@ function renderTopic() {
   syncSidebarToTopic(requestedTopic);
   updateBackToTopVisibility();
 
-  const topicData = topicEntry.data || resolveTopicData(topicEntry.key) || {
+  const topicData = topicEntry.data || currentNotes[topicEntry.key] || {
     title: topicEntry.key,
     sections: [],
   };
@@ -742,18 +653,7 @@ function syncSidebarToTopic(topicKey) {
 
   let ancestor = topicItem.parentElement;
   while (ancestor && ancestor !== sidebarList) {
-    if (ancestor.classList.contains("sidebar-subtopic-list")) {
-      const toggle = ancestor.previousElementSibling;
-      if (toggle && toggle.classList.contains("sidebar-topic-toggle")) {
-        sidebarList.querySelectorAll(".sidebar-topic-toggle").forEach((otherToggle) => {
-          if (otherToggle === toggle) return;
-          otherToggle.setAttribute("aria-expanded", "false");
-          otherToggle.nextElementSibling.hidden = true;
-        });
-        toggle.setAttribute("aria-expanded", "true");
-        ancestor.hidden = false;
-      }
-    } else if (ancestor.classList.contains("sidebar-topic-list")) {
+    if (ancestor.classList.contains("sidebar-topic-list")) {
       const group = ancestor.parentElement;
       const toggle = group && group.querySelector(":scope > .sidebar-section-toggle");
       if (toggle) {

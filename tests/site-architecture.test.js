@@ -282,7 +282,7 @@ test("classroom and quiz breadcrumbs link Home to the site root", () => {
   }
 });
 
-test("Study Notes course data stores PDFs without duplicate HTML bodies", () => {
+test("Study Notes course data retains PDFs without HTML bodies or subtopic metadata", () => {
   const jsonRoot = path.join(root, "public", "assets", "json");
   let noteFiles = 0;
   let pdfUnits = 0;
@@ -293,15 +293,18 @@ test("Study Notes course data stores PDFs without duplicate HTML bodies", () => 
       const notes = JSON.parse(fs.readFileSync(path.join(collectionPath, file), "utf8"));
       noteFiles += 1;
 
-      function assertNoEmbeddedHtml(value, location = file) {
+      function assertNoLegacyNoteMetadata(value, location = file) {
         if (!value || typeof value !== "object") return;
         for (const [key, nestedValue] of Object.entries(value)) {
-          assert.notEqual(key, "content", `${location} should not store duplicate HTML note content`);
-          assertNoEmbeddedHtml(nestedValue, `${location}.${key}`);
+          assert.ok(
+            !["content", "topics", "topicStatus"].includes(key),
+            `${location}.${key} should not store unused note content or metadata`,
+          );
+          assertNoLegacyNoteMetadata(nestedValue, `${location}.${key}`);
         }
       }
 
-      assertNoEmbeddedHtml(notes);
+      assertNoLegacyNoteMetadata(notes);
 
       if (collection === "cambridge") continue;
       for (const [unit, unitData] of Object.entries(notes)) {

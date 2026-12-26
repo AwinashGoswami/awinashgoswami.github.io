@@ -1,114 +1,26 @@
 {
   "Unit 1": {
     "title": "Unit 1",
-    "pdf": "assets/pdfs/federal-board/11th/unit_1.pdf",
-    "topicStatus": "to-upload"
+    "pdf": "assets/pdfs/federal-board/11th/unit_1.pdf"
   },
   "Unit 2": {
     "title": "Unit 2",
-    "pdf": "assets/pdfs/federal-board/11th/unit_2.pdf",
-    "topicStatus": "to-upload"
+    "pdf": "assets/pdfs/federal-board/11th/unit_2.pdf"
   },
   "Unit 3": {
     "title": "Unit 3",
-    "pdf": "assets/pdfs/federal-board/11th/unit_3.pdf",
-    "topicStatus": "to-upload"
+    "pdf": "assets/pdfs/federal-board/11th/unit_3.pdf"
   },
   "Unit 4": {
     "title": "Unit 4: Intro",
-    "pdf": "assets/pdfs/federal-board/11th/unit_4.pdf",
-    "topicStatus": "to-upload"
+    "pdf": "assets/pdfs/federal-board/11th/unit_4.pdf"
   },
   "Unit 5": {
     "title": "Unit 5",
-    "pdf": "assets/pdfs/federal-board/11th/unit_5.pdf",
-    "topicStatus": "completed",
-    "topics": [
-      {
-        "title": "Introduction to IoT",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/11th/unit_5.pdf",
-        "key": "Introduction to IoT"
-      },
-      {
-        "title": "Technologies that Enabled the Internet of Things",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/11th/unit_5.pdf",
-        "key": "TECHNOLOGIES THAT ENABLED INTERNET OF THINGS"
-      },
-      {
-        "title": "Wireless Sensor Networks",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/11th/unit_5.pdf",
-        "key": "WIRELESS SENSOR NETWORKS"
-      },
-      {
-        "title": "Cloud Computing",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/11th/unit_5.pdf",
-        "key": "CLOUD COMPUTING"
-      },
-      {
-        "title": "Big Data Analytics",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/11th/unit_5.pdf",
-        "key": "BIG DATA ANALYTICS"
-      },
-      {
-        "title": "Communication Protocols",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/11th/unit_5.pdf",
-        "key": "COMMUNICATION PROTOCOLS"
-      },
-      {
-        "title": "Embedded Systems",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/11th/unit_5.pdf",
-        "key": "EMBEDDED SYSTEMS"
-      }
-    ]
+    "pdf": "assets/pdfs/federal-board/11th/unit_5.pdf"
   },
   "Unit 6": {
     "title": "Unit 6",
-    "pdf": "assets/pdfs/federal-board/11th/unit_6.pdf",
-    "topicStatus": "completed",
-    "topics": [
-      {
-        "title": "Information and Information Sources",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/11th/unit_6.pdf",
-        "key": "INFORMATION SOURCES"
-      },
-      {
-        "title": "Safe Use of Information Sources",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/11th/unit_6.pdf",
-        "key": "SAFE USE OF INFORMATION SOURCES"
-      },
-      {
-        "title": "Bias in Data",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/11th/unit_6.pdf",
-        "key": "BIAS IN DATA"
-      },
-      {
-        "title": "Reliable and Unreliable Information",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/11th/unit_6.pdf",
-        "key": "RELIABLE AND UNRELIABLE INFORMATION"
-      },
-      {
-        "title": "Data Searches",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/11th/unit_6.pdf",
-        "key": "DATA SEARCHES"
-      },
-      {
-        "title": "Data Source Verification: Tasks Suitable for Humans",
-        "topicStatus": "completed",
-        "pdf": "assets/pdfs/federal-board/11th/unit_6.pdf",
-        "key": "TASKS SUITABLE FOR HUMANS AND DEVICES"
-      }
-    ]
+    "pdf": "assets/pdfs/federal-board/11th/unit_6.pdf"
   }
 }
