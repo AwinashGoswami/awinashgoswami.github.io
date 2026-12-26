@@ -11,17 +11,11 @@ test("Astro static build outputs all required pages and assets", () => {
 
   const expectedRoutes = [
     "index.html",
-    "portal/index.html",
     "classroom/index.html",
     "notes/index.html",
     "test-preparation/index.html",
     "quiz/index.html",
-    "tutorials/index.html",
-    "blog/index.html",
-    "blog-post/index.html",
-    "glossary/index.html",
-    "books/index.html",
-    "resume/index.html",
+    "instructor/index.html",
   ];
 
   for (const route of expectedRoutes) {
@@ -30,10 +24,25 @@ test("Astro static build outputs all required pages and assets", () => {
     const content = fs.readFileSync(filePath, "utf8");
     assert.ok(content.length > 0, `dist/${route} should not be empty`);
   }
+
+  const removedRoutes = [
+    "home/index.html",
+    "portal/index.html",
+    "cv/index.html",
+    "resume/index.html",
+    "books/index.html",
+    "glossary/index.html",
+    "tutorials/index.html",
+    "blog/index.html",
+    "blog-post/index.html",
+  ];
+  for (const route of removedRoutes) {
+    assert.equal(fs.existsSync(path.join(dist, route)), false, `dist/${route} should not exist`);
+  }
 });
 
 test("Astro generated pages use root-relative links and correct metadata", () => {
-  const homeHtml = fs.readFileSync(path.join(dist, "portal/index.html"), "utf8");
+  const homeHtml = fs.readFileSync(path.join(dist, "index.html"), "utf8");
   assert.match(homeHtml, /<body[^>]*data-page="home"/);
   assert.match(homeHtml, /href="\/assets\/css\/home\.css"/);
   assert.match(homeHtml, /id="portal-curriculum"/);
@@ -55,24 +64,15 @@ test("Astro generated pages use root-relative links and correct metadata", () =>
   const quizHtml = fs.readFileSync(path.join(dist, "quiz/index.html"), "utf8");
   assert.match(quizHtml, /<body[^>]*data-page="cat-quiz"/);
 
-  const booksHtml = fs.readFileSync(path.join(dist, "books/index.html"), "utf8");
-  assert.match(booksHtml, /<body[^>]*data-page="books"/);
-
-  const blogHtml = fs.readFileSync(path.join(dist, "blog/index.html"), "utf8");
-  assert.match(blogHtml, /<body[^>]*data-page="blog"/);
-
-  const glossaryHtml = fs.readFileSync(path.join(dist, "glossary/index.html"), "utf8");
-  assert.match(glossaryHtml, /<body[^>]*data-page="glossary"/);
-
-  const tutorialsHtml = fs.readFileSync(path.join(dist, "tutorials/index.html"), "utf8");
-  assert.match(tutorialsHtml, /<body[^>]*data-page="tutorial"/);
+  const instructorHtml = fs.readFileSync(path.join(dist, "instructor/index.html"), "utf8");
+  assert.match(instructorHtml, /<body[^>]*data-page="instructor"/);
 });
 
 test("Astro assets directory is copied to dist root and PDFs exist", () => {
   assert.ok(fs.existsSync(path.join(dist, "assets/css/home.css")));
   assert.ok(fs.existsSync(path.join(dist, "assets/css/notes.css")));
   assert.ok(fs.existsSync(path.join(dist, "assets/css/test-preparation.css")));
-  assert.ok(fs.existsSync(path.join(dist, "assets/json/posts.json")));
+  assert.equal(fs.existsSync(path.join(dist, "assets/json/posts.json")), false);
   assert.ok(fs.existsSync(path.join(dist, "assets/json/cambridge/o_level.json")));
   assert.ok(fs.existsSync(path.join(dist, "assets/pdfs/federal-board/9th/unit_2.pdf")));
   assert.ok(fs.existsSync(path.join(dist, "assets/pdfs/sindh-board/9th/unit_1.pdf")));

@@ -6,15 +6,9 @@ export default defineConfig({
   output: 'static',
   // base is intentionally unset (defaults to '/') because this is a user site.
   redirects: {
-    '/home.html': '/portal',
     '/classroom.html': '/classroom',
     '/notes.html': '/notes',
     '/quiz.html': '/quiz',
-    '/tutorials.html': '/tutorials',
-    '/blog.html': '/blog',
-    '/blog-post.html': '/blog-post',
-    '/glossary.html': '/glossary',
-    '/books.html': '/books',
   },
 });
 

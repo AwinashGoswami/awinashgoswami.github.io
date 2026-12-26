@@ -68,11 +68,10 @@ function loadDataModules(files) {
   return context;
 }
 
-test("course data contains notes only; quizzes and books are separate modules", () => {
+test("course data contains notes only and quizzes are separate modules", () => {
   const context = loadDataModules([
     "src/scripts/data/site-data.js",
     "src/scripts/data/quizzes.js",
-    "src/scripts/data/tutorials.js",
   ]);
 
   assert.equal(Object.keys(context.CATEGORIES).length, 10);
@@ -85,13 +84,6 @@ test("course data contains notes only; quizzes and books are separate modules", 
   }
   assert.equal(Object.keys(context.QUIZZES).length, 10);
   assert.equal(Object.hasOwn(context.QUIZZES, "university"), false);
-  assert.equal(Object.hasOwn(context.TUTORIAL_PLAYLISTS, "university"), false);
-
-  const booksData = JSON.parse(
-    fs.readFileSync(path.join(root, "src/data/books.json"), "utf8"),
-  );
-  assert.ok(Array.isArray(booksData.books));
-  assert.ok(booksData.books.length > 0);
 
   const siteDataSource = fs.readFileSync(
     path.join(root, "src/scripts/data/site-data.js"),
@@ -192,30 +184,6 @@ test("Federal 9th step-count answer keys remain C: 4 and B: 6", () => {
   assert.equal(simple.opts[simple.ans], "4");
   assert.equal(complex.ans, 1);
   assert.equal(complex.opts[complex.ans], "6");
-});
-
-test("books only expose download links and contain no sourceUrl property", () => {
-  const booksData = JSON.parse(
-    fs.readFileSync(path.join(root, "src/data/books.json"), "utf8"),
-  );
-  const BOOKS = booksData.books;
-  const categories = booksData.categories;
-
-  assert.ok(BOOKS.length > 0);
-  assert.ok(BOOKS.some((book) => book.title === "Data Science from Scratch"));
-  assert.ok(Array.isArray(categories) && categories.includes("All"));
-  assert.equal(new Set(BOOKS.map((book) => book.title)).size, BOOKS.length);
-
-  for (const book of BOOKS) {
-    assert.equal(typeof book.title, "string");
-    assert.equal(typeof book.author, "string");
-    assert.ok(Array.isArray(book.categories) && book.categories.length > 0);
-    assert.match(book.actionUrl, /^https:\/\//);
-    assert.equal(Object.hasOwn(book, "sourceUrl"), false);
-    for (const category of book.categories) {
-      assert.ok(categories.includes(category), `unknown category: ${category}`);
-    }
-  }
 });
 
 test("classroom configuration has 10 defined classroom notes", () => {
@@ -323,16 +291,11 @@ test("Study Notes course data retains PDFs without HTML bodies or subtopic metad
 test("Astro learning features have direct static pages with route-specific data in dist", () => {
   const pageRoutes = {
     "index.html": "home",
-    "portal/index.html": "home",
-    "instructor/index.html": "resume",
+    "instructor/index.html": "instructor",
     "classroom/index.html": "cat-hub",
     "notes/index.html": "notes",
     "quiz/index.html": "cat-quiz",
-    "tutorials/index.html": "tutorial",
-    "blog/index.html": "blog",
-    "blog-post/index.html": "blog-post",
-    "glossary/index.html": "glossary",
-    "books/index.html": "books",
+    "test-preparation/index.html": "test-preparation",
   };
 
   for (const [file, route] of Object.entries(pageRoutes)) {
@@ -380,21 +343,6 @@ test("Astro learning features have direct static pages with route-specific data 
   const instructorPage = fs.readFileSync(path.join(dist, "instructor/index.html"), "utf8");
   assert.match(instructorPage, /Awinash Goswami/);
   assert.match(instructorPage, /href="\/"/);
-
-  const bookPage = fs.readFileSync(path.join(dist, "books/index.html"), "utf8");
-  assert.match(bookPage, /Computer Science Books/);
-  assert.match(bookPage, /Think C\+\+/);
-
-  const blogPage = fs.readFileSync(path.join(dist, "blog/index.html"), "utf8");
-  assert.match(blogPage, /How to Ace Your Computer Science Exam/);
-
-  const glossaryPage = fs.readFileSync(path.join(dist, "glossary/index.html"), "utf8");
-  assert.match(glossaryPage, /CS Glossary/);
-  assert.match(glossaryPage, /Binary Number System/);
-
-  const tutorialsPage = fs.readFileSync(path.join(dist, "tutorials/index.html"), "utf8");
-  assert.match(tutorialsPage, /Video Tutorials/);
-  assert.match(tutorialsPage, /O Level CS Course/);
 });
 
 test("Astro static site shell renders brand and navigation items", () => {
@@ -445,7 +393,7 @@ test("quiz and shell dependencies are bundled locally", () => {
 
 test("instructor icons use Bootstrap Icons and homepage nav tracks sections", () => {
   const resume = fs.readFileSync(
-    path.join(root, "src/pages/resume.astro"),
+    path.join(root, "src/components/InstructorPage.astro"),
     "utf8",
   );
   assert.doesNotMatch(resume, /\b(fas|far|fab)\b/);
@@ -490,7 +438,7 @@ test("quiz downloads and classroom themes use the latest designs", () => {
   assert.doesNotMatch(siteData, /"university"/i);
 });
 
-test("shared navigation links directly to every classroom and book cards stay un-underlined", () => {
+test("shared navigation links directly to every classroom", () => {
   const header = fs.readFileSync(
     path.join(root, "src/components/SiteHeader.astro"),
     "utf8",
@@ -518,11 +466,6 @@ test("shared navigation links directly to every classroom and book cards stay un
   assert.match(builtHome, /href="#academia" data-navpage="classroom"/);
   assert.match(builtHome, /href="#test-prep" data-navpage="test-prep"/);
   assert.doesNotMatch(builtHome, /id="classroomsDropdown"/);
-  const builtBooks = fs.readFileSync(path.join(dist, "books/index.html"), "utf8");
-  assert.match(builtBooks, /id="classroomsDropdown"/);
-  assert.doesNotMatch(builtBooks, /id="classroomsDropdown"[^>]*data-bs-toggle="dropdown"/);
-  assert.match(builtBooks, /data-classroom-mobile-panel="cambridge"[^>]*>[\s\S]*?href="\/classroom\?level=o-level"/);
-  assert.doesNotMatch(builtBooks, /university/i);
   assert.match(header, /class="classroom-mega-layout"/);
   assert.match(header, /data-classroom-category/);
   assert.match(header, /data-classroom-panel/);
@@ -546,26 +489,16 @@ test("shared navigation links directly to every classroom and book cards stay un
   );
   assert.match(homeCss, /\.navbar-collapse\.collapsing\s*\{[^}]*transition-duration:\s*0\.18s/s);
   assert.match(homeCss, /\.navbar \.classroom-nav-item \.nav-link\.active/);
-  assert.match(homeCss, /\.book-card\s*\{[^}]*text-decoration:\s*none/s);
-  assert.match(homeCss, /\.book-card:visited,[\s\S]*?text-decoration:\s*none/);
 });
 
 test("all static pages and local assets in dist are served successfully over HTTP", async () => {
   const pages = [
-    "portal/",
     "",
     "instructor/",
-    "home/",
     "classroom/?level=9th-federal-board",
     "notes/?level=9th-federal-board",
     "quiz/?level=9th-federal-board",
-    "tutorials/",
-    "blog/",
-    "blog-post/?id=1",
-    "glossary/",
-    "books/",
-    "resume/",
-    "cv/",
+    "test-preparation/",
   ];
 
   for (const page of pages) {
